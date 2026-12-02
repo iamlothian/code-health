@@ -1,0 +1,1355 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/code_health_showdown_benchmark/showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 5,
+  "functions_count": 32,
+  "scores": {
+    "srp": 82.3,
+    "size": 24.2,
+    "complexity": 28.6,
+    "clean": 44.5,
+    "security": 100.0,
+    "composite": 29.2,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 82.3,
+    "size": 24.2,
+    "complexity": 28.6,
+    "clean": 44.5,
+    "security": 100.0,
+    "composite": 29.2,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+      "is_test": false,
+      "loc": 793,
+      "internal_imports": [],
+      "duplicate_blocks": 9,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 82.3,
+        "size": 24.2,
+        "complexity": 28.6,
+        "clean": 44.5,
+        "security": 100.0,
+        "composite": 29.2,
+        "grade": "F"
+      },
+      "findings": [
+        "Size: file LOC=793 (>750) (-6.5 pts)",
+        "Clean (DRY): DRY-001 (type3, 99.0%, 95 toks, 16 LOC) L642-657 in MatchingEngine.collectTriggeredStops matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:659-674 (MatchingEngine.collectTriggeredStops) (-3.0 pts)",
+        "Clean (DRY): DRY-002 (type2, 47 toks, 8 LOC) L394-402 in MatchingEngine.handlePlace matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:708-715 (MatchingEngine.triggerStopCascade), showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:803-811 (MatchingEngine.handleModify) (-8.0 pts)",
+        "Clean (DRY): DRY-003 (type3, 96.2%, 61 toks, 6 LOC) L538-543 in MatchingEngine.executeMatchAndRest matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:725-730 (MatchingEngine.handleCancel), showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:737-743 (MatchingEngine.handleCancel) (-6.0 pts)",
+        "Clean (DRY): DRY-004 (type1, 51 toks, 8 LOC) L140-147 in PriceLevel.unlink matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:157-164 (PriceLevel.moveToBack) (-5.0 pts)",
+        "Clean (DRY): DRY-005 (type1, 47 toks, 8 LOC) L124-131 in PriceLevel.pushBack matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:165-172 (PriceLevel.moveToBack) (-5.0 pts)",
+        "Clean (DRY): DRY-006 (type2, 37 toks, 8 LOC) L603-610 in MatchingEngine.executeMatchAndRest matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:792-800 (MatchingEngine.handleModify) (-4.0 pts)",
+        "Clean (DRY): DRY-007 (type2, 41 toks, 5 LOC) L863-867 in main matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts:881-885 (main) (-4.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "BinaryHeap",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 8,
+          "end_lineno": 69,
+          "loc": 57,
+          "methods_count": 5,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 15,
+          "scores": {
+            "srp": 100.0,
+            "size": 99.1,
+            "complexity": 94.3,
+            "clean": 77.6,
+            "security": 100.0,
+            "composite": 95.3,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "BinaryHeap.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 12,
+              "end_lineno": 14,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "size",
+              "qualname": "BinaryHeap.size",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 16,
+              "end_lineno": 18,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "peek",
+              "qualname": "BinaryHeap.peek",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 20,
+              "end_lineno": 22,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "push",
+              "qualname": "BinaryHeap.push",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 24,
+              "end_lineno": 39,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "pop",
+              "qualname": "BinaryHeap.pop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 41,
+              "end_lineno": 68,
+              "loc": 28,
+              "params_count": 0,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 9,
+              "cognitive_complexity": 13,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 95.5,
+                "complexity": 71.5,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 76.5,
+                "grade": "C"
+              },
+              "findings": [
+                "Size: LOC=28 (>25) (-4.5 pts)",
+                "Complexity: CC=9 (>5) (-16.0 pts)",
+                "Complexity: cognitive=13 (>8) (-12.5 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 100,
+          "end_lineno": 174,
+          "loc": 70,
+          "methods_count": 5,
+          "attrs_count": 7,
+          "lcom4": 1,
+          "total_cc": 14,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 77.0,
+            "security": 100.0,
+            "composite": 96.5,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "PriceLevel.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 109,
+              "end_lineno": 111,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addAccountQty",
+              "qualname": "PriceLevel.addAccountQty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 113,
+              "end_lineno": 121,
+              "loc": 9,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "pushBack",
+              "qualname": "PriceLevel.pushBack",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 123,
+              "end_lineno": 137,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "unlink",
+              "qualname": "PriceLevel.unlink",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 139,
+              "end_lineno": 153,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "moveToBack",
+              "qualname": "PriceLevel.moveToBack",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 155,
+              "end_lineno": 173,
+              "loc": 19,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 4,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BookSide",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 176,
+          "end_lineno": 257,
+          "loc": 76,
+          "methods_count": 6,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 23,
+          "scores": {
+            "srp": 99.0,
+            "size": 100.0,
+            "complexity": 98.0,
+            "clean": 76.0,
+            "security": 100.0,
+            "composite": 95.7,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "BookSide.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 182,
+              "end_lineno": 185,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addOrder",
+              "qualname": "BookSide.addOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 187,
+              "end_lineno": 198,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeOrderWithQty",
+              "qualname": "BookSide.removeOrderWithQty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 200,
+              "end_lineno": 211,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [
+                "filesystem_io"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeEmptyOrder",
+              "qualname": "BookSide.removeEmptyOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 213,
+              "end_lineno": 220,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [
+                "filesystem_io"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "bestLevel",
+              "qualname": "BookSide.bestLevel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 222,
+              "end_lineno": 233,
+              "loc": 12,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "topLevels",
+              "qualname": "BookSide.topLevels",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 235,
+              "end_lineno": 256,
+              "loc": 22,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 7,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 88.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 94.0,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)",
+                "Complexity: CC=8 (>5) (-12.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 259,
+          "end_lineno": 276,
+          "loc": 16,
+          "methods_count": 1,
+          "attrs_count": 11,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "SymbolBook.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 273,
+              "end_lineno": 275,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MatchingEngine",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 291,
+          "end_lineno": 849,
+          "loc": 490,
+          "methods_count": 14,
+          "attrs_count": 8,
+          "lcom4": 1,
+          "total_cc": 112,
+          "scores": {
+            "srp": 75.1,
+            "size": 0.0,
+            "complexity": 0.0,
+            "clean": 79.8,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: methods=14 (>10) (-16.0 pts)",
+            "SRP: self attributes=8 (>7) (-4.0 pts)",
+            "Size: class LOC=490 (>200) (-100.0 pts)",
+            "Complexity: total class CC=112 (>25) (-100.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "getBook",
+              "qualname": "MatchingEngine.getBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 303,
+              "end_lineno": 310,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "getOpenNotional",
+              "qualname": "MatchingEngine.getOpenNotional",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 312,
+              "end_lineno": 314,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "addOpenNotional",
+              "qualname": "MatchingEngine.addOpenNotional",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 316,
+              "end_lineno": 319,
+              "loc": 4,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "checkRiskLimit",
+              "qualname": "MatchingEngine.checkRiskLimit",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 321,
+              "end_lineno": 325,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleRisk",
+              "qualname": "MatchingEngine.handleRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 327,
+              "end_lineno": 329,
+              "loc": 3,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "handlePlace",
+              "qualname": "MatchingEngine.handlePlace",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 331,
+              "end_lineno": 402,
+              "loc": 64,
+              "params_count": 9,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 11,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 0.0,
+                "complexity": 65.5,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=64 (>25) (-72.5 pts)",
+                "Size: params=9 (>4) (-30.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=11 (>8) (-7.5 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "canFillFok",
+              "qualname": "MatchingEngine.canFillFok",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 404,
+              "end_lineno": 504,
+              "loc": 94,
+              "params_count": 6,
+              "max_nesting": 7,
+              "cyclomatic_complexity": 28,
+              "cognitive_complexity": 77,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 98.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=94 (>25) (-100.0 pts)",
+                "Size: params=6 (>4) (-12.0 pts)",
+                "Size: nesting depth=7 (>3) (-40.0 pts)",
+                "Complexity: CC=28 (>5) (-100.0 pts)",
+                "Complexity: cognitive=77 (>8) (-100.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "executeMatchAndRest",
+              "qualname": "MatchingEngine.executeMatchAndRest",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 506,
+              "end_lineno": 632,
+              "loc": 111,
+              "params_count": 2,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 31,
+              "cognitive_complexity": 55,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 96.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=111 (>25) (-100.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=31 (>5) (-100.0 pts)",
+                "Complexity: cognitive=55 (>8) (-100.0 pts)",
+                "Clean (TS): 2 non-null assertion(s) ('!') bypass strict null checks (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "collectTriggeredStops",
+              "qualname": "MatchingEngine.collectTriggeredStops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 634,
+              "end_lineno": 682,
+              "loc": 46,
+              "params_count": 4,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 9,
+              "cognitive_complexity": 12,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 68.5,
+                "complexity": 74.0,
+                "clean": 96.0,
+                "security": 100.0,
+                "composite": 73.5,
+                "grade": "C"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)",
+                "Size: LOC=46 (>25) (-31.5 pts)",
+                "Complexity: CC=9 (>5) (-16.0 pts)",
+                "Complexity: cognitive=12 (>8) (-10.0 pts)",
+                "Clean (TS): 2 non-null assertion(s) ('!') bypass strict null checks (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "triggerStopCascade",
+              "qualname": "MatchingEngine.triggerStopCascade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 684,
+              "end_lineno": 718,
+              "loc": 30,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 92.5,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.1,
+                "grade": "A"
+              },
+              "findings": [
+                "Size: LOC=30 (>25) (-7.5 pts)"
+              ]
+            },
+            {
+              "name": "handleCancel",
+              "qualname": "MatchingEngine.handleCancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 720,
+              "end_lineno": 746,
+              "loc": 25,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 4,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 86.0,
+                "security": 100.0,
+                "composite": 96.1,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 2 non-null assertion(s) ('!') bypass strict null checks (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "handleModify",
+              "qualname": "MatchingEngine.handleModify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 748,
+              "end_lineno": 812,
+              "loc": 55,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 9,
+              "cognitive_complexity": 10,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 11,
+              "is_test": false,
+              "scores": {
+                "srp": 85.0,
+                "size": 50.0,
+                "complexity": 79.0,
+                "clean": 86.0,
+                "security": 100.0,
+                "composite": 55.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
+                "Size: LOC=55 (>25) (-50.0 pts)",
+                "Complexity: CC=9 (>5) (-16.0 pts)",
+                "Complexity: cognitive=10 (>8) (-5.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 2 non-null assertion(s) ('!') bypass strict null checks (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "handleBook",
+              "qualname": "MatchingEngine.handleBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 814,
+              "end_lineno": 833,
+              "loc": 18,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 3,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 96.7,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handleStats",
+              "qualname": "MatchingEngine.handleStats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+              "lineno": 835,
+              "end_lineno": 848,
+              "loc": 14,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "main",
+          "qualname": "main",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+          "lineno": 851,
+          "end_lineno": 892,
+          "loc": 39,
+          "params_count": 0,
+          "max_nesting": 8,
+          "cyclomatic_complexity": 11,
+          "cognitive_complexity": 39,
+          "returns_count": 0,
+          "concerns": [],
+          "external_calls_count": 14,
+          "is_test": false,
+          "scores": {
+            "srp": 76.0,
+            "size": 29.0,
+            "complexity": 0.0,
+            "clean": 90.0,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: high external call fan-out=14 (>6) (-24.0 pts)",
+            "Size: LOC=39 (>25) (-21.0 pts)",
+            "Size: nesting depth=8 (>3) (-50.0 pts)",
+            "Complexity: CC=11 (>5) (-27.0 pts)",
+            "Complexity: cognitive=39 (>8) (-77.5 pts)",
+            "Clean: missing public docstring (-10.0 pts)"
+          ]
+        }
+      ],
+      "duplicated_loc": 73,
+      "duplication_ratio": 9.21,
+      "dry_score": 65.0
+    }
+  ],
+  "dry": {
+    "total_loc": 793,
+    "duplicated_loc": 73,
+    "duplication_ratio": 9.21,
+    "dry_score": 65.0,
+    "clone_groups_count": 7,
+    "type1_groups": 2,
+    "type2_groups": 3,
+    "type3_groups": 2,
+    "intra_file_groups": 7,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9895,
+        "tokens": 95,
+        "loc": 16,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 642,
+            "end_line": 657,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 16,
+            "token_count": 95
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 659,
+            "end_line": 674,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 16,
+            "token_count": 95
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 47,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 394,
+            "end_line": 402,
+            "symbol": "MatchingEngine.handlePlace",
+            "loc": 8,
+            "token_count": 46
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 708,
+            "end_line": 715,
+            "symbol": "MatchingEngine.triggerStopCascade",
+            "loc": 7,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 803,
+            "end_line": 811,
+            "symbol": "MatchingEngine.handleModify",
+            "loc": 8,
+            "token_count": 46
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9623,
+        "tokens": 61,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 538,
+            "end_line": 543,
+            "symbol": "MatchingEngine.executeMatchAndRest",
+            "loc": 6,
+            "token_count": 61
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 725,
+            "end_line": 730,
+            "symbol": "MatchingEngine.handleCancel",
+            "loc": 6,
+            "token_count": 59
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 737,
+            "end_line": 743,
+            "symbol": "MatchingEngine.handleCancel",
+            "loc": 7,
+            "token_count": 53
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 51,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 140,
+            "end_line": 147,
+            "symbol": "PriceLevel.unlink",
+            "loc": 8,
+            "token_count": 51
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 157,
+            "end_line": 164,
+            "symbol": "PriceLevel.moveToBack",
+            "loc": 8,
+            "token_count": 51
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 47,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 124,
+            "end_line": 131,
+            "symbol": "PriceLevel.pushBack",
+            "loc": 8,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 165,
+            "end_line": 172,
+            "symbol": "PriceLevel.moveToBack",
+            "loc": 8,
+            "token_count": 47
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 37,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 603,
+            "end_line": 610,
+            "symbol": "MatchingEngine.executeMatchAndRest",
+            "loc": 8,
+            "token_count": 37
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 792,
+            "end_line": 800,
+            "symbol": "MatchingEngine.handleModify",
+            "loc": 8,
+            "token_count": 37
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-007",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 41,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 863,
+            "end_line": 867,
+            "symbol": "main",
+            "loc": 5,
+            "token_count": 41
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-neon-medium/baseline/solution.ts",
+            "start_line": 881,
+            "end_line": 885,
+            "symbol": "main",
+            "loc": 5,
+            "token_count": 41
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,741 @@
+{
+  "problem": "01-aegis-order-book",
+  "language": "python",
+  "tests_total": 12,
+  "runs": [
+    {
+      "model": "gemini-carbon-medium",
+      "condition": "baseline",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-carbon-medium\\baseline\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 1260.67,
+      "stress_time_ms": 273.95,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 92.0,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 100.5,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 91.56,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 88.51,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 90.74,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 88.17,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 86.17,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 88.82,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 87.83,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 85.68,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 86.74,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 273.95,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 41.8,
+        "grade": "F",
+        "srp": 92.6,
+        "size": 49.2,
+        "complexity": 36.8,
+        "clean": 60.4,
+        "security": 100.0,
+        "loc": 670,
+        "classes_count": 5,
+        "functions_count": 23,
+        "max_cc": 25,
+        "max_cogc": 47,
+        "max_nesting": 4,
+        "findings_count": 61
+      }
+    },
+    {
+      "model": "gemini-carbon-medium",
+      "condition": "code-health",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-carbon-medium\\code-health\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 2037.7,
+      "stress_time_ms": 462.26,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 141.81,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 141.41,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 138.77,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 137.45,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 163.15,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 138.21,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 147.33,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 149.69,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 140.53,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 138.27,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 138.82,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 462.26,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 99.7,
+        "grade": "A",
+        "srp": 99.9,
+        "size": 99.1,
+        "complexity": 99.7,
+        "clean": 100.0,
+        "security": 100.0,
+        "loc": 605,
+        "classes_count": 14,
+        "functions_count": 51,
+        "max_cc": 6,
+        "max_cogc": 9,
+        "max_nesting": 2,
+        "findings_count": 7
+      }
+    },
+    {
+      "model": "gemini-hydrogen-medium",
+      "condition": "baseline",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-hydrogen-medium\\baseline\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 1219.04,
+      "stress_time_ms": 277.99,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 89.41,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 84.94,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 86.47,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 84.54,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 83.88,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 85.11,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 85.38,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 87.69,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 85.91,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 84.44,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 83.28,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 277.99,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 27.1,
+        "grade": "F",
+        "srp": 82.4,
+        "size": 22.6,
+        "complexity": 22.1,
+        "clean": 54.1,
+        "security": 100.0,
+        "loc": 604,
+        "classes_count": 3,
+        "functions_count": 20,
+        "max_cc": 32,
+        "max_cogc": 71,
+        "max_nesting": 4,
+        "findings_count": 59
+      }
+    },
+    {
+      "model": "gemini-hydrogen-medium",
+      "condition": "code-health",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-hydrogen-medium\\code-health\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 1867.66,
+      "stress_time_ms": 360.2,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 155.58,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 147.05,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 131.82,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 133.65,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 133.0,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 147.21,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 130.71,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 132.83,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 131.93,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 131.57,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 132.11,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 360.2,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 97.0,
+        "grade": "A",
+        "srp": 98.8,
+        "size": 99.0,
+        "complexity": 90.4,
+        "clean": 97.0,
+        "security": 100.0,
+        "loc": 491,
+        "classes_count": 8,
+        "functions_count": 43,
+        "max_cc": 9,
+        "max_cogc": 16,
+        "max_nesting": 4,
+        "findings_count": 16
+      }
+    },
+    {
+      "model": "gemini-neon-medium",
+      "condition": "baseline",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-neon-medium\\baseline\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 1218.86,
+      "stress_time_ms": 255.84,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 90.22,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 83.92,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 85.85,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 85.43,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 84.16,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 87.24,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 85.69,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 101.44,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 85.98,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 86.58,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 86.51,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 255.84,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 24.9,
+        "grade": "F",
+        "srp": 80.1,
+        "size": 19.9,
+        "complexity": 28.9,
+        "clean": 43.4,
+        "security": 100.0,
+        "loc": 652,
+        "classes_count": 4,
+        "functions_count": 25,
+        "max_cc": 28,
+        "max_cogc": 60,
+        "max_nesting": 5,
+        "findings_count": 62
+      }
+    },
+    {
+      "model": "gemini-neon-medium",
+      "condition": "code-health",
+      "status": "evaluated",
+      "solution_path": "C:\\Users\\Matt\\.gemini\\antigravity\\worktrees\\py-code-health\\code_health_showdown_benchmark\\showdown\\problems\\01-aegis-order-book\\runs\\python\\gemini-neon-medium\\code-health\\solution.py",
+      "single_file_ok": true,
+      "extra_files": [],
+      "tests_passed": 12,
+      "tests_total": 12,
+      "total_time_ms": 1998.89,
+      "stress_time_ms": 383.17,
+      "compile_error": null,
+      "test_outcomes": [
+        {
+          "name": "01_sample",
+          "passed": true,
+          "elapsed_ms": 171.28,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "02_price_time_partial",
+          "passed": true,
+          "elapsed_ms": 136.82,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "03_market_and_ioc",
+          "passed": true,
+          "elapsed_ms": 140.29,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "04_fok_atomic",
+          "passed": true,
+          "elapsed_ms": 138.31,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "05_iceberg_replenish",
+          "passed": true,
+          "elapsed_ms": 140.89,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "06_stp_modes",
+          "passed": true,
+          "elapsed_ms": 138.42,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "07_stop_limit_cascade",
+          "passed": true,
+          "elapsed_ms": 150.8,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "08_modify_priority",
+          "passed": true,
+          "elapsed_ms": 140.76,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "09_risk_limits",
+          "passed": true,
+          "elapsed_ms": 183.33,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "10_edge_cases",
+          "passed": true,
+          "elapsed_ms": 136.76,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "11_integrated_scenario",
+          "passed": true,
+          "elapsed_ms": 138.06,
+          "exit_code": 0,
+          "failure_detail": null
+        },
+        {
+          "name": "12_stress_perf",
+          "passed": true,
+          "elapsed_ms": 383.17,
+          "exit_code": 0,
+          "failure_detail": null
+        }
+      ],
+      "health": {
+        "composite": 96.6,
+        "grade": "A",
+        "srp": 96.3,
+        "size": 99.8,
+        "complexity": 95.5,
+        "clean": 91.0,
+        "security": 100.0,
+        "loc": 590,
+        "classes_count": 13,
+        "functions_count": 56,
+        "max_cc": 8,
+        "max_cogc": 10,
+        "max_nesting": 3,
+        "findings_count": 15
+      }
+    }
+  ],
+  "paired_deltas": {
+    "gemini-carbon-medium": {
+      "tests_passed_delta": 0,
+      "composite_delta": 57.9,
+      "srp_delta": 7.3,
+      "size_delta": 49.9,
+      "complexity_delta": 62.9,
+      "clean_delta": 39.6,
+      "security_delta": 0.0,
+      "loc_delta": -65,
+      "max_cc_delta": -19,
+      "max_cogc_delta": -38,
+      "findings_delta": -54,
+      "total_time_ms_delta": 777.03
+    },
+    "gemini-hydrogen-medium": {
+      "tests_passed_delta": 0,
+      "composite_delta": 69.9,
+      "srp_delta": 16.4,
+      "size_delta": 76.4,
+      "complexity_delta": 68.3,
+      "clean_delta": 42.9,
+      "security_delta": 0.0,
+      "loc_delta": -113,
+      "max_cc_delta": -23,
+      "max_cogc_delta": -55,
+      "findings_delta": -43,
+      "total_time_ms_delta": 648.62
+    },
+    "gemini-neon-medium": {
+      "tests_passed_delta": 0,
+      "composite_delta": 71.7,
+      "srp_delta": 16.2,
+      "size_delta": 79.9,
+      "complexity_delta": 66.6,
+      "clean_delta": 47.6,
+      "security_delta": 0.0,
+      "loc_delta": -62,
+      "max_cc_delta": -20,
+      "max_cogc_delta": -50,
+      "findings_delta": -47,
+      "total_time_ms_delta": 780.03
+    }
+  }
+}

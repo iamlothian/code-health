@@ -1,0 +1,26 @@
+{
+  "python": {
+    "extension": "py",
+    "compile_cmd": null,
+    "run_cmd": ["{python}", "{solution}"],
+    "code_health_lang": "python"
+  },
+  "javascript": {
+    "extension": "js",
+    "compile_cmd": null,
+    "run_cmd": ["node", "{solution}"],
+    "code_health_lang": "javascript"
+  },
+  "typescript": {
+    "extension": "ts",
+    "compile_cmd": null,
+    "run_cmd": ["node", "--experimental-strip-types", "{solution}"],
+    "code_health_lang": "typescript"
+  },
+  "java": {
+    "extension": "java",
+    "compile_cmd": ["javac", "{solution}"],
+    "run_cmd": ["java", "-cp", "{run_dir}", "Solution"],
+    "code_health_lang": "java"
+  }
+}
