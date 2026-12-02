@@ -53,6 +53,7 @@ python <path-to-skill>/scripts/code_health.py src --lang typescript --framework 
 python <path-to-skill>/scripts/code_health.py src --framework nextjs --no-git
 python <path-to-skill>/scripts/code_health.py src --framework angular --no-git
 python <path-to-skill>/scripts/code_health.py src --no-dry --no-git
+python <path-to-skill>/scripts/code_health.py script.py --single-file --no-git
 
 # 6. Export JSON and Markdown scorecards
 python <path-to-skill>/scripts/code_health.py src tests --json-out scorecard.json --markdown-out HEALTH.md
@@ -88,6 +89,7 @@ Override automatic detection when necessary:
 - `--lang {auto,python,java,javascript,js,typescript,ts}`: Restrict discovery to a specific language.
 - `--framework {auto,spring-boot,react,nextjs,angular,none}`: Force or disable framework rules (e.g., `--framework none` for vanilla Java/JS/TS).
 - `--no-dry`: Disable intra-file and cross-file duplicate code (DRY) detection and Clean Code DRY penalties.
+- `--single-file`: Standalone single-file mode (raises ideal file LOC to 600 for Python/JS and 750 for TypeScript/Java, exempts TS `private` methods from public JSDoc checks, and exempts multi-class count when splitting across modules is disallowed).
 
 ---
 
@@ -174,7 +176,17 @@ flowchart TD
 2. **Isolate Worst Offenders:** Look at the Flagged Functions table. If composite is `< 90.0`, pick the lowest scoring function, component, or class.
 3. **Apply Targeted Refactor:** Consult the [Scoring Rubric Reference](references/scoring-rubric.md) and open the matching language/framework playbook(s) under `references/` for the file's detected profile (e.g., `typescript-playbook.md` + `react-playbook.md`), then apply the refactoring pattern matching each finding bullet.
 4. **Re-check Score:** Re-run the analyzer. Verify that the score increased and findings were resolved.
-5. **Verify Tests:** Run the project test suite (e.g. `pytest`, `mvn test`, `npm test` / `vitest`) to guarantee the refactoring preserved behavior.
+5. **Verify Behavior & Stateful Invariants:** Run the full project test suite (e.g. `pytest`, `mvn test`, `npm test` / `vitest`) after your **final** edit to guarantee the refactoring preserved behavior. For standalone/greenfield files without an existing suite, test every mutating command and boundary interaction (not just a single happy-path sample). When running TypeScript on strip-only runtimes (`node --experimental-strip-types`, `tsx`, `esbuild`), also run `tsc --noEmit --strict` when available since type-stripping performs zero compile-time checks.
+
+### Refactoring Guardrails (Anti-Gaming & Semantic Integrity)
+
+- **Never game the scorecard:**
+  - Never pack unrelated scalar attributes into lists, tuples, arrays, or untyped dicts (`self.stats = [0, 0, 0, -1]`, `this.stats[0]`) to bypass attribute caps — extract a named `@dataclass(slots=True)` or TypeScript `interface`/data holder instead.
+  - Never overload a field with dual meanings across different lifecycle phases — model distinct phases with explicit fields or discriminated unions.
+  - Never extract trivial 1–4 line single-use pass-through wrappers solely to shave 1 CC or 1 LOC point; extract helpers only when they name a coherent domain invariant or serve $\ge 2$ call sites.
+  - Stop refactoring once **Grade A ($\ge 90.0$)** is reached cleanly with zero critical findings — do not distort readable code chasing 98–100.
+- **Preserve algorithmic complexity & hot-path invariants:** Never degrade $O(N \log N)$ or $O(1)$ structures into linear scans, per-query `.sort()`, $O(Q^2)$ `Array.shift()` queues, or repeated snapshots to shrink method LOC or class fields; keep read-only query handlers side-effect-free.
+- **Preserve object-identity & lazy-deletion invariants:** When refactoring stateful loops (heaps, deques, caches), never mutate an object in place after marking it inactive for lazy deletion if containers may still hold a reference to it — construct a fresh instance or validate a generation/priority token.
 
 ---
 

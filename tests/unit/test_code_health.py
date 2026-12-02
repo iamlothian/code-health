@@ -9,6 +9,8 @@ from pathlib import Path
 import sys
 from typing import Any
 
+import pytest
+
 
 def _load_code_health():
     script_path = Path(__file__).resolve().parents[2] / "scripts" / "code_health.py"
@@ -220,5 +222,184 @@ def test_cli_single_file_and_folder_and_json_output(tmp_path: Path, capsys: Any)
     # 3. --fail-under gate returns non-zero when threshold exceeds score
     rc3 = ch.main([str(f1), "--no-git", "--fail-under", "101.0"])
     assert rc3 == 1
+
+
+def test_dataclass_allows_up_to_12_attrs_while_regular_class_penalizes_over_7() -> None:
+    ch = _load_code_health()
+    fields = "\n".join(f"    f{i}: int" for i in range(10))
+    dc_code = f'from dataclasses import dataclass\n\n@dataclass(slots=True)\nclass BigOrder:\n    """Order DTO."""\n{fields}\n'
+    reg_assigns = "\n".join(f"        self.f{i} = {i}" for i in range(10))
+    reg_code = f'class BigEngine:\n    """Regular class."""\n    def __init__(self) -> None:\n        """Init."""\n{reg_assigns}\n'
+    dc_node = ast.parse(dc_code).body[1]
+    reg_node = ast.parse(reg_code).body[0]
+    assert isinstance(dc_node, ast.ClassDef) and isinstance(reg_node, ast.ClassDef)
+    dc_rep = ch.analyze_class_node(dc_node, dc_code.splitlines(), "src/m.py", False, ch.RubricConfig())
+    reg_rep = ch.analyze_class_node(reg_node, reg_code.splitlines(), "src/e.py", False, ch.RubricConfig())
+    assert not any("self attributes=" in f for f in dc_rep.findings)
+    assert any("self attributes=" in f for f in reg_rep.findings)
+
+
+def test_fixed_index_list_packing_penalized_while_dynamic_indexing_clean() -> None:
+    ch = _load_code_health()
+    packed = "\n".join([
+        "class PackedBook:",
+        '    """Packs counters into list."""',
+        "    def __init__(self) -> None:",
+        '        """Init."""',
+        "        self.stats = [0, 0]",
+        "    def bump(self, px: int) -> None:",
+        '        """Update."""',
+        "        self.stats[0] += 1",
+        "        self.stats[1] = px",
+    ])
+    dynamic = "\n".join([
+        "class DynamicArr:",
+        '    """Uses dynamic index."""',
+        "    def __init__(self) -> None:",
+        '        """Init."""',
+        "        self.items = [0, 0]",
+        "    def put(self, idx: int, val: int) -> None:",
+        '        """Update."""',
+        "        self.items[idx] = val",
+    ])
+    p_node = ast.parse(packed).body[0]
+    d_node = ast.parse(dynamic).body[0]
+    assert isinstance(p_node, ast.ClassDef) and isinstance(d_node, ast.ClassDef)
+    p_rep = ch.analyze_class_node(p_node, packed.splitlines(), "src/p.py", False, ch.RubricConfig())
+    d_rep = ch.analyze_class_node(d_node, dynamic.splitlines(), "src/d.py", False, ch.RubricConfig())
+    assert any("fixed-index list packing on self.stats" in f for f in p_rep.findings)
+    assert not any("fixed-index list packing" in f for f in d_rep.findings)
+
+
+def test_single_use_micro_helper_sprawl_penalized_while_reused_helpers_clean(tmp_path: Path) -> None:
+    ch = _load_code_health()
+    helpers = "\n".join(f'def _h{i}(x: int) -> int:\n    return x + {i}\n' for i in range(6))
+    single_calls = " + ".join(f"_h{i}(v)" for i in range(6))
+    sprawl_code = f'"""Mod."""\n\n{helpers}\ndef run(v: int) -> int:\n    """Run."""\n    return {single_calls}\n'
+    reused_calls = " + ".join(f"_h{i}(v) + _h{i}(v + 1)" for i in range(6))
+    reused_code = f'"""Mod."""\n\n{helpers}\ndef run(v: int) -> int:\n    """Run."""\n    return {reused_calls}\n'
+    f_sprawl = tmp_path / "sprawl.py"
+    f_reused = tmp_path / "reused.py"
+    f_sprawl.write_text(sprawl_code, encoding="utf-8")
+    f_reused.write_text(reused_code, encoding="utf-8")
+    r_sprawl = ch.analyze_file(f_sprawl, tmp_path, set(), ch.RubricConfig())
+    r_reused = ch.analyze_file(f_reused, tmp_path, set(), ch.RubricConfig())
+    assert any("single-use micro-helpers" in f for f in r_sprawl.findings)
+    assert not any("single-use micro-helpers" in f for f in r_reused.findings)
+
+
+def test_single_file_cli_flag_relaxes_file_loc_and_multi_class_bloat(tmp_path: Path, capsys: Any) -> None:
+    ch = _load_code_health()
+    classes = "\n".join(
+        f'class Part{i}:\n    """Part {i}."""\n    def val(self) -> int:\n        """Get."""\n        return {i}\n'
+        for i in range(6)
+    )
+    filler = "\n".join(f"X_{i} = {i}" for i in range(380))
+    script = tmp_path / "standalone.py"
+    script.write_text(f'"""Standalone tool."""\n\n{classes}\n{filler}\n', encoding="utf-8")
+    ch.main([str(script), "--no-git", "--format", "json"])
+    norm = json.loads(capsys.readouterr().out)
+    ch.main([str(script), "--no-git", "--single-file", "--format", "json"])
+    single = json.loads(capsys.readouterr().out)
+    assert any("file LOC=" in f for f in norm["files"][0]["findings"])
+    assert any("non-model classes" in f for f in norm["files"][0]["findings"])
+    assert not any("file LOC=" in f for f in single["files"][0]["findings"])
+    assert not any("non-model classes" in f for f in single["files"][0]["findings"])
+
+
+def test_ts_single_use_micro_helper_sprawl_penalized_while_exports_and_reused_clean(
+    tmp_path: Path, capsys: Any
+) -> None:
+    pytest.importorskip("tree_sitter_typescript")
+    ch = _load_code_health()
+    priv_helpers = "\n".join(f"function h{i}(x: number): number {{ return x + {i}; }}" for i in range(6))
+    exp_helpers = "\n".join(
+        f"/** Public helper {i}. */\nexport function h{i}(x: number): number {{ return x + {i}; }}" for i in range(6)
+    )
+    single_calls = " + ".join(f"h{i}(v)" for i in range(6))
+    reused_calls = " + ".join(f"h{i}(v) + h{i}(v + 1)" for i in range(6))
+
+    p_sprawl = tmp_path / "sprawl.ts"
+    p_reused = tmp_path / "reused.ts"
+    p_export = tmp_path / "exported.ts"
+    p_sprawl.write_text(f"{priv_helpers}\nexport function run(v: number): number {{\n  return {single_calls};\n}}\n", encoding="utf-8")
+    p_reused.write_text(f"{priv_helpers}\nexport function run(v: number): number {{\n  return {reused_calls};\n}}\n", encoding="utf-8")
+    p_export.write_text(f"{exp_helpers}\nexport function run(v: number): number {{\n  return {single_calls};\n}}\n", encoding="utf-8")
+
+    reports = []
+    for path in (p_sprawl, p_reused, p_export):
+        ch.main([str(path), "--no-git", "--format", "json"])
+        reports.append(json.loads(capsys.readouterr().out)["files"][0]["findings"])
+    assert any("single-use micro-helpers" in f for f in reports[0])
+    assert not any("single-use micro-helpers" in f for f in reports[1])
+    assert not any("single-use micro-helpers" in f for f in reports[2])
+
+
+def test_ts_fixed_index_array_packing_penalized_while_dynamic_indexing_clean(
+    tmp_path: Path, capsys: Any
+) -> None:
+    pytest.importorskip("tree_sitter_typescript")
+    ch = _load_code_health()
+    packed = tmp_path / "packed.ts"
+    dynamic = tmp_path / "dynamic.ts"
+    packed.write_text(
+        "/** Packed stats. */\nexport class PackedBook {\n  private stats: number[] = [0, 0];\n"
+        "  /** Bump stats. */\n  public bump(px: number): void {\n    this.stats[0] += 1;\n    this.stats[1] = px;\n  }\n}\n",
+        encoding="utf-8",
+    )
+    dynamic.write_text(
+        "/** Dynamic array. */\nexport class DynamicArr {\n  private items: number[] = [0, 0];\n"
+        "  /** Update slot. */\n  public put(idx: number, val: number): void {\n    this.items[idx] = val;\n  }\n}\n",
+        encoding="utf-8",
+    )
+    ch.main([str(packed), "--no-git", "--format", "json"])
+    p_findings = json.loads(capsys.readouterr().out)["files"][0]["classes"][0]["findings"]
+    ch.main([str(dynamic), "--no-git", "--format", "json"])
+    d_findings = json.loads(capsys.readouterr().out)["files"][0]["classes"][0]["findings"]
+    assert any("fixed-index array packing on this.stats" in f for f in p_findings)
+    assert not any("fixed-index array packing" in f for f in d_findings)
+
+
+def test_ts_data_holder_class_allows_12_fields_and_single_file_exempts_private_jsdoc(
+    tmp_path: Path, capsys: Any
+) -> None:
+    pytest.importorskip("tree_sitter_typescript")
+    ch = _load_code_health()
+    fields = "\n".join(f"  public readonly f{i}: number;" for i in range(10))
+    params = ", ".join(f"f{i}: number" for i in range(4))
+    assigns = "\n".join(f"    this.f{i} = {i};" for i in range(10))
+    ts_file = tmp_path / "holder.ts"
+    ts_file.write_text(
+        f"/** Data holder. */\nexport class OrderData {{\n{fields}\n  constructor({params}) {{\n{assigns}\n  }}\n}}\n\n"
+        "/** Service. */\nexport class Service {\n  private val = 1;\n"
+        "  /** Public call. */\n  public readVal(): number {\n    const res = this.helper();\n    return res;\n  }\n"
+        "  private helper(): number {\n    return this.val;\n  }\n}\n",
+        encoding="utf-8",
+    )
+    ch.main([str(ts_file), "--no-git", "--format", "json"])
+    norm_cls = json.loads(capsys.readouterr().out)["files"][0]["classes"]
+    ch.main([str(ts_file), "--no-git", "--single-file", "--format", "json"])
+    single_cls = json.loads(capsys.readouterr().out)["files"][0]["classes"]
+    assert not any("self attributes=" in f for f in norm_cls[0]["findings"])
+    assert any("missing public docstring" in f for f in norm_cls[1]["methods"][1]["findings"])
+    assert not any("missing public docstring" in f for f in single_cls[1]["methods"][1]["findings"])
+
+
+def test_ts_single_file_raises_ideal_file_loc_to_750(tmp_path: Path, capsys: Any) -> None:
+    pytest.importorskip("tree_sitter_typescript")
+    ch = _load_code_health()
+    consts = "\n".join(f"const K_{i}: number = {i};" for i in range(690))
+    ts_file = tmp_path / "big_single.ts"
+    ts_file.write_text(
+        f"{consts}\n/** Entry. */\nexport function main(x: number): number {{\n  return x + K_0;\n}}\n",
+        encoding="utf-8",
+    )
+    ch.main([str(ts_file), "--no-git", "--format", "json"])
+    norm = json.loads(capsys.readouterr().out)["files"][0]["findings"]
+    ch.main([str(ts_file), "--no-git", "--single-file", "--format", "json"])
+    single = json.loads(capsys.readouterr().out)["files"][0]["findings"]
+    assert any("file LOC=" in f for f in norm)
+    assert not any("file LOC=" in f for f in single)
+
 
 

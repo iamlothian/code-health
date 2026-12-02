@@ -129,12 +129,16 @@ def _score_source_type_annotations_ir(
 
 
 def _score_source_clean_ir(
-    func: IRFunction, profile: BaseProfileProtocol | None = None, parent: IRClass | None = None
+    func: IRFunction,
+    profile: BaseProfileProtocol | None = None,
+    parent: IRClass | None = None,
+    single_file_mode: bool = False,
 ) -> tuple[float, list[str]]:
     findings: list[str] = []
     pen = 0.0
     ctor_exempt = func.name == "constructor" and profile is not None and not profile.requires_constructor_docstring(parent)
-    if not ctor_exempt and not func.has_docstring and not func.name.startswith("_"):
+    priv_exempt = single_file_mode and "private" in func.modifiers
+    if not (ctor_exempt or priv_exempt) and not func.has_docstring and not func.name.startswith("_"):
         p_doc = 5.0 if func.loc <= 10 else 10.0
         pen += p_doc
         findings.append(f"Clean: missing public docstring (-{p_doc:.1f} pts)")
@@ -164,6 +168,22 @@ def _score_security_ir(func: IRFunction, is_test: bool) -> tuple[float, list[str
     return 100.0 - pen, findings
 
 
+_DATA_CLASS_MARKERS = frozenset(
+    {"dataclass", "BaseModel", "TypedDict", "NamedTuple", "Entity", "Data", "Value", "Embeddable", "MappedSuperclass"}
+)
+
+
+def _resolve_ir_attr_cap(cls: IRClass, profile: BaseProfileProtocol, cfg: RubricConfig) -> int:
+    """Allow up to 12 attributes for annotated data containers and pure TypeScript data holders."""
+    cls_tags = {a.name.split(".")[-1] for a in cls.annotations} | {b.split(".")[-1] for b in cls.base_types}
+    is_ts_data_holder = (
+        profile.name == "typescript"
+        and not cls.annotations
+        and all(m.name == "constructor" for m in cls.methods)
+    )
+    return cfg.max_ideal_dataclass_attrs if ((cls_tags & _DATA_CLASS_MARKERS) or is_ts_data_holder) else cfg.max_ideal_class_attrs
+
+
 class UniversalIRScorer:
     """Scores IR models across SRP, Size, Complexity, Clean Code, and Security."""
 
@@ -185,7 +205,11 @@ class UniversalIRScorer:
         s_srp, f_srp = self._score_srp(func, concerns, ext_calls, is_entry, is_test)
         s_size, f_size = self._score_size(func, is_entry, is_test)
         s_comp, f_comp = self._score_complexity(func)
-        p_cln, f_cln = _score_test_clean_ir(func, self.profile) if is_test else _score_source_clean_ir(func, self.profile, parent)
+        p_cln, f_cln = (
+            _score_test_clean_ir(func, self.profile)
+            if is_test
+            else _score_source_clean_ir(func, self.profile, parent, self.cfg.single_file_mode)
+        )
         p_ex, f_ex = (0.0, []) if self.profile.name in {"javascript", "typescript"} else _check_ir_exceptions(func.except_handlers)
         s_clean = 100.0 - p_cln - p_ex
         s_sec, f_sec = (100.0, []) if self.profile.name in {"javascript", "typescript"} else _score_security_ir(func, is_test)
@@ -221,10 +245,11 @@ class UniversalIRScorer:
         a_cnt = len(cls.fields)
         total_cc = sum(m.cyclomatic_complexity for m in methods)
 
+        attr_cap = _resolve_ir_attr_cap(cls, self.profile, self.cfg)
         lcom_excess = 0 if self.profile.is_lcom4_exempt(cls) else (cls.lcom4 - 1) * int(m_cnt > 2)
         p_lcom, f_lcom = penalty_item(lcom_excess, 15.0, f"SRP: LCOM4={cls.lcom4} disconnected method groups")
         p_mc, f_mc = penalty_item(m_cnt - self.cfg.max_ideal_class_methods, 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
-        p_fc, f_fc = penalty_item(a_cnt - self.cfg.max_ideal_class_attrs, 4.0, f"SRP: self attributes={a_cnt} (>{self.cfg.max_ideal_class_attrs})")
+        p_fc, f_fc = penalty_item(a_cnt - attr_cap, 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
         s_srp = 100.0 - p_lcom - p_mc - p_fc
 
         p_loc, f_loc = penalty_item(cls.loc - self.cfg.max_ideal_class_loc, 0.4, f"Size: class LOC={cls.loc} (>{self.cfg.max_ideal_class_loc})")
@@ -234,7 +259,11 @@ class UniversalIRScorer:
         s_comp = 100.0 - p_cc
 
         p_doc, f_doc = penalty_item(int(not is_test and not cls.has_docstring), 15.0, "Clean: missing class docstring")
-        s_clean = 100.0 - p_doc
+        packed = getattr(cls, "packed_list_fields", [])
+        p_pack, f_pack = penalty_item(
+            len(packed), 10.0, f"Clean: fixed-index array packing on this.{', this.'.join(packed)} (use named fields or interface)", cap=20.0
+        )
+        s_clean = 100.0 - p_doc - p_pack
 
         raw_struct = (s_srp, s_size, s_comp, s_clean)
         blended = _blend_ir_class_methods(raw_struct, methods)
@@ -253,7 +282,7 @@ class UniversalIRScorer:
             lcom4=cls.lcom4,
             total_cc=total_cc,
             scores=DimensionScores.from_raw(final_scores, self.cfg),
-            findings=f_lcom + f_mc + f_fc + f_loc + f_cc + f_doc + rule_findings,
+            findings=f_lcom + f_mc + f_fc + f_loc + f_cc + f_doc + f_pack + rule_findings,
             methods=methods,
         )
 

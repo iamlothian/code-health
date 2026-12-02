@@ -36,9 +36,12 @@ class RubricConfig:
     max_ideal_class_loc: int = 200
     max_ideal_class_methods: int = 10
     max_ideal_class_attrs: int = 7
+    max_ideal_dataclass_attrs: int = 12
     max_ideal_class_cc: int = 25
     max_ideal_file_loc: int = 350
     max_mid_file_loc: int = 600
+    max_ideal_micro_helpers: int = 4
+    single_file_mode: bool = False
     max_ideal_internal_imports: int = 5
     max_ideal_commits: int = 8
     dry_min_tokens: int = 35

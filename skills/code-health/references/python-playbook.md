@@ -41,10 +41,10 @@ This reference provides targeted refactoring patterns to resolve deterministic c
   - *Note on Contract & Schema Docstrings:* For FastMCP tools, Typer CLI commands, or OpenAPI generators, docstrings form the runtime API contract (`openapi.json`, `--help`). Never truncate or delete docstring sections (`Args:`, `Returns:`) simply to reduce LOC.
 - **Finding: `Size: file LOC=X (>350)`**
   - *Cause:* Module exceeds 350 lines of code.
-  - *Fix:* Partition large files into cohesive submodules grouped by domain or workflow (e.g. `test_cli_contracts.py` -> `test_cli_contracts_workspace.py`, `test_cli_contracts_scaffold.py`, with an `__init__.py` re-exporting if necessary).
+  - *Fix:* Partition large files into cohesive submodules grouped by domain or workflow (e.g. `test_cli_contracts.py` -> `test_cli_contracts_workspace.py`, `test_cli_contracts_scaffold.py`, with an `__init__.py` re-exporting if necessary). For standalone single-file scripts where splitting is disallowed, pass `--single-file`.
 - **Finding: `Size: params=X (>4)`**
   - *Cause:* Function accepts more than 4 arguments (or > 6 for `@app.command` entrypoints).
-  - *Fix:* Group related parameters into a dataclass, `@dataclass(frozen=True)`, or `TypedDict`.
+  - *Fix:* Group related parameters into a `@dataclass(slots=True)`, `@dataclass(frozen=True, slots=True)`, or `TypedDict`.
 - **Finding: `Size: nesting depth=X (>3)`**
   - *Cause:* Deeply nested `if`, `for`, `while`, or `try` blocks.
   - *Fix:* Invert `if` conditions to use early returns / guard clauses:
@@ -95,6 +95,12 @@ This reference provides targeted refactoring patterns to resolve deterministic c
 - **Finding: `Clean (DRY): DRY-XXX (type1|type2|type3, N toks, M LOC) L<start>-<end> in <symbol> matches <peer>:<start>-<end> (<peer_symbol>)`**
   - *Cause:* Exact (`type1`), identifier/literal-renamed (`type2`), or gapped/near-miss (`type3`) duplicated logic meeting thresholds ($\ge 35$ tokens / $\ge 5$ lines in source files; $\ge 55$ tokens / $\ge 8$ lines inside test functions).
   - *Fix:* Extract shared domain validators, parsers, or formatters into a reusable helper function (parameterized by changing inputs/callbacks). In test suites, consolidate repeated multi-step setup/assert workflows into `@pytest.mark.parametrize` or focused verification helpers while keeping test cases self-contained (`tests/` ignores module-level static fixture data when test functions are present).
+- **Finding: `Clean: fixed-index list packing on self.<attr> (use named fields or @dataclass)`**
+  - *Cause:* Unrelated scalar fields packed into fixed-index positional lists (`self.stats = [0, 0, 0, -1]`) to bypass class attribute limits.
+  - *Fix:* Replace positional slots with explicit named fields on a `@dataclass(slots=True)` (exempt models allow up to 12 attributes).
+- **Finding: `Clean: X single-use micro-helpers (<=3 LOC, >4)`**
+  - *Cause:* Excessive module-level fragmentation into trivial 1–3 line private functions each referenced at most once solely to shave CC/LOC.
+  - *Fix:* Inline trivial pass-through wrappers or consolidate related operations into a cohesive class method.
 
 ---
 
@@ -110,3 +116,11 @@ This reference provides targeted refactoring patterns to resolve deterministic c
   - *Fix:* Call `.resolve()` and verify path containment (e.g., `target_path.is_relative_to(safe_root)`).
 - **Finding: `Security: file mutation (L...) before branch checkout (L...)`**
   - *Fix:* Ensure Git branch checkouts occur before file modifications, not after.
+
+---
+
+## 6. Refactoring Anti-Patterns & Hot-Path Hygiene
+
+- **Avoid Metric Gaming:** Never hide state in magic-index arrays/tuples, never overload a field's meaning across lifecycle states, and never split trivial 1–2 line single-use wrappers solely to hit `CC <= 5`. Once a file cleanly reaches Grade A ($\ge 90.0$) with zero critical findings, stop refactoring.
+- **Stateful Invariants (Lazy Deletion / Aliased References):** If a container (`deque`, `heapq`, cache) still holds a reference to an inactive item, **never** mutate that item in place and reactivate it; construct a new object or enforce a fresh priority/generation token check on read.
+- **Hot-Path Overhead:** When decomposing latency-sensitive loops, use `@dataclass(slots=True)` on domain records and avoid allocating transient request/DTO objects on every iteration inside tight inner loops.

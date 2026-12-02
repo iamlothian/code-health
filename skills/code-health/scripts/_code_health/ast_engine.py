@@ -50,13 +50,49 @@ def count_effective_loc(node: ast.AST, source_lines: list[str]) -> int:
     return max(1, sum(1 for s in valid if s and not s.startswith("#")))
 
 
-def has_exempt_base(class_node: ast.ClassDef) -> bool:
-    """Return True if class inherits from a data model, enum, exception, or dataclass."""
+def _is_data_container(class_node: ast.ClassDef) -> bool:
+    """Return True if class is a @dataclass, BaseModel, TypedDict, or NamedTuple data container."""
     bases = {getattr(b, "id", getattr(b, "attr", "")) for b in class_node.bases}
     decs = [d.func if isinstance(d, ast.Call) else d for d in class_node.decorator_list]
     dec_names = {getattr(t, "id", getattr(t, "attr", "")) for t in decs}
+    return bool((bases & {"BaseModel", "TypedDict", "NamedTuple"}) or ("dataclass" in dec_names))
+
+
+def has_exempt_base(class_node: ast.ClassDef) -> bool:
+    """Return True if class inherits from a data model, enum, exception, or dataclass."""
+    bases = {getattr(b, "id", getattr(b, "attr", "")) for b in class_node.bases}
     suffix_match = [n for n in bases if n.endswith(("Error", "Exception"))]
-    return bool((bases & EXEMPT_LCOM_BASES) or suffix_match or ("dataclass" in dec_names))
+    return bool((bases & EXEMPT_LCOM_BASES) or suffix_match or _is_data_container(class_node))
+
+
+def _record_self_subscript(
+    sub: ast.Subscript, tracker: dict[str, tuple[set[int], bool, bool]]
+) -> None:
+    """Record constant/dynamic index and write-access info for a self.<attr>[...] node."""
+    val = sub.value
+    if not (isinstance(val, ast.Attribute) and isinstance(val.value, ast.Name) and val.value.id == "self"):
+        return
+    indices, has_dyn, has_write = tracker.get(val.attr, (set(), False, False))
+    slc = sub.slice
+    is_const_idx = isinstance(slc, ast.Constant) and type(slc.value) is int and slc.value >= 0
+    if is_const_idx:
+        indices.add(slc.value)  # type: ignore[arg-type]
+    else:
+        has_dyn = True
+    has_write = has_write or isinstance(sub.ctx, ast.Store)
+    tracker[val.attr] = (indices, has_dyn, has_write)
+
+
+def _detect_fixed_index_list_packing(class_node: ast.ClassDef) -> list[str]:
+    """Detect self.<attr> attributes written via >=2 distinct fixed integer indices without dynamic indexing."""
+    tracker: dict[str, tuple[set[int], bool, bool]] = {}
+    for node in ast.walk(class_node):
+        if isinstance(node, ast.Subscript):
+            _record_self_subscript(node, tracker)
+    return sorted(
+        attr for attr, (indices, has_dyn, has_write) in tracker.items()
+        if not has_dyn and len(indices) >= 2 and has_write
+    )
 
 
 class ControlFlowVisitor:
@@ -302,14 +338,19 @@ class UnitScorer:
     def _score_class_structure(self, node: ast.ClassDef, loc: int, stats: tuple[int, int, int, int]) -> tuple[tuple[float, float, float, float], list[str]]:
         """Score class-level structural SRP, size, complexity, and docstring hygiene."""
         m_cnt, a_cnt, lcom4, total_cc = stats
+        attr_cap = self.cfg.max_ideal_dataclass_attrs if _is_data_container(node) else self.cfg.max_ideal_class_attrs
         p_lcom, f_lcom = penalty_item((lcom4 - 1) * int(m_cnt > 2), 15.0, f"SRP: LCOM4={lcom4} disconnected method groups")
         p_mth, f_mth = penalty_item(m_cnt - self.cfg.max_ideal_class_methods, 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
-        p_atr, f_atr = penalty_item(a_cnt - self.cfg.max_ideal_class_attrs, 4.0, f"SRP: self attributes={a_cnt} (>{self.cfg.max_ideal_class_attrs})")
+        p_atr, f_atr = penalty_item(a_cnt - attr_cap, 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
         p_loc, f_loc = penalty_item(loc - self.cfg.max_ideal_class_loc, 0.4, f"Size: class LOC={loc} (>{self.cfg.max_ideal_class_loc})")
         p_cc, f_cc = penalty_item(total_cc - self.cfg.max_ideal_class_cc, 1.5, f"Complexity: total class CC={total_cc} (>{self.cfg.max_ideal_class_cc})")
         no_doc = int(not self.ctx.is_test) * int(not node.name.startswith("_")) * int(ast.get_docstring(node) is None)
         p_doc, f_doc = penalty_item(no_doc, 15.0, "Clean: missing class docstring")
-        return (100.0 - p_lcom - p_mth - p_atr, 100.0 - p_loc, 100.0 - p_cc, 100.0 - p_doc), f_lcom + f_mth + f_atr + f_loc + f_cc + f_doc
+        packed = [] if self.ctx.is_test else _detect_fixed_index_list_packing(node)
+        p_pack, f_pack = penalty_item(
+            len(packed), 10.0, f"Clean: fixed-index list packing on self.{', self.'.join(packed)} (use named fields or @dataclass)", cap=20.0
+        )
+        return (100.0 - p_lcom - p_mth - p_atr, 100.0 - p_loc, 100.0 - p_cc, 100.0 - p_doc - p_pack), f_lcom + f_mth + f_atr + f_loc + f_cc + f_doc + f_pack
 
     def _score_srp(
         self, node: ast.FunctionDef | ast.AsyncFunctionDef, concerns: list[str], ext_calls: int, is_entry: bool

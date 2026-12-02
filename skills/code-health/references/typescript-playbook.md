@@ -102,3 +102,22 @@ Test files (`*.test.{ts,tsx,mts,cts}`, `*.spec.{ts,tsx,mts,cts}`, `*_test.*`, `t
 - **Finding: `Clean (Test): test has 0 assertions (-30.0 pts)`** / **`Clean (Test): X assertions in single test (>8)`** (`-3.0 pts` per assertion over `8`, capped at `-30.0 pts`)
   - *Fix:* Keep each `it`/`test` block focused with `1–8` explicit typed `expect(...)` assertions and avoid `any` or `@ts-ignore` in test files (compare [`zod_firstparty.test.ts`](../../../samples/typescript/bad/zod_firstparty.test.ts) with [`zod_validations.test.ts`](../../../samples/typescript/good/zod_validations.test.ts)).
 
+---
+
+## 7. Anti-Gaming, Encapsulation & Performance Preservation
+
+- **Avoid Single-Use Micro-Helper Sprawl (`> 4` unexported/private `<= 4 LOC` single-use helpers, `-3.0 pts` each, capped at `-18.0 pts`):**
+  - *Cause:* Extracting trivial 1–3 line predicates, comparators, sequence allocators, or pass-through factories purely to satisfy `Size: LOC>25` or `Complexity: CC>5` obscures control flow without adding abstraction value.
+  - *Fix:* Keep trivial 1–3 line predicates, comparators, and counters inline unless reused across $\ge 2$ call sites or representing a meaningful domain invariant. Under `--single-file`, `private` methods are already exempt from public JSDoc penalties and file ideal LOC is `750`, so stop refactoring once clean **Grade A ($\ge 90.0$)** is reached.
+
+- **Prefer Discriminated Unions & Named Interfaces over Field Overloading or Array Packing (`Clean: fixed-index array packing on this.<attr>`):**
+  - *Cause:* Packing unrelated scalars into tuples/arrays (`this.stats[0]`, `this.stats[1]`) or overloading fields across lifecycle phases hides intent and creates subtle state bugs.
+  - *Fix:* Use discriminated unions (`type TrackedOrder = RestingOrder | PendingStopOrder`) and cohesive state holder classes/interfaces (`<= 12` fields for pure TypeScript data holders). Encapsulate internal `Map`/`Set` registries behind methods rather than exposing mutable state bags across classes.
+
+- **Preserve Asymptotic Complexity & I/O Throughput During Refactoring:**
+  - *Cause:* Simplifying classes or splitting methods can accidentally replace $O(N \log N)$ / $O(1)$ indices with full-map scans, per-query `Array.from(keys).sort()`, $O(Q^2)$ `queue.shift()` loops, or repeated level snapshots, or introduce async `readline.createInterface` overhead in high-throughput CLIs.
+  - *Fix:* Keep indexed heaps/counters intact, use explicit head-index cursors instead of `Array.shift()` for FIFO/BFS queues, keep read-only query handlers (`BOOK`/`STATS`) side-effect-free (do not insert empty registry entries on unknown keys), and prefer buffered `fs.readFileSync(0)` + chunked stdout flushing for large batch stdin workloads.
+
+- **Strip-Only Runtime Verification (`node --experimental-strip-types`):**
+  - Type-stripping runtimes execute `.ts` without running `tsc` type checks. When refactoring complex stateful pipelines, run `tsc --noEmit --strict` when available and verify compound stateful edge cases (atomic `FOK` with `ICEBERG` FIFO replenishment under STP, `MODIFY` priority/qty transitions, and multi-hop `STOP_LIMIT` cascades) after your final edit.
+
