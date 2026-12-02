@@ -1,0 +1,1475 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/code_health_showdown_benchmark/showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 8,
+  "functions_count": 43,
+  "scores": {
+    "srp": 98.8,
+    "size": 99.0,
+    "complexity": 90.4,
+    "clean": 97.0,
+    "security": 100.0,
+    "composite": 97.0,
+    "grade": "A"
+  },
+  "src_scores": {
+    "srp": 98.8,
+    "size": 99.0,
+    "complexity": 90.4,
+    "clean": 97.0,
+    "security": 100.0,
+    "composite": 97.0,
+    "grade": "A"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+      "is_test": false,
+      "loc": 491,
+      "internal_imports": [],
+      "duplicate_blocks": 1,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 98.8,
+        "size": 99.0,
+        "complexity": 90.4,
+        "clean": 97.0,
+        "security": 100.0,
+        "composite": 97.0,
+        "grade": "A"
+      },
+      "findings": [
+        "Clean (DRY): DRY-001 (type3, 81.1%, 53 toks, 6 LOC) L461-466 in MatchingEngine.cmd_modify matches showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py:503-508 (MatchingEngine.cmd_book) (-3.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 12,
+          "end_lineno": 32,
+          "loc": 18,
+          "methods_count": 1,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "total_qty",
+              "qualname": "Order.total_qty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 30,
+              "end_lineno": 32,
+              "loc": 2,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "SymbolStats",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 36,
+          "end_lineno": 42,
+          "loc": 5,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 0,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": []
+        },
+        {
+          "name": "RiskLedger",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 45,
+          "end_lineno": 65,
+          "loc": 16,
+          "methods_count": 4,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 5,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "RiskLedger.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 48,
+              "end_lineno": 50,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "set_limit",
+              "qualname": "RiskLedger.set_limit",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 52,
+              "end_lineno": 54,
+              "loc": 2,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "adjust",
+              "qualname": "RiskLedger.adjust",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 56,
+              "end_lineno": 58,
+              "loc": 2,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "exceeds",
+              "qualname": "RiskLedger.exceeds",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 60,
+              "end_lineno": 65,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "BookSide",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 68,
+          "end_lineno": 129,
+          "loc": 54,
+          "methods_count": 7,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 20,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 98.3,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 99.7,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "BookSide.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 71,
+              "end_lineno": 76,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "price_key",
+              "qualname": "BookSide.price_key",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 78,
+              "end_lineno": 80,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "adjust_visible",
+              "qualname": "BookSide.adjust_visible",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 82,
+              "end_lineno": 91,
+              "loc": 9,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add_order",
+              "qualname": "BookSide.add_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 93,
+              "end_lineno": 99,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "remove_order",
+              "qualname": "BookSide.remove_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 101,
+              "end_lineno": 105,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "peek_best",
+              "qualname": "BookSide.peek_best",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 107,
+              "end_lineno": 114,
+              "loc": 7,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "top_levels",
+              "qualname": "BookSide.top_levels",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 116,
+              "end_lineno": 129,
+              "loc": 13,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 8,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 88.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 97.6,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=8 (>5) (-12.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "StopBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 132,
+          "end_lineno": 159,
+          "loc": 24,
+          "methods_count": 3,
+          "attrs_count": 3,
+          "lcom4": 1,
+          "total_cc": 8,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "StopBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 135,
+              "end_lineno": 138,
+              "loc": 4,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add",
+              "qualname": "StopBook.add",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 140,
+              "end_lineno": 146,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "pop_triggered",
+              "qualname": "StopBook.pop_triggered",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 148,
+              "end_lineno": 159,
+              "loc": 11,
+              "params_count": 2,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 7,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 162,
+          "end_lineno": 182,
+          "loc": 16,
+          "methods_count": 4,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 6,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "SymbolBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 165,
+              "end_lineno": 170,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "side_for",
+              "qualname": "SymbolBook.side_for",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 172,
+              "end_lineno": 174,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "opposite_for",
+              "qualname": "SymbolBook.opposite_for",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 176,
+              "end_lineno": 178,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "open_order_count",
+              "qualname": "SymbolBook.open_order_count",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 180,
+              "end_lineno": 182,
+              "loc": 2,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "OrderMatcher",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 263,
+          "end_lineno": 391,
+          "loc": 120,
+          "methods_count": 8,
+          "attrs_count": 6,
+          "lcom4": 1,
+          "total_cc": 26,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 96.1,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 99.2,
+            "grade": "A"
+          },
+          "findings": [
+            "Complexity: total class CC=26 (>25) (-1.5 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "OrderMatcher.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 266,
+              "end_lineno": 278,
+              "loc": 13,
+              "params_count": 4,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "next_prio",
+              "qualname": "OrderMatcher.next_prio",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 280,
+              "end_lineno": 283,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_consume_resting",
+              "qualname": "OrderMatcher._consume_resting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 285,
+              "end_lineno": 304,
+              "loc": 19,
+              "params_count": 3,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_execute_fill",
+              "qualname": "OrderMatcher._execute_fill",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 306,
+              "end_lineno": 324,
+              "loc": 18,
+              "params_count": 3,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_cancel_resting_stp",
+              "qualname": "OrderMatcher._cancel_resting_stp",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 326,
+              "end_lineno": 331,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "match_and_rest",
+              "qualname": "OrderMatcher.match_and_rest",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 333,
+              "end_lineno": 353,
+              "loc": 20,
+              "params_count": 2,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 11,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 80.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 96.1,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=8 (>5) (-12.0 pts)",
+                "Complexity: cognitive=11 (>8) (-7.5 pts)"
+              ]
+            },
+            {
+              "name": "_rest_or_cancel",
+              "qualname": "OrderMatcher._rest_or_cancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 355,
+              "end_lineno": 372,
+              "loc": 17,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 4,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "submit_and_cascade",
+              "qualname": "OrderMatcher.submit_and_cascade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 374,
+              "end_lineno": 391,
+              "loc": 17,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 5,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "MatchingEngine",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 394,
+          "end_lineno": 548,
+          "loc": 143,
+          "methods_count": 11,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 37,
+          "scores": {
+            "srp": 96.0,
+            "size": 99.9,
+            "complexity": 80.2,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 94.8,
+            "grade": "A"
+          },
+          "findings": [
+            "SRP: methods=11 (>10) (-4.0 pts)",
+            "Complexity: total class CC=37 (>25) (-18.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "MatchingEngine.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 397,
+              "end_lineno": 402,
+              "loc": 6,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_get_book",
+              "qualname": "MatchingEngine._get_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 404,
+              "end_lineno": 409,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cmd_risk",
+              "qualname": "MatchingEngine.cmd_risk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 411,
+              "end_lineno": 413,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cmd_place",
+              "qualname": "MatchingEngine.cmd_place",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 415,
+              "end_lineno": 441,
+              "loc": 26,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 7,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 98.5,
+                "complexity": 88.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 97.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Size: LOC=26 (>25) (-1.5 pts)",
+                "Complexity: CC=8 (>5) (-12.0 pts)"
+              ]
+            },
+            {
+              "name": "cmd_cancel",
+              "qualname": "MatchingEngine.cmd_cancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 443,
+              "end_lineno": 457,
+              "loc": 14,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cmd_modify",
+              "qualname": "MatchingEngine.cmd_modify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 459,
+              "end_lineno": 476,
+              "loc": 17,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 5,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 92.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.4,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=7 (>5) (-8.0 pts)"
+              ]
+            },
+            {
+              "name": "_modify_in_place",
+              "qualname": "MatchingEngine._modify_in_place",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 478,
+              "end_lineno": 486,
+              "loc": 8,
+              "params_count": 4,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_modify_reset",
+              "qualname": "MatchingEngine._modify_reset",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 488,
+              "end_lineno": 499,
+              "loc": 11,
+              "params_count": 4,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cmd_book",
+              "qualname": "MatchingEngine.cmd_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 501,
+              "end_lineno": 512,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 4,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cmd_stats",
+              "qualname": "MatchingEngine.cmd_stats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 514,
+              "end_lineno": 529,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "process_line",
+              "qualname": "MatchingEngine.process_line",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+              "lineno": 531,
+              "end_lineno": 548,
+              "loc": 17,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "_prices_cross",
+          "qualname": "_prices_cross",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 185,
+          "end_lineno": 191,
+          "loc": 6,
+          "params_count": 4,
+          "max_nesting": 1,
+          "cyclomatic_complexity": 3,
+          "cognitive_complexity": 2,
+          "returns_count": 3,
+          "concerns": [],
+          "external_calls_count": 0,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "_pop_sim_best",
+          "qualname": "_pop_sim_best",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 194,
+          "end_lineno": 211,
+          "loc": 17,
+          "params_count": 3,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 9,
+          "cognitive_complexity": 9,
+          "returns_count": 3,
+          "concerns": [
+            "domain_computation"
+          ],
+          "external_calls_count": 1,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 81.5,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 96.3,
+            "grade": "A"
+          },
+          "findings": [
+            "Complexity: CC=9 (>5) (-16.0 pts)",
+            "Complexity: cognitive=9 (>8) (-2.5 pts)"
+          ]
+        },
+        {
+          "name": "_can_fill_fok",
+          "qualname": "_can_fill_fok",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 214,
+          "end_lineno": 239,
+          "loc": 25,
+          "params_count": 3,
+          "max_nesting": 4,
+          "cyclomatic_complexity": 8,
+          "cognitive_complexity": 16,
+          "returns_count": 3,
+          "concerns": [],
+          "external_calls_count": 5,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 90.0,
+            "complexity": 68.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 73.0,
+            "grade": "C"
+          },
+          "findings": [
+            "Size: nesting depth=4 (>3) (-10.0 pts)",
+            "Complexity: CC=8 (>5) (-12.0 pts)",
+            "Complexity: cognitive=16 (>8) (-20.0 pts)"
+          ]
+        },
+        {
+          "name": "_sim_fill_step",
+          "qualname": "_sim_fill_step",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 242,
+          "end_lineno": 260,
+          "loc": 18,
+          "params_count": 6,
+          "max_nesting": 1,
+          "cyclomatic_complexity": 3,
+          "cognitive_complexity": 2,
+          "returns_count": 1,
+          "concerns": [
+            "domain_computation"
+          ],
+          "external_calls_count": 2,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 88.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Size: params=6 (>4) (-12.0 pts)"
+          ]
+        },
+        {
+          "name": "main",
+          "qualname": "main",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+          "lineno": 551,
+          "end_lineno": 558,
+          "loc": 7,
+          "params_count": 0,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 4,
+          "cognitive_complexity": 4,
+          "returns_count": 0,
+          "concerns": [
+            "domain_computation"
+          ],
+          "external_calls_count": 2,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        }
+      ],
+      "duplicated_loc": 6,
+      "duplication_ratio": 1.22,
+      "dry_score": 97.0
+    }
+  ],
+  "dry": {
+    "total_loc": 491,
+    "duplicated_loc": 6,
+    "duplication_ratio": 1.22,
+    "dry_score": 97.0,
+    "clone_groups_count": 1,
+    "type1_groups": 0,
+    "type2_groups": 0,
+    "type3_groups": 1,
+    "intra_file_groups": 1,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8113,
+        "tokens": 53,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+            "start_line": 461,
+            "end_line": 466,
+            "symbol": "MatchingEngine.cmd_modify",
+            "loc": 6,
+            "token_count": 53
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-hydrogen-medium/code-health/solution.py",
+            "start_line": 503,
+            "end_line": 508,
+            "symbol": "MatchingEngine.cmd_book",
+            "loc": 6,
+            "token_count": 46
+          }
+        ]
+      }
+    ]
+  }
+}

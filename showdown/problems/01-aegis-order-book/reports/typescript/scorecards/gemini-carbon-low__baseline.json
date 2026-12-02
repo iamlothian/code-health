@@ -1,0 +1,1530 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/code_health_showdown_benchmark/showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 5,
+  "functions_count": 37,
+  "scores": {
+    "srp": 70.3,
+    "size": 9.6,
+    "complexity": 22.8,
+    "clean": 46.5,
+    "security": 100.0,
+    "composite": 14.6,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 70.3,
+    "size": 9.6,
+    "complexity": 22.8,
+    "clean": 46.5,
+    "security": 100.0,
+    "composite": 14.6,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+      "is_test": false,
+      "loc": 847,
+      "internal_imports": [],
+      "duplicate_blocks": 10,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 70.3,
+        "size": 9.6,
+        "complexity": 22.8,
+        "clean": 46.5,
+        "security": 100.0,
+        "composite": 14.6,
+        "grade": "F"
+      },
+      "findings": [
+        "Size: file LOC=847 (>750) (-14.5 pts)",
+        "Clean (DRY): DRY-001 (type3, 87.0%, 69 toks, 9 LOC) L350-358 in MatchingEngine.handlePlace matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:392-403 (MatchingEngine.handlePlace), showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:405-424 (MatchingEngine.handlePlace) (-6.0 pts)",
+        "Clean (DRY): DRY-002 (type3, 84.8%, 47 toks, 10 LOC) L105-114 in BinaryHeap.siftUp matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:128-137 (BinaryHeap.siftDown) (-3.0 pts)",
+        "Clean (DRY): DRY-003 (type2, 37 toks, 9 LOC) L679-687 in MatchingEngine.collectTriggeredStops matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:696-704 (MatchingEngine.collectTriggeredStops) (-4.0 pts)",
+        "Clean (DRY): DRY-004 (type2, 73 toks, 8 LOC) L902-909 in MatchingEngine.handleBook matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:911-918 (MatchingEngine.handleBook) (-4.0 pts)",
+        "Clean (DRY): DRY-005 (type3, 83.0%, 53 toks, 8 LOC) L289-296 in MatchingEngine.getAccount matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:298-305 (MatchingEngine.getBook) (-3.0 pts)",
+        "Clean (DRY): DRY-006 (type2, 47 toks, 6 LOC) L766-772 in MatchingEngine.handleCancel matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:800-808 (MatchingEngine.handleModify) (-4.0 pts)",
+        "Clean (DRY): DRY-007 (type3, 98.9%, 50 toks, 7 LOC) L673-679 in MatchingEngine.collectTriggeredStops matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:690-696 (MatchingEngine.collectTriggeredStops) (-3.0 pts)",
+        "Clean (DRY): DRY-008 (type3, 91.5%, 47 toks, 7 LOC) L892-899 in MatchingEngine.handleBook matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:923-929 (MatchingEngine.handleStats) (-3.0 pts)",
+        "Clean (DRY): DRY-009 (type2, 42 toks, 7 LOC) L439-445 in MatchingEngine.restOrderOnBook matches showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts:448-454 (MatchingEngine.removeRestingOrderFromBook) (-4.0 pts)",
+        "Clean (DRY): duplication_ratio=11.2% (>10.0%) (-0.6 pts)"
+      ],
+      "classes": [
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 26,
+          "end_lineno": 67,
+          "loc": 38,
+          "methods_count": 4,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 7,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 96.6,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "PriceLevel.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 32,
+              "end_lineno": 34,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "pushBack",
+              "qualname": "PriceLevel.pushBack",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 36,
+              "end_lineno": 46,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "remove",
+              "qualname": "PriceLevel.remove",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 48,
+              "end_lineno": 62,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "isEmpty",
+              "qualname": "PriceLevel.isEmpty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 64,
+              "end_lineno": 66,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BinaryHeap",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 69,
+          "end_lineno": 138,
+          "loc": 63,
+          "methods_count": 7,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 17,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 98.9,
+            "clean": 80.4,
+            "security": 100.0,
+            "composite": 96.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "BinaryHeap.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 73,
+              "end_lineno": 75,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "push",
+              "qualname": "BinaryHeap.push",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 77,
+              "end_lineno": 80,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "peek",
+              "qualname": "BinaryHeap.peek",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 82,
+              "end_lineno": 84,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "pop",
+              "qualname": "BinaryHeap.pop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 86,
+              "end_lineno": 96,
+              "loc": 11,
+              "params_count": 0,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "size",
+              "qualname": "BinaryHeap.size",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 98,
+              "end_lineno": 100,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "siftUp",
+              "qualname": "BinaryHeap.siftUp",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 102,
+              "end_lineno": 114,
+              "loc": 13,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "siftDown",
+              "qualname": "BinaryHeap.siftDown",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 116,
+              "end_lineno": 137,
+              "loc": 22,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 7,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 92.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.4,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=7 (>5) (-8.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BookSide",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 140,
+          "end_lineno": 211,
+          "loc": 67,
+          "methods_count": 5,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 23,
+          "scores": {
+            "srp": 98.2,
+            "size": 100.0,
+            "complexity": 97.1,
+            "clean": 76.2,
+            "security": 100.0,
+            "composite": 95.3,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "BookSide.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 146,
+              "end_lineno": 153,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 9,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 93.5,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 98.0,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=6 (>5) (-4.0 pts)",
+                "Complexity: cognitive=9 (>8) (-2.5 pts)",
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addOrder",
+              "qualname": "BookSide.addOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 155,
+              "end_lineno": 166,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeOrder",
+              "qualname": "BookSide.removeOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 168,
+              "end_lineno": 176,
+              "loc": 9,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "bestLevel",
+              "qualname": "BookSide.bestLevel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 178,
+              "end_lineno": 189,
+              "loc": 12,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "topLevels",
+              "qualname": "BookSide.topLevels",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 191,
+              "end_lineno": 210,
+              "loc": 20,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 5,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 9,
+              "is_test": false,
+              "scores": {
+                "srp": 91.0,
+                "size": 100.0,
+                "complexity": 92.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 93.9,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=9 (>6) (-9.0 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 213,
+          "end_lineno": 237,
+          "loc": 20,
+          "methods_count": 1,
+          "attrs_count": 11,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "constructor",
+              "qualname": "SymbolBook.constructor",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 234,
+              "end_lineno": 236,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MatchingEngine",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 252,
+          "end_lineno": 934,
+          "loc": 578,
+          "methods_count": 19,
+          "attrs_count": 6,
+          "lcom4": 1,
+          "total_cc": 125,
+          "scores": {
+            "srp": 60.4,
+            "size": 0.0,
+            "complexity": 0.0,
+            "clean": 81.3,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: methods=19 (>10) (-36.0 pts)",
+            "Size: class LOC=578 (>200) (-100.0 pts)",
+            "Complexity: total class CC=125 (>25) (-100.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "flushIfNeeded",
+              "qualname": "MatchingEngine.flushIfNeeded",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 260,
+              "end_lineno": 265,
+              "loc": 6,
+              "params_count": 0,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "flushAll",
+              "qualname": "MatchingEngine.flushAll",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 267,
+              "end_lineno": 272,
+              "loc": 6,
+              "params_count": 0,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "emit",
+              "qualname": "MatchingEngine.emit",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 274,
+              "end_lineno": 277,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "nextPrio",
+              "qualname": "MatchingEngine.nextPrio",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 279,
+              "end_lineno": 282,
+              "loc": 4,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "nextTradeSeq",
+              "qualname": "MatchingEngine.nextTradeSeq",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 284,
+              "end_lineno": 287,
+              "loc": 4,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "getAccount",
+              "qualname": "MatchingEngine.getAccount",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 289,
+              "end_lineno": 296,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "getBook",
+              "qualname": "MatchingEngine.getBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 298,
+              "end_lineno": 305,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleRisk",
+              "qualname": "MatchingEngine.handleRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 307,
+              "end_lineno": 310,
+              "loc": 4,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "handlePlace",
+              "qualname": "MatchingEngine.handlePlace",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 312,
+              "end_lineno": 437,
+              "loc": 113,
+              "params_count": 9,
+              "max_nesting": 5,
+              "cyclomatic_complexity": 18,
+              "cognitive_complexity": 32,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 11,
+              "is_test": false,
+              "scores": {
+                "srp": 85.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
+                "Size: LOC=113 (>25) (-100.0 pts)",
+                "Size: params=9 (>4) (-30.0 pts)",
+                "Size: nesting depth=5 (>3) (-20.0 pts)",
+                "Complexity: CC=18 (>5) (-76.0 pts)",
+                "Complexity: cognitive=32 (>8) (-60.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "restOrderOnBook",
+              "qualname": "MatchingEngine.restOrderOnBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 439,
+              "end_lineno": 446,
+              "loc": 8,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "removeRestingOrderFromBook",
+              "qualname": "MatchingEngine.removeRestingOrderFromBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 448,
+              "end_lineno": 455,
+              "loc": 8,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "canFillFok",
+              "qualname": "MatchingEngine.canFillFok",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 457,
+              "end_lineno": 552,
+              "loc": 79,
+              "params_count": 6,
+              "max_nesting": 5,
+              "cyclomatic_complexity": 22,
+              "cognitive_complexity": 39,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 98.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=79 (>25) (-100.0 pts)",
+                "Size: params=6 (>4) (-12.0 pts)",
+                "Size: nesting depth=5 (>3) (-20.0 pts)",
+                "Complexity: CC=22 (>5) (-100.0 pts)",
+                "Complexity: cognitive=39 (>8) (-77.5 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "executeMatching",
+              "qualname": "MatchingEngine.executeMatching",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 554,
+              "end_lineno": 667,
+              "loc": 96,
+              "params_count": 8,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 19,
+              "cognitive_complexity": 38,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 9,
+              "is_test": false,
+              "scores": {
+                "srp": 91.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 98.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=9 (>6) (-9.0 pts)",
+                "Size: LOC=96 (>25) (-100.0 pts)",
+                "Size: params=8 (>4) (-24.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=19 (>5) (-83.0 pts)",
+                "Complexity: cognitive=38 (>8) (-75.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "collectTriggeredStops",
+              "qualname": "MatchingEngine.collectTriggeredStops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 669,
+              "end_lineno": 710,
+              "loc": 37,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 10,
+              "cognitive_complexity": 15,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 82.0,
+                "complexity": 62.5,
+                "clean": 96.0,
+                "security": 100.0,
+                "composite": 67.5,
+                "grade": "D"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)",
+                "Size: LOC=37 (>25) (-18.0 pts)",
+                "Complexity: CC=10 (>5) (-20.0 pts)",
+                "Complexity: cognitive=15 (>8) (-17.5 pts)",
+                "Clean (TS): 2 non-null assertion(s) ('!') bypass strict null checks (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "runStopCascade",
+              "qualname": "MatchingEngine.runStopCascade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 712,
+              "end_lineno": 762,
+              "loc": 42,
+              "params_count": 3,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 8,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 9,
+              "is_test": false,
+              "scores": {
+                "srp": 91.0,
+                "size": 74.5,
+                "complexity": 96.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 79.5,
+                "grade": "C"
+              },
+              "findings": [
+                "SRP: high external call fan-out=9 (>6) (-9.0 pts)",
+                "Size: LOC=42 (>25) (-25.5 pts)",
+                "Complexity: CC=6 (>5) (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "handleCancel",
+              "qualname": "MatchingEngine.handleCancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 764,
+              "end_lineno": 789,
+              "loc": 21,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handleModify",
+              "qualname": "MatchingEngine.handleModify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 791,
+              "end_lineno": 890,
+              "loc": 85,
+              "params_count": 3,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 19,
+              "cognitive_complexity": 20,
+              "returns_count": 4,
+              "concerns": [],
+              "external_calls_count": 12,
+              "is_test": false,
+              "scores": {
+                "srp": 82.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 88.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=12 (>6) (-18.0 pts)",
+                "Size: LOC=85 (>25) (-100.0 pts)",
+                "Complexity: CC=19 (>5) (-83.0 pts)",
+                "Complexity: cognitive=20 (>8) (-30.0 pts)",
+                "Complexity: returns=4 (>3) (-4.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)",
+                "Clean (TS): 1 non-null assertion(s) ('!') bypass strict null checks (-2.0 pts)"
+              ]
+            },
+            {
+              "name": "handleBook",
+              "qualname": "MatchingEngine.handleBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 892,
+              "end_lineno": 921,
+              "loc": 26,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 7,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 98.5,
+                "complexity": 92.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 96.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Size: LOC=26 (>25) (-1.5 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handleStats",
+              "qualname": "MatchingEngine.handleStats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+              "lineno": 923,
+              "end_lineno": 933,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "main",
+          "qualname": "main",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+          "lineno": 936,
+          "end_lineno": 988,
+          "loc": 47,
+          "params_count": 0,
+          "max_nesting": 8,
+          "cyclomatic_complexity": 12,
+          "cognitive_complexity": 48,
+          "returns_count": 0,
+          "concerns": [],
+          "external_calls_count": 14,
+          "is_test": false,
+          "scores": {
+            "srp": 76.0,
+            "size": 17.0,
+            "complexity": 0.0,
+            "clean": 90.0,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: high external call fan-out=14 (>6) (-24.0 pts)",
+            "Size: LOC=47 (>25) (-33.0 pts)",
+            "Size: nesting depth=8 (>3) (-50.0 pts)",
+            "Complexity: CC=12 (>5) (-34.0 pts)",
+            "Complexity: cognitive=48 (>8) (-100.0 pts)",
+            "Clean: missing public docstring (-10.0 pts)"
+          ]
+        }
+      ],
+      "duplicated_loc": 95,
+      "duplication_ratio": 11.22,
+      "dry_score": 65.4
+    }
+  ],
+  "dry": {
+    "total_loc": 847,
+    "duplicated_loc": 95,
+    "duplication_ratio": 11.22,
+    "dry_score": 65.4,
+    "clone_groups_count": 9,
+    "type1_groups": 0,
+    "type2_groups": 4,
+    "type3_groups": 5,
+    "intra_file_groups": 9,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8696,
+        "tokens": 69,
+        "loc": 20,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 350,
+            "end_line": 358,
+            "symbol": "MatchingEngine.handlePlace",
+            "loc": 9,
+            "token_count": 35
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 392,
+            "end_line": 403,
+            "symbol": "MatchingEngine.handlePlace",
+            "loc": 12,
+            "token_count": 59
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 405,
+            "end_line": 424,
+            "symbol": "MatchingEngine.handlePlace",
+            "loc": 20,
+            "token_count": 69
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8481,
+        "tokens": 47,
+        "loc": 10,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 105,
+            "end_line": 114,
+            "symbol": "BinaryHeap.siftUp",
+            "loc": 10,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 128,
+            "end_line": 137,
+            "symbol": "BinaryHeap.siftDown",
+            "loc": 10,
+            "token_count": 47
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 37,
+        "loc": 9,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 679,
+            "end_line": 687,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 9,
+            "token_count": 37
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 696,
+            "end_line": 704,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 9,
+            "token_count": 37
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 73,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 902,
+            "end_line": 909,
+            "symbol": "MatchingEngine.handleBook",
+            "loc": 8,
+            "token_count": 73
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 911,
+            "end_line": 918,
+            "symbol": "MatchingEngine.handleBook",
+            "loc": 8,
+            "token_count": 73
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8302,
+        "tokens": 53,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 289,
+            "end_line": 296,
+            "symbol": "MatchingEngine.getAccount",
+            "loc": 8,
+            "token_count": 53
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 298,
+            "end_line": 305,
+            "symbol": "MatchingEngine.getBook",
+            "loc": 8,
+            "token_count": 49
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 47,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 766,
+            "end_line": 772,
+            "symbol": "MatchingEngine.handleCancel",
+            "loc": 6,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 800,
+            "end_line": 808,
+            "symbol": "MatchingEngine.handleModify",
+            "loc": 8,
+            "token_count": 47
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-007",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9886,
+        "tokens": 50,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 673,
+            "end_line": 679,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 7,
+            "token_count": 50
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 690,
+            "end_line": 696,
+            "symbol": "MatchingEngine.collectTriggeredStops",
+            "loc": 7,
+            "token_count": 50
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-008",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9149,
+        "tokens": 47,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 892,
+            "end_line": 899,
+            "symbol": "MatchingEngine.handleBook",
+            "loc": 7,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 923,
+            "end_line": 929,
+            "symbol": "MatchingEngine.handleStats",
+            "loc": 7,
+            "token_count": 43
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-009",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 42,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 439,
+            "end_line": 445,
+            "symbol": "MatchingEngine.restOrderOnBook",
+            "loc": 7,
+            "token_count": 42
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/typescript/gemini-carbon-low/baseline/solution.ts",
+            "start_line": 448,
+            "end_line": 454,
+            "symbol": "MatchingEngine.removeRestingOrderFromBook",
+            "loc": 7,
+            "token_count": 42
+          }
+        ]
+      }
+    ]
+  }
+}

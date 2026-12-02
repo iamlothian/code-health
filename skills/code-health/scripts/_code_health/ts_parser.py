@@ -32,7 +32,12 @@ from _code_health.ir_models import (
     MissingNativeParserError,
 )
 from _code_health.js_parser import _calc_js_lcom4, _collect_this_assignments
-from _code_health.ts_smells import _TSSmells, collect_syntax_errors, count_unclaimed_ts_ignores
+from _code_health.ts_smells import (
+    _TSSmells,
+    collect_syntax_errors,
+    count_unclaimed_ts_ignores,
+    detect_ts_fixed_index_array_packing,
+)
 
 _LOOP_CF_TYPES = frozenset({"for_statement", "for_in_statement", "for_of_statement", "while_statement", "do_statement", "if_statement"})
 _NESTED_CF_TYPES = _LOOP_CF_TYPES | frozenset({"switch_statement", "try_statement", "catch_clause", "with_statement"})
@@ -261,6 +266,15 @@ def _extract_param_properties(ctor_node: Any, bytes_: bytes) -> list[IRField]:
     return fields
 
 
+def _method_modifiers(m_node: Any, bytes_: bytes) -> tuple[str, ...]:
+    """Extract abstract and accessibility modifiers from a TS method node."""
+    mods = ["abstract"] if m_node.type == "abstract_method_signature" else []
+    acc = find_first_child(m_node, "accessibility_modifier")
+    if acc is not None:
+        mods.append(get_node_text(acc, bytes_).strip())
+    return tuple(mods)
+
+
 class TSClassExtractor:
     """Extracts methods, fields (including parameter properties), and LCOM4 for a TypeScript class."""
 
@@ -295,7 +309,7 @@ class TSClassExtractor:
                 prop = find_first_child(m, "property_identifier")
                 m_name = get_node_text(prop, self.bytes) if prop else "<method>"
                 is_abs = m.type == "abstract_method_signature"
-                mods = ("abstract",) if is_abs else ()
+                mods = _method_modifiers(m, self.bytes)
                 decs = tuple(extract_decorators(m, self.bytes))
                 spec = _TSFuncSpec(m_name, f"{self.name}.{m_name}", is_test, self.field_names, claimed, mods, annotations=decs)
                 fn_body = None if is_abs else find_first_child(m, "statement_block")
@@ -339,16 +353,17 @@ def _extract_ts_prop_func(prop_node: Any, obj_name: str, ctx: _TSCtx) -> IRFunct
     return _build_ts_ir_function(spec, val, find_first_child(val, "statement_block") or val, ctx)
 
 
-def _extract_ts_var_funcs(decl: Any, ctx: _TSCtx) -> list[IRFunction]:
+def _extract_ts_var_funcs(decl: Any, ctx: _TSCtx, is_exported: bool = False) -> list[IRFunction]:
     """Extract arrow/function variables, wrapped HOC callables, and object literal methods."""
     id_n = find_first_child(decl, "identifier")
     if not id_n:
         return []
     v_name = get_node_text(id_n, ctx.bytes)
     val = unwrap_wrapper_callable(decl, ctx.bytes)
+    mods = ("export",) if is_exported else ()
     if val:
         var_type = find_first_child(decl, "type_annotation")
-        spec = _TSFuncSpec(v_name, v_name, ctx.is_test, None, ctx.claimed, var_type_node=var_type, doc_node=decl)
+        spec = _TSFuncSpec(v_name, v_name, ctx.is_test, None, ctx.claimed, mods, var_type_node=var_type, doc_node=decl)
         return [_build_ts_ir_function(spec, val, find_first_child(val, "statement_block") or val, ctx)]
     val_root = find_first_child(decl, "as_expression") or find_first_child(decl, "satisfies_expression") or decl
     obj = find_first_child(val_root, "object")
@@ -359,26 +374,26 @@ def _extract_ts_units(root: Any, ctx: _TSCtx) -> tuple[list[IRClass], list[IRFun
     """Traverse CST root and extract classes, functions, imports, and unclaimed ignores."""
     classes, functions, imports = [], [], []
 
-    def dispatch(node: Any) -> None:
+    def dispatch(node: Any, is_exported: bool = False) -> None:
         t = node.type
         if t == "import_statement" and (src := find_first_child(node, "string")):
             imports.append(get_node_text(src, ctx.bytes).strip("\"'`"))
         elif t == "export_statement":
             for c in [ch for ch in node.children if ch.type in _EXPORTED_UNIT_TYPES]:
-                dispatch(c)
+                dispatch(c, True)
         elif t in {"class_declaration", "abstract_class_declaration"}:
             ext = TSClassExtractor(node, ctx.bytes, ctx.lines)
             methods, lcom4 = ext.extract_methods(ctx.is_test, ctx.claimed)
-            cls_decs = extract_decorators(node, ctx.bytes)
-            classes.append(IRClass(ext.name, ext.name, node.start_point[0] + 1, node.end_point[0] + 1, count_effective_loc(node, ctx.lines), cls_decs, [], ext.fields, methods, lcom4, has_doc_comment(node, ctx.lines)))
+            packed = detect_ts_fixed_index_array_packing(node, ctx.bytes)
+            classes.append(IRClass(ext.name, ext.name, node.start_point[0] + 1, node.end_point[0] + 1, count_effective_loc(node, ctx.lines), extract_decorators(node, ctx.bytes), [], ext.fields, methods, lcom4, has_doc_comment(node, ctx.lines), packed))
         elif t in {"function_declaration", "generator_function_declaration"}:
             n = find_first_child(node, "identifier")
             f_name = get_node_text(n, ctx.bytes) if n else "anonymous"
-            decs = tuple(extract_decorators(node, ctx.bytes))
-            functions.append(_build_ts_ir_function(_TSFuncSpec(f_name, f_name, ctx.is_test, None, ctx.claimed, annotations=decs), node, find_first_child(node, "statement_block"), ctx))
+            mods = ("export",) if is_exported else ()
+            functions.append(_build_ts_ir_function(_TSFuncSpec(f_name, f_name, ctx.is_test, None, ctx.claimed, mods, annotations=tuple(extract_decorators(node, ctx.bytes))), node, find_first_child(node, "statement_block"), ctx))
         elif t in {"lexical_declaration", "variable_declaration"}:
             for d in [c for c in node.children if c.type == "variable_declarator"]:
-                functions.extend(_extract_ts_var_funcs(d, ctx))
+                functions.extend(_extract_ts_var_funcs(d, ctx, is_exported))
         elif t == "expression_statement" and (call := find_first_child(node, "call_expression")):
             _process_ts_test_call(call, functions, ctx)
 

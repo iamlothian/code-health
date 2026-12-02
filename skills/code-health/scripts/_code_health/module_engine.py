@@ -60,6 +60,50 @@ class _ModuleMetrics:
     imp_cnt: int
     mid_imp: int
     gstat: GitFileStats | None
+    micro_helpers: int = 0
+
+
+def _count_single_use_micro_helpers(tree: ast.Module, functions: list[FunctionReport]) -> int:
+    """Count private top-level functions (<=3 LOC) referenced at most once in the module."""
+    candidates = {
+        f.name for f in functions if f.name.startswith("_") and not f.name.startswith("__") and f.loc <= 3
+    }
+    if not candidates:
+        return 0
+    counts: dict[str, int] = defaultdict(int)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id in candidates:
+            counts[node.id] += 1
+    return sum(1 for name in candidates if counts[name] <= 1)
+
+
+def _file_loc_penalty(loc: int, cfg: RubricConfig, language: str = "python") -> tuple[float, list[str]]:
+    """Compute file LOC size penalty respecting --single-file mode."""
+    base_ideal, base_mid = (750, 1050) if language in {"typescript", "java"} else (600, 900)
+    ideal = max(cfg.max_ideal_file_loc, base_ideal) if cfg.single_file_mode else cfg.max_ideal_file_loc
+    mid = max(cfg.max_mid_file_loc, base_mid) if cfg.single_file_mode else cfg.max_mid_file_loc
+    loc_pen = round(max(0, min(loc, mid) - ideal) * 0.15 + max(0, loc - mid) * 0.25, 1)
+    return penalty_item(loc_pen, 1.0, f"Size: file LOC={loc} (>{ideal})", cap=100.0)
+
+
+def _count_ir_single_use_micro_helpers(ir_mod: object) -> int:
+    """Count private or unexported <=4 LOC IR helpers invoked at most once across the module."""
+    top_fns = list(getattr(ir_mod, "functions", []))
+    classes = list(getattr(ir_mod, "classes", []))
+    counts: dict[str, int] = defaultdict(int)
+    for fn in top_fns + [m for c in classes for m in getattr(c, "methods", [])]:
+        for call in fn.calls:
+            counts[call.name.split(".")[-1]] += 1
+    top_micro = sum(
+        1 for f in top_fns
+        if "." not in f.qualname and "export" not in f.modifiers and f.loc <= 4 and counts[f.name] <= 1
+    )
+    cls_micro = sum(
+        1 for c in classes for m in getattr(c, "methods", [])
+        if m.name != "constructor" and ("private" in m.modifiers or m.name.startswith("_"))
+        and m.loc <= 4 and counts[m.name] <= 1
+    )
+    return top_micro + cls_micro
 
 
 @dataclass(frozen=True, slots=True)
@@ -240,7 +284,10 @@ class ModuleAnalyzer:
         classes, functions, non_exempt_cls = self._analyze_units(tree, lines, meta.rel_path, meta.is_test)
         loc = count_effective_loc(tree, lines)
         int_imports, mid_imports = _extract_module_imports(tree, self.internal_packages)
-        m_info = _ModuleMetrics(tree, loc, meta.is_test, non_exempt_cls, len(functions), len(int_imports), mid_imports, meta.gstat)
+        micro_helpers = 0 if meta.is_test else _count_single_use_micro_helpers(tree, functions)
+        m_info = _ModuleMetrics(
+            tree, loc, meta.is_test, non_exempt_cls, len(functions), len(int_imports), mid_imports, meta.gstat, micro_helpers
+        )
         mod_scores, findings = self._score_module(m_info)
         scores = self._blend_scores(mod_scores, classes, functions)
         stream = None
@@ -280,11 +327,17 @@ class ModuleAnalyzer:
         functions = [scorer.score_function(f, rel_path, is_test) for f in ir_mod.functions]  # type: ignore[attr-defined]
 
         srp_pen, g_findings = self._score_git_srp(gstat) if gstat else (0.0, [])
-        mod_loc_pen = round(max(0, min(loc, self.cfg.max_mid_file_loc) - self.cfg.max_ideal_file_loc) * 0.15 + max(0, loc - self.cfg.max_mid_file_loc) * 0.25, 1)
-        p_loc, f_loc = penalty_item(mod_loc_pen, 1.0, f"Size: file LOC={loc} (>{self.cfg.max_ideal_file_loc})", cap=100.0)
+        p_loc, f_loc = _file_loc_penalty(loc, self.cfg, language=getattr(ir_mod, "language", "python"))
         ts_ig = getattr(ir_mod, "ts_ignore_count", 0)
         p_ts, f_ts = penalty_item(
             ts_ig, 10.0, f"Clean (TS): {ts_ig} '@ts-ignore'/'@ts-nocheck' directive(s) suppress compiler checks", cap=20.0
+        )
+        micro_cnt = 0 if is_test else _count_ir_single_use_micro_helpers(ir_mod)
+        p_micro, f_micro = penalty_item(
+            micro_cnt - self.cfg.max_ideal_micro_helpers,
+            3.0,
+            f"Clean: {micro_cnt} single-use micro-helpers (<=4 LOC, >{self.cfg.max_ideal_micro_helpers}) — avoid artificial fragmentation",
+            cap=18.0,
         )
 
         mod_penalties = profile.evaluate_module(ir_mod)
@@ -298,11 +351,11 @@ class ModuleAnalyzer:
         mod_scores = (
             100.0 - srp_pen - dim_pens["srp"],
             100.0 - p_loc - dim_pens["size"],
-            100.0 - p_ts - dim_pens["clean"],
+            100.0 - p_ts - p_micro - dim_pens["clean"],
             100.0 - dim_pens["security"],
         )
         scores = self._blend_scores(mod_scores, classes, functions)
-        return FileReport(rel_path, is_test, loc, [], 0, 0, gstat, scores, g_findings + f_loc + f_ts + mod_findings, classes, functions)
+        return FileReport(rel_path, is_test, loc, [], 0, 0, gstat, scores, g_findings + f_loc + f_ts + f_micro + mod_findings, classes, functions)
 
     def _analyze_units(
         self, tree: ast.Module, lines: list[str], rel_path: str, is_test: bool
@@ -321,16 +374,22 @@ class ModuleAnalyzer:
 
     def _score_module(self, m: _ModuleMetrics) -> tuple[tuple[float, float, float], list[str]]:
         srp, f_srp = self._score_module_srp(m)
-        loc_pen = round(max(0, min(m.loc, self.cfg.max_mid_file_loc) - self.cfg.max_ideal_file_loc) * 0.15 + max(0, m.loc - self.cfg.max_mid_file_loc) * 0.25, 1)
-        p_loc, f_loc = penalty_item(loc_pen, 1.0, f"Size: file LOC={m.loc} (>{self.cfg.max_ideal_file_loc})", cap=100.0)
+        p_loc, f_loc = _file_loc_penalty(m.loc, self.cfg)
         no_doc = int(not m.is_test) * int(ast.get_docstring(m.tree) is None)
         p_doc, f_doc = penalty_item(no_doc, 10.0, "Clean: missing module docstring")
         p_mid, f_mid = penalty_item(m.mid_imp, 4.0, f"Clean: {m.mid_imp} mid-file/late import(s)", cap=20.0)
-        return (srp, 100.0 - p_loc, 100.0 - p_doc - p_mid), f_srp + f_loc + f_doc + f_mid
+        p_micro, f_micro = penalty_item(
+            (m.micro_helpers - self.cfg.max_ideal_micro_helpers) * int(not m.is_test),
+            3.0,
+            f"Clean: {m.micro_helpers} single-use micro-helpers (<=3 LOC, >{self.cfg.max_ideal_micro_helpers}) — avoid artificial fragmentation",
+            cap=18.0,
+        )
+        return (srp, 100.0 - p_loc, 100.0 - p_doc - p_mid - p_micro), f_srp + f_loc + f_doc + f_mid + f_micro
 
     def _score_module_srp(self, m: _ModuleMetrics) -> tuple[float, list[str]]:
         src_mult = int(not m.is_test)
-        p1, f1 = penalty_item((m.non_exempt_cls - 4) * src_mult, 3.0, f"SRP: {m.non_exempt_cls} non-model classes in single module")
+        cls_mult = 0 if self.cfg.single_file_mode else src_mult
+        p1, f1 = penalty_item((m.non_exempt_cls - 4) * cls_mult, 3.0, f"SRP: {m.non_exempt_cls} non-model classes in single module")
         p2, f2 = penalty_item((m.fn_cnt - 15) * src_mult, 3.0, f"SRP: {m.fn_cnt} top-level functions in module (>15)")
         p3, f3 = penalty_item((m.imp_cnt - self.cfg.max_ideal_internal_imports) * src_mult, 5.0, f"SRP: imports {m.imp_cnt} internal modules (>{self.cfg.max_ideal_internal_imports})")
         g_pen, g_findings = self._score_git_srp(m.gstat) if m.gstat else (0.0, [])

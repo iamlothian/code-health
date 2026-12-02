@@ -1,0 +1,1120 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/code_health_showdown_benchmark/showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 4,
+  "functions_count": 25,
+  "scores": {
+    "srp": 80.1,
+    "size": 19.9,
+    "complexity": 28.9,
+    "clean": 43.4,
+    "security": 100.0,
+    "composite": 24.9,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 80.1,
+    "size": 19.9,
+    "complexity": 28.9,
+    "clean": 43.4,
+    "security": 100.0,
+    "composite": 24.9,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+      "is_test": false,
+      "loc": 652,
+      "internal_imports": [],
+      "duplicate_blocks": 7,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 80.1,
+        "size": 19.9,
+        "complexity": 28.9,
+        "clean": 43.4,
+        "security": 100.0,
+        "composite": 24.9,
+        "grade": "F"
+      },
+      "findings": [
+        "Size: file LOC=652 (>600) (-7.8 pts)",
+        "Clean: missing module docstring (-10.0 pts)",
+        "Clean (DRY): DRY-001 (type2, 42 toks, 11 LOC) L422-432 in MatchingEngine._match_and_rest matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:550-560 (MatchingEngine.handle_place) (-4.0 pts)",
+        "Clean (DRY): DRY-002 (type3, 98.0%, 50 toks, 10 LOC) L187-196 in SymbolBook.best_ask_level matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:198-207 (SymbolBook.best_bid_level) (-3.0 pts)",
+        "Clean (DRY): DRY-003 (type3, 94.3%, 46 toks, 9 LOC) L431-439 in MatchingEngine._match_and_rest matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:451-459 (MatchingEngine._match_and_rest) (-3.0 pts)",
+        "Clean (DRY): DRY-004 (type1, 39 toks, 8 LOC) L90-97 in PriceLevel.remove matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:109-116 (PriceLevel.move_to_back) (-5.0 pts)",
+        "Clean (DRY): DRY-005 (type2, 44 toks, 6 LOC) L624-631 in MatchingEngine.handle_modify matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:683-688 (MatchingEngine.handle_book) (-4.0 pts)",
+        "Clean (DRY): DRY-006 (type2, 41 toks, 6 LOC) L473-478 in MatchingEngine._collect_triggered_stops matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:481-486 (MatchingEngine._collect_triggered_stops) (-4.0 pts)",
+        "Clean (DRY): DRY-007 (type2, 38 toks, 6 LOC) L160-165 in SymbolBook.add_resting matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py:166-171 (SymbolBook.add_resting) (-4.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+          "lineno": 16,
+          "end_lineno": 64,
+          "loc": 48,
+          "methods_count": 1,
+          "attrs_count": 15,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 68.0,
+            "size": 44.5,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 49.5,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: self attributes=15 (>7) (-32.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "Order.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 35,
+              "end_lineno": 64,
+              "loc": 30,
+              "params_count": 12,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 44.5,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 49.5,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=30 (>25) (-7.5 pts)",
+                "Size: params=12 (>4) (-48.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+          "lineno": 67,
+          "end_lineno": 123,
+          "loc": 53,
+          "methods_count": 4,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 11,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 96.6,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "PriceLevel.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 70,
+              "end_lineno": 75,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "append",
+              "qualname": "PriceLevel.append",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 77,
+              "end_lineno": 87,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "remove",
+              "qualname": "PriceLevel.remove",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 89,
+              "end_lineno": 104,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 4,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "move_to_back",
+              "qualname": "PriceLevel.move_to_back",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 106,
+              "end_lineno": 123,
+              "loc": 18,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 6,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+          "lineno": 126,
+          "end_lineno": 234,
+          "loc": 103,
+          "methods_count": 6,
+          "attrs_count": 13,
+          "lcom4": 1,
+          "total_cc": 29,
+          "scores": {
+            "srp": 76.0,
+            "size": 99.8,
+            "complexity": 81.4,
+            "clean": 78.3,
+            "security": 100.0,
+            "composite": 85.8,
+            "grade": "B"
+          },
+          "findings": [
+            "SRP: self attributes=13 (>7) (-24.0 pts)",
+            "Complexity: total class CC=29 (>25) (-6.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "SymbolBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 143,
+              "end_lineno": 156,
+              "loc": 14,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add_resting",
+              "qualname": "SymbolBook.add_resting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 158,
+              "end_lineno": 173,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 6,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "remove_resting",
+              "qualname": "SymbolBook.remove_resting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 175,
+              "end_lineno": 185,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 5,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "best_ask_level",
+              "qualname": "SymbolBook.best_ask_level",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 187,
+              "end_lineno": 196,
+              "loc": 10,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "best_bid_level",
+              "qualname": "SymbolBook.best_bid_level",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 198,
+              "end_lineno": 207,
+              "loc": 10,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "top_levels_str",
+              "qualname": "SymbolBook.top_levels_str",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 209,
+              "end_lineno": 234,
+              "loc": 26,
+              "params_count": 2,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 14,
+              "cognitive_complexity": 19,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 98.5,
+                "complexity": 24.5,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 29.5,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=26 (>25) (-1.5 pts)",
+                "Complexity: CC=14 (>5) (-48.0 pts)",
+                "Complexity: cognitive=19 (>8) (-27.5 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MatchingEngine",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+          "lineno": 237,
+          "end_lineno": 726,
+          "loc": 435,
+          "methods_count": 14,
+          "attrs_count": 8,
+          "lcom4": 1,
+          "total_cc": 106,
+          "scores": {
+            "srp": 80.0,
+            "size": 0.0,
+            "complexity": 0.0,
+            "clean": 80.7,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: methods=14 (>10) (-16.0 pts)",
+            "SRP: self attributes=8 (>7) (-4.0 pts)",
+            "Size: class LOC=435 (>200) (-94.0 pts)",
+            "Complexity: total class CC=106 (>25) (-100.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "MatchingEngine.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 249,
+              "end_lineno": 257,
+              "loc": 9,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_get_book",
+              "qualname": "MatchingEngine._get_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 259,
+              "end_lineno": 264,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_next_prio",
+              "qualname": "MatchingEngine._next_prio",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 266,
+              "end_lineno": 268,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_simulate_fok",
+              "qualname": "MatchingEngine._simulate_fok",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 270,
+              "end_lineno": 325,
+              "loc": 53,
+              "params_count": 6,
+              "max_nesting": 5,
+              "cyclomatic_complexity": 20,
+              "cognitive_complexity": 50,
+              "returns_count": 4,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 23.0,
+                "complexity": 0.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=53 (>25) (-45.0 pts)",
+                "Size: params=6 (>4) (-12.0 pts)",
+                "Size: nesting depth=5 (>3) (-20.0 pts)",
+                "Complexity: CC=20 (>5) (-90.0 pts)",
+                "Complexity: cognitive=50 (>8) (-100.0 pts)",
+                "Complexity: returns=4 (>3) (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "_match_and_rest",
+              "qualname": "MatchingEngine._match_and_rest",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 327,
+              "end_lineno": 466,
+              "loc": 129,
+              "params_count": 10,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 28,
+              "cognitive_complexity": 60,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=129 (>25) (-100.0 pts)",
+                "Size: params=10 (>4) (-36.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=28 (>5) (-100.0 pts)",
+                "Complexity: cognitive=60 (>8) (-100.0 pts)"
+              ]
+            },
+            {
+              "name": "_collect_triggered_stops",
+              "qualname": "MatchingEngine._collect_triggered_stops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 468,
+              "end_lineno": 490,
+              "loc": 20,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 9,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 85.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 97.1,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=8 (>5) (-12.0 pts)",
+                "Complexity: cognitive=9 (>8) (-2.5 pts)"
+              ]
+            },
+            {
+              "name": "_trigger_stops_bfs",
+              "qualname": "MatchingEngine._trigger_stops_bfs",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 492,
+              "end_lineno": 519,
+              "loc": 27,
+              "params_count": 3,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 7,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 97.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Size: LOC=27 (>25) (-3.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_risk",
+              "qualname": "MatchingEngine.handle_risk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 521,
+              "end_lineno": 524,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_place",
+              "qualname": "MatchingEngine.handle_place",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 526,
+              "end_lineno": 596,
+              "loc": 60,
+              "params_count": 1,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 10,
+              "cognitive_complexity": 15,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 37.5,
+                "complexity": 62.5,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 42.5,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=60 (>25) (-62.5 pts)",
+                "Complexity: CC=10 (>5) (-20.0 pts)",
+                "Complexity: cognitive=15 (>8) (-17.5 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_cancel",
+              "qualname": "MatchingEngine.handle_cancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 598,
+              "end_lineno": 619,
+              "loc": 20,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_modify",
+              "qualname": "MatchingEngine.handle_modify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 621,
+              "end_lineno": 679,
+              "loc": 50,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 14,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 62.5,
+                "complexity": 58.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 63.0,
+                "grade": "D"
+              },
+              "findings": [
+                "Size: LOC=50 (>25) (-37.5 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=14 (>8) (-15.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_book",
+              "qualname": "MatchingEngine.handle_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 681,
+              "end_lineno": 690,
+              "loc": 10,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_stats",
+              "qualname": "MatchingEngine.handle_stats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 692,
+              "end_lineno": 702,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "run",
+              "qualname": "MatchingEngine.run",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+              "lineno": 704,
+              "end_lineno": 726,
+              "loc": 22,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 24,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 33.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 38.0,
+                "grade": "F"
+              },
+              "findings": [
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=24 (>8) (-40.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        }
+      ],
+      "functions": [],
+      "duplicated_loc": 56,
+      "duplication_ratio": 8.59,
+      "dry_score": 73.0
+    }
+  ],
+  "dry": {
+    "total_loc": 652,
+    "duplicated_loc": 56,
+    "duplication_ratio": 8.59,
+    "dry_score": 73.0,
+    "clone_groups_count": 7,
+    "type1_groups": 1,
+    "type2_groups": 4,
+    "type3_groups": 2,
+    "intra_file_groups": 7,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 42,
+        "loc": 11,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 422,
+            "end_line": 432,
+            "symbol": "MatchingEngine._match_and_rest",
+            "loc": 11,
+            "token_count": 42
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 550,
+            "end_line": 560,
+            "symbol": "MatchingEngine.handle_place",
+            "loc": 11,
+            "token_count": 42
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.98,
+        "tokens": 50,
+        "loc": 10,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 187,
+            "end_line": 196,
+            "symbol": "SymbolBook.best_ask_level",
+            "loc": 10,
+            "token_count": 49
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 198,
+            "end_line": 207,
+            "symbol": "SymbolBook.best_bid_level",
+            "loc": 10,
+            "token_count": 50
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9432,
+        "tokens": 46,
+        "loc": 9,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 431,
+            "end_line": 439,
+            "symbol": "MatchingEngine._match_and_rest",
+            "loc": 9,
+            "token_count": 46
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 451,
+            "end_line": 459,
+            "symbol": "MatchingEngine._match_and_rest",
+            "loc": 9,
+            "token_count": 46
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 39,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 90,
+            "end_line": 97,
+            "symbol": "PriceLevel.remove",
+            "loc": 8,
+            "token_count": 39
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 109,
+            "end_line": 116,
+            "symbol": "PriceLevel.move_to_back",
+            "loc": 8,
+            "token_count": 39
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 44,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 624,
+            "end_line": 631,
+            "symbol": "MatchingEngine.handle_modify",
+            "loc": 6,
+            "token_count": 44
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 683,
+            "end_line": 688,
+            "symbol": "MatchingEngine.handle_book",
+            "loc": 6,
+            "token_count": 44
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 41,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 473,
+            "end_line": 478,
+            "symbol": "MatchingEngine._collect_triggered_stops",
+            "loc": 6,
+            "token_count": 41
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 481,
+            "end_line": 486,
+            "symbol": "MatchingEngine._collect_triggered_stops",
+            "loc": 6,
+            "token_count": 41
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-007",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 38,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 160,
+            "end_line": 165,
+            "symbol": "SymbolBook.add_resting",
+            "loc": 6,
+            "token_count": 38
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/baseline/solution.py",
+            "start_line": 166,
+            "end_line": 171,
+            "symbol": "SymbolBook.add_resting",
+            "loc": 6,
+            "token_count": 38
+          }
+        ]
+      }
+    ]
+  }
+}

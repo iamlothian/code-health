@@ -1,0 +1,1968 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/code_health_showdown_benchmark/showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 13,
+  "functions_count": 56,
+  "scores": {
+    "srp": 96.3,
+    "size": 99.8,
+    "complexity": 95.5,
+    "clean": 91.0,
+    "security": 100.0,
+    "composite": 96.6,
+    "grade": "A"
+  },
+  "src_scores": {
+    "srp": 96.3,
+    "size": 99.8,
+    "complexity": 95.5,
+    "clean": 91.0,
+    "security": 100.0,
+    "composite": 96.6,
+    "grade": "A"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+      "is_test": false,
+      "loc": 590,
+      "internal_imports": [],
+      "duplicate_blocks": 3,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 96.3,
+        "size": 99.8,
+        "complexity": 95.5,
+        "clean": 91.0,
+        "security": 100.0,
+        "composite": 96.6,
+        "grade": "A"
+      },
+      "findings": [
+        "Clean (DRY): DRY-001 (type3, 91.8%, 49 toks, 5 LOC) L626-630 in OrderBookEngine.handle_modify matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py:648-653 (OrderBookEngine.handle_book), showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py:660-666 (OrderBookEngine.handle_stats) (-6.0 pts)",
+        "Clean (DRY): DRY-002 (type3, 81.8%, 46 toks, 5 LOC) L65-70 in Order.to_modify_request matches showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py:88-93 (StopOrder.to_limit_request) (-3.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "PlaceRequest",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 29,
+          "end_lineno": 40,
+          "loc": 10,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 0,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": []
+        },
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 44,
+          "end_lineno": 70,
+          "loc": 23,
+          "methods_count": 2,
+          "attrs_count": 9,
+          "lcom4": 1,
+          "total_cc": 2,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "total_qty",
+              "qualname": "Order.total_qty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 61,
+              "end_lineno": 63,
+              "loc": 2,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "to_modify_request",
+              "qualname": "Order.to_modify_request",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 65,
+              "end_lineno": 70,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "StopOrder",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 74,
+          "end_lineno": 93,
+          "loc": 17,
+          "methods_count": 1,
+          "attrs_count": 7,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "to_limit_request",
+              "qualname": "StopOrder.to_limit_request",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 88,
+              "end_lineno": 93,
+              "loc": 5,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "SymbolStats",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 97,
+          "end_lineno": 110,
+          "loc": 11,
+          "methods_count": 1,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "record_trade",
+              "qualname": "SymbolStats.record_trade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 105,
+              "end_lineno": 110,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "MatchOutcome",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 114,
+          "end_lineno": 120,
+          "loc": 5,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 0,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": []
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 124,
+          "end_lineno": 129,
+          "loc": 4,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 0,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": []
+        },
+        {
+          "name": "RiskLedger",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 132,
+          "end_lineno": 156,
+          "loc": 19,
+          "methods_count": 5,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 6,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "RiskLedger.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 135,
+              "end_lineno": 137,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "set_limit",
+              "qualname": "RiskLedger.set_limit",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 139,
+              "end_lineno": 141,
+              "loc": 2,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "can_accept",
+              "qualname": "RiskLedger.can_accept",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 143,
+              "end_lineno": 148,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add_notional",
+              "qualname": "RiskLedger.add_notional",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 150,
+              "end_lineno": 152,
+              "loc": 2,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "release_notional",
+              "qualname": "RiskLedger.release_notional",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 154,
+              "end_lineno": 156,
+              "loc": 2,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "SideBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 159,
+          "end_lineno": 251,
+          "loc": 83,
+          "methods_count": 9,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 21,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "SideBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 162,
+              "end_lineno": 166,
+              "loc": 5,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add_order",
+              "qualname": "SideBook.add_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 168,
+              "end_lineno": 178,
+              "loc": 10,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "remove_order",
+              "qualname": "SideBook.remove_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 180,
+              "end_lineno": 188,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "reduce_visible",
+              "qualname": "SideBook.reduce_visible",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 190,
+              "end_lineno": 193,
+              "loc": 3,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "replenish_iceberg",
+              "qualname": "SideBook.replenish_iceberg",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 195,
+              "end_lineno": 203,
+              "loc": 8,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "modify_in_place",
+              "qualname": "SideBook.modify_in_place",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 205,
+              "end_lineno": 211,
+              "loc": 6,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "peek_best_order",
+              "qualname": "SideBook.peek_best_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 213,
+              "end_lineno": 222,
+              "loc": 9,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "iter_levels",
+              "qualname": "SideBook.iter_levels",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 224,
+              "end_lineno": 240,
+              "loc": 16,
+              "params_count": 0,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 8,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "top_levels",
+              "qualname": "SideBook.top_levels",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 242,
+              "end_lineno": 251,
+              "loc": 9,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "StopBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 254,
+          "end_lineno": 294,
+          "loc": 35,
+          "methods_count": 5,
+          "attrs_count": 3,
+          "lcom4": 1,
+          "total_cc": 9,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "StopBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 257,
+              "end_lineno": 260,
+              "loc": 4,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "add",
+              "qualname": "StopBook.add",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 262,
+              "end_lineno": 268,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "cancel",
+              "qualname": "StopBook.cancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 270,
+              "end_lineno": 273,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "pop_triggered",
+              "qualname": "StopBook.pop_triggered",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 275,
+              "end_lineno": 281,
+              "loc": 6,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_drain_heap",
+              "qualname": "StopBook._drain_heap",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 283,
+              "end_lineno": 294,
+              "loc": 12,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 297,
+          "end_lineno": 317,
+          "loc": 16,
+          "methods_count": 4,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 6,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "SymbolBook.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 300,
+              "end_lineno": 305,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "opposite_side",
+              "qualname": "SymbolBook.opposite_side",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 307,
+              "end_lineno": 309,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "same_side",
+              "qualname": "SymbolBook.same_side",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 311,
+              "end_lineno": 313,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "open_order_count",
+              "qualname": "SymbolBook.open_order_count",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 315,
+              "end_lineno": 317,
+              "loc": 2,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "ClearingState",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 321,
+          "end_lineno": 348,
+          "loc": 23,
+          "methods_count": 3,
+          "attrs_count": 3,
+          "lcom4": 1,
+          "total_cc": 4,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": [],
+          "methods": [
+            {
+              "name": "get_book",
+              "qualname": "ClearingState.get_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 332,
+              "end_lineno": 338,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "next_prio",
+              "qualname": "ClearingState.next_prio",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 340,
+              "end_lineno": 343,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "next_trade_seq",
+              "qualname": "ClearingState.next_trade_seq",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 345,
+              "end_lineno": 348,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "MatchingExecutor",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 430,
+          "end_lineno": 545,
+          "loc": 107,
+          "methods_count": 8,
+          "attrs_count": 1,
+          "lcom4": 1,
+          "total_cc": 33,
+          "scores": {
+            "srp": 99.2,
+            "size": 99.2,
+            "complexity": 85.4,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 96.6,
+            "grade": "A"
+          },
+          "findings": [
+            "Complexity: total class CC=33 (>25) (-12.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "MatchingExecutor.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 433,
+              "end_lineno": 434,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "execute_aggressive",
+              "qualname": "MatchingExecutor.execute_aggressive",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 436,
+              "end_lineno": 442,
+              "loc": 6,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_match_incoming",
+              "qualname": "MatchingExecutor._match_incoming",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 444,
+              "end_lineno": 464,
+              "loc": 21,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 10,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 83.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 96.6,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=8 (>5) (-12.0 pts)",
+                "Complexity: cognitive=10 (>8) (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "_check_stp",
+              "qualname": "MatchingExecutor._check_stp",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 466,
+              "end_lineno": 480,
+              "loc": 15,
+              "params_count": 3,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_execute_fill",
+              "qualname": "MatchingExecutor._execute_fill",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 482,
+              "end_lineno": 502,
+              "loc": 21,
+              "params_count": 4,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 5,
+              "returns_count": 1,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)"
+              ]
+            },
+            {
+              "name": "_handle_remainder",
+              "qualname": "MatchingExecutor._handle_remainder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 504,
+              "end_lineno": 515,
+              "loc": 12,
+              "params_count": 4,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 5,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 96.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=6 (>5) (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "_rest_order",
+              "qualname": "MatchingExecutor._rest_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 517,
+              "end_lineno": 527,
+              "loc": 11,
+              "params_count": 5,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 94.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Size: params=5 (>4) (-6.0 pts)"
+              ]
+            },
+            {
+              "name": "_run_stop_cascade",
+              "qualname": "MatchingExecutor._run_stop_cascade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 529,
+              "end_lineno": 545,
+              "loc": 17,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        },
+        {
+          "name": "OrderBookEngine",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 548,
+          "end_lineno": 681,
+          "loc": 123,
+          "methods_count": 10,
+          "attrs_count": 3,
+          "lcom4": 2,
+          "total_cc": 28,
+          "scores": {
+            "srp": 84.4,
+            "size": 100.0,
+            "complexity": 95.1,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 94.3,
+            "grade": "A"
+          },
+          "findings": [
+            "SRP: LCOM4=2 disconnected method groups (-15.0 pts)",
+            "Complexity: total class CC=28 (>25) (-4.5 pts)"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "qualname": "OrderBookEngine.__init__",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 551,
+              "end_lineno": 561,
+              "loc": 11,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "process_line",
+              "qualname": "OrderBookEngine.process_line",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 563,
+              "end_lineno": 573,
+              "loc": 10,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "drain_events",
+              "qualname": "OrderBookEngine.drain_events",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 575,
+              "end_lineno": 579,
+              "loc": 4,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handle_risk",
+              "qualname": "OrderBookEngine.handle_risk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 581,
+              "end_lineno": 583,
+              "loc": 2,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handle_place",
+              "qualname": "OrderBookEngine.handle_place",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 585,
+              "end_lineno": 601,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 6,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 96.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=6 (>5) (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_cancel",
+              "qualname": "OrderBookEngine.handle_cancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 603,
+              "end_lineno": 621,
+              "loc": 18,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handle_modify",
+              "qualname": "OrderBookEngine.handle_modify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 623,
+              "end_lineno": 644,
+              "loc": 21,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 4,
+              "returns_count": 3,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)"
+              ]
+            },
+            {
+              "name": "handle_book",
+              "qualname": "OrderBookEngine.handle_book",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 646,
+              "end_lineno": 655,
+              "loc": 9,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handle_stats",
+              "qualname": "OrderBookEngine.handle_stats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 657,
+              "end_lineno": 672,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "_submit_stop_order",
+              "qualname": "OrderBookEngine._submit_stop_order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+              "lineno": 674,
+              "end_lineno": 681,
+              "loc": 8,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [
+                "domain_computation"
+              ],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "_front_active_order",
+          "qualname": "_front_active_order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 351,
+          "end_lineno": 358,
+          "loc": 7,
+          "params_count": 1,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 4,
+          "cognitive_complexity": 4,
+          "returns_count": 2,
+          "concerns": [
+            "domain_computation"
+          ],
+          "external_calls_count": 1,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "_crosses_price",
+          "qualname": "_crosses_price",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 361,
+          "end_lineno": 367,
+          "loc": 6,
+          "params_count": 2,
+          "max_nesting": 1,
+          "cyclomatic_complexity": 3,
+          "cognitive_complexity": 2,
+          "returns_count": 3,
+          "concerns": [],
+          "external_calls_count": 0,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "_simulate_cancel_newest_level",
+          "qualname": "_simulate_cancel_newest_level",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 370,
+          "end_lineno": 383,
+          "loc": 13,
+          "params_count": 3,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 6,
+          "cognitive_complexity": 7,
+          "returns_count": 2,
+          "concerns": [],
+          "external_calls_count": 0,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 96.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 99.2,
+            "grade": "A"
+          },
+          "findings": [
+            "Complexity: CC=6 (>5) (-4.0 pts)"
+          ]
+        },
+        {
+          "name": "_simulate_level_fok",
+          "qualname": "_simulate_level_fok",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 386,
+          "end_lineno": 400,
+          "loc": 14,
+          "params_count": 3,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 8,
+          "cognitive_complexity": 10,
+          "returns_count": 3,
+          "concerns": [],
+          "external_calls_count": 1,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 83.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 96.6,
+            "grade": "A"
+          },
+          "findings": [
+            "Complexity: CC=8 (>5) (-12.0 pts)",
+            "Complexity: cognitive=10 (>8) (-5.0 pts)"
+          ]
+        },
+        {
+          "name": "_can_fill_fok",
+          "qualname": "_can_fill_fok",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 403,
+          "end_lineno": 412,
+          "loc": 9,
+          "params_count": 2,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 5,
+          "cognitive_complexity": 6,
+          "returns_count": 2,
+          "concerns": [],
+          "external_calls_count": 3,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "_format_levels",
+          "qualname": "_format_levels",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 415,
+          "end_lineno": 419,
+          "loc": 4,
+          "params_count": 1,
+          "max_nesting": 1,
+          "cyclomatic_complexity": 2,
+          "cognitive_complexity": 1,
+          "returns_count": 2,
+          "concerns": [],
+          "external_calls_count": 0,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "_parse_place_request",
+          "qualname": "_parse_place_request",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 422,
+          "end_lineno": 427,
+          "loc": 5,
+          "params_count": 1,
+          "max_nesting": 0,
+          "cyclomatic_complexity": 1,
+          "cognitive_complexity": 0,
+          "returns_count": 1,
+          "concerns": [],
+          "external_calls_count": 1,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        },
+        {
+          "name": "main",
+          "qualname": "main",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+          "lineno": 684,
+          "end_lineno": 692,
+          "loc": 8,
+          "params_count": 0,
+          "max_nesting": 2,
+          "cyclomatic_complexity": 4,
+          "cognitive_complexity": 4,
+          "returns_count": 0,
+          "concerns": [
+            "domain_computation"
+          ],
+          "external_calls_count": 3,
+          "is_test": false,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 100.0,
+            "security": 100.0,
+            "composite": 100.0,
+            "grade": "A"
+          },
+          "findings": []
+        }
+      ],
+      "duplicated_loc": 18,
+      "duplication_ratio": 3.05,
+      "dry_score": 91.0
+    }
+  ],
+  "dry": {
+    "total_loc": 590,
+    "duplicated_loc": 18,
+    "duplication_ratio": 3.05,
+    "dry_score": 91.0,
+    "clone_groups_count": 2,
+    "type1_groups": 0,
+    "type2_groups": 0,
+    "type3_groups": 2,
+    "intra_file_groups": 2,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9184,
+        "tokens": 49,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+            "start_line": 626,
+            "end_line": 630,
+            "symbol": "OrderBookEngine.handle_modify",
+            "loc": 5,
+            "token_count": 38
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+            "start_line": 648,
+            "end_line": 653,
+            "symbol": "OrderBookEngine.handle_book",
+            "loc": 6,
+            "token_count": 49
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+            "start_line": 660,
+            "end_line": 666,
+            "symbol": "OrderBookEngine.handle_stats",
+            "loc": 7,
+            "token_count": 38
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8182,
+        "tokens": 46,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+            "start_line": 65,
+            "end_line": 70,
+            "symbol": "Order.to_modify_request",
+            "loc": 5,
+            "token_count": 46
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/python/gemini-neon-medium/code-health/solution.py",
+            "start_line": 88,
+            "end_line": 93,
+            "symbol": "StopOrder.to_limit_request",
+            "loc": 5,
+            "token_count": 42
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -146,7 +146,7 @@ Starts at `100.0` in each dimension and applies deductions.
    - Missing docstring, JSDoc block, or Javadoc on public function/method:
      - Methods $\le 10$ LOC: **-5.0 pts**.
      - Methods $> 10$ LOC: **-10.0 pts**.
-   - *(Angular DI constructors in `@Component`, `@Directive`, `@Injectable`, `@Pipe`, `@NgModule` classes are exempt).*
+   - *(Angular DI constructors in `@Component`, `@Directive`, `@Injectable`, `@Pipe`, `@NgModule` classes are exempt, as are TypeScript `private` methods when `--single-file` is active).*
 
 5. **Exception Handling Hygiene:**
    - Bare `except:` in Python: Deduct **-25.0 pts**.
@@ -210,10 +210,11 @@ $$\text{Class Dimension} = \overline{S}_{\text{methods}} - \text{Penalties}_{\te
    - **Penalty:** If class has $> 2$ methods and $\text{LCOM4} > 1$, deduct **-15.0 pts** per disconnected component over 1:
      $$\text{Penalty} = (\text{LCOM4} - 1) \cdot 15.0$$
 2. **Method Count:** Ideal $\le 10$ methods. Deduct **-4.0 pts** per method over 10.
-3. **Instance Attribute / Field Count:** Ideal $\le 7$ fields. Deduct **-4.0 pts** per field over 7.
+3. **Instance Attribute / Field Count:** Ideal $\le 7$ fields (or $\le 12$ fields on LCOM4-exempt data containers such as `@dataclass`, `NamedTuple`, `TypedDict`, `BaseModel`, Java `record`/`@Entity`, and pure TypeScript data-holder classes with no non-constructor methods or decorators). Deduct **-4.0 pts** per field over the cap.
 4. **Class LOC:** Ideal $\le 200$ LOC. Deduct **-0.4 pts** per line over 200.
 5. **Total Class Cyclomatic Complexity ($\sum \text{CC}$):** Ideal $\le 25$. Deduct **-1.5 pts** per point over 25.
 6. **Class Documentation:** Missing docstring / JSDoc / Javadoc on public class deducts **-15.0 pts** from Clean Code.
+7. **Fixed-Index List / Array Packing (Python & TypeScript):** Writing to $\ge 2$ distinct constant non-negative integer indices on `self.<attr>` or `this.<attr>` without dynamic indexing deducts **-10.0 pts** per packed attribute from Clean Code (capped at **-20.0 pts**).
 
 ### Class LCOM4 Exemptions:
 The following patterns are exempt from LCOM4 cohesion penalties:
@@ -235,16 +236,17 @@ $$\text{File Dimension} = \sum \left( \frac{\text{LOC}_u}{\text{LOC}_{\text{tota
 *(Complexity uses the LOC-weighted unit mean directly. Security takes the minimum security score across all top-level units minus module-level security penalties. Files with no classes or top-level functions fall back to `100.0 - Penalties_module`, with Complexity `100.0`.)*
 
 ### Module-Level Penalties:
-1. **Multi-Class Bloat:** More than 4 non-exempt classes in a single file: **-3.0 pts** per extra class.
+1. **Multi-Class Bloat:** More than 4 non-exempt classes in a single file: **-3.0 pts** per extra class (exempt under `--single-file`).
 2. **Top-Level Function Sprawl:** More than 15 top-level functions: **-3.0 pts** per extra function.
 3. **Internal Package Import Fan-Out:** More than 5 distinct internal package imports: **-5.0 pts** per dependency over 5.
 4. **File LOC:**
-   - Ideal: $\le 350$ LOC.
-   - 351 to 600 LOC: **-0.15 pts / line**.
-   - Above 600 LOC: **-0.25 pts / line**.
+   - Ideal: $\le 350$ LOC (`600` for Python/JS under `--single-file`; `750` for TypeScript/Java under `--single-file`).
+   - 351 to 600 LOC (`601–900` / `751–1050` under `--single-file`): **-0.15 pts / line**.
+   - Above 600 LOC (`>900` / `>1050` under `--single-file`): **-0.25 pts / line**.
 5. **Clean Code:**
    - Missing file/module docstring (Python source files): **-10.0 pts**.
    - Mid-file / late imports (imports after line 60 or inside functions, excluding `TYPE_CHECKING`): **-4.0 pts** each (capped at -20.0 pts).
+   - Single-use micro-helper sprawl: $> 4$ private/unexported helpers ($\le 3$ LOC in Python, $\le 4$ LOC in IR profiles) referenced $\le 1$ time: **-3.0 pts** each (capped at -18.0 pts).
    - Duplicate code & DRY deductions (Type-1 exact, Type-2 parameterized, Type-3 near-miss clones; see Section 6): severity-weighted block penalties (**-5.0 pts** Type-1, **-4.0 pts** Type-2, **-3.0 pts** Type-3) plus duplication density penalty above ideal ratio ($10\%$ source / $15\%$ test), capped at **-35.0 pts** for source files and **-25.0 pts** for test files (test files with pre-DRY $S_{\text{Clean}} \ge 75.0$ floor at $75.0$).
    - Unclaimed `@ts-ignore` / `@ts-nocheck` directives at module scope: **-10.0 pts** each (capped at -20.0 pts).
 6. **Git History Signals (when Git is enabled):**

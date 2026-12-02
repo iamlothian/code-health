@@ -127,3 +127,44 @@ def count_unclaimed_ts_ignores(root: Any, bytes_: bytes, claimed: set[int]) -> i
         else:
             stack.extend(n.children)
     return len(lines)
+
+
+def _record_ts_this_subscript(
+    node: Any, bytes_: bytes, tracker: dict[str, tuple[set[int], bool, bool]]
+) -> None:
+    """Record constant/dynamic index and write-access info for a TS this.<attr>[...] node."""
+    obj = node.children[0]
+    if obj.type != "member_expression" or not any(c.type == "this" for c in obj.children):
+        return
+    prop = next((c for c in obj.children if c.type == "property_identifier"), None)
+    if prop is None:
+        return
+    attr = _get_node_text(prop, bytes_)
+    idx_node = node.children[2]
+    idx_txt = _get_node_text(idx_node, bytes_)
+    inds, has_dyn, has_write = tracker.get(attr, (set(), False, False))
+    if idx_node.type == "number" and idx_txt.isdigit():
+        inds.add(int(idx_txt))
+    else:
+        has_dyn = True
+    parent = node.parent
+    is_write = bool(
+        parent
+        and (
+            (parent.type in {"assignment_expression", "augmented_assignment_expression"} and parent.children[0] == node)
+            or parent.type == "update_expression"
+        )
+    )
+    tracker[attr] = (inds, has_dyn, has_write or is_write)
+
+
+def detect_ts_fixed_index_array_packing(class_node: Any, bytes_: bytes) -> list[str]:
+    """Detect this.<attr> arrays written via >=2 distinct fixed integer literals without dynamic indexing."""
+    tracker: dict[str, tuple[set[int], bool, bool]] = {}
+    stack = [class_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "subscript_expression" and len(node.children) >= 4:
+            _record_ts_this_subscript(node, bytes_, tracker)
+        stack.extend(node.children)
+    return sorted(attr for attr, (inds, dyn, wr) in tracker.items() if not dyn and len(inds) >= 2 and wr)

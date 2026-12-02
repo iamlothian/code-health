@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import argparse
 import ast
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import sys
@@ -137,6 +137,11 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--symbol", default=None, help="Filter classes/functions matching substring.")
     parser.add_argument("--no-git", action="store_true", help="Skip git log analysis for instant AST checks.")
     parser.add_argument("--no-dry", action="store_true", help="Skip duplicate code and DRY clone detection.")
+    parser.add_argument(
+        "--single-file",
+        action="store_true",
+        help="Standalone single-file mode: raise ideal file LOC to 600 and exempt multi-class count.",
+    )
     parser.add_argument("--json-out", type=Path, default=None, help="Write full JSON scorecard to path.")
     parser.add_argument("--markdown-out", type=Path, default=None, help="Write Markdown scorecard to path.")
     parser.add_argument("--config", type=Path, default=None, help="Optional JSON/TOML config file.")
@@ -186,10 +191,13 @@ def main(argv: list[str] | None = None) -> int:
     dry_mode = "no-dry" if args.no_dry else "dry"
     lang = None if args.lang == "auto" else args.lang
     framework = None if args.framework == "auto" else args.framework
+    cfg = _load_custom_config(args.config)
+    if args.single_file:
+        cfg = replace(cfg, single_file_mode=True)
     try:
         report = CodeHealthRunner(
             cwd,
-            _load_custom_config(args.config),
+            cfg,
             git_mode,
             lang_override=lang,
             framework_override=framework,

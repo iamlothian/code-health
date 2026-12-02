@@ -125,6 +125,7 @@ class IRClass:
     methods: list[IRFunction]
     lcom4: int = 1
     has_docstring: bool = True
+    packed_list_fields: list[str] = field(default_factory=list)
 
 
 @dataclass
