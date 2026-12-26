@@ -138,7 +138,8 @@ def _score_source_clean_ir(
     chk = cfg.checks
     findings: list[str] = []
     pen = 0.0
-    ctor_exempt = func.name == "constructor" and profile is not None and not profile.requires_constructor_docstring(parent)
+    is_ctor = func.name == "constructor" or (parent is not None and func.name == parent.name)
+    ctor_exempt = is_ctor and profile is not None and not profile.requires_constructor_docstring(parent)
     priv_exempt = cfg.single_file_mode and "private" in func.modifiers
     if chk.docstrings and not (ctor_exempt or priv_exempt) and not func.has_docstring and not func.name.startswith("_"):
         p_doc = 5.0 if func.loc <= 10 else 10.0
@@ -171,19 +172,24 @@ def _score_security_ir(func: IRFunction, is_test: bool) -> tuple[float, list[str
 
 
 _DATA_CLASS_MARKERS = frozenset(
-    {"dataclass", "BaseModel", "TypedDict", "NamedTuple", "Entity", "Data", "Value", "Embeddable", "MappedSuperclass"}
+    {"dataclass", "BaseModel", "TypedDict", "NamedTuple", "Entity", "Data", "Value", "Embeddable", "MappedSuperclass", "record"}
 )
 
 
 def _resolve_ir_attr_cap(cls: IRClass, profile: BaseProfileProtocol, cfg: RubricConfig) -> int:
-    """Allow up to 12 attributes for annotated data containers and pure TypeScript data holders."""
+    """Allow up to 12 attributes for annotated data containers, Java records, and pure DTO holders."""
     cls_tags = {a.name.split(".")[-1] for a in cls.annotations} | {b.split(".")[-1] for b in cls.base_types}
     is_ts_data_holder = (
         profile.name == "typescript"
         and not cls.annotations
         and all(m.name == "constructor" for m in cls.methods)
     )
-    return cfg.max_ideal_dataclass_attrs if ((cls_tags & _DATA_CLASS_MARKERS) or is_ts_data_holder) else cfg.max_ideal_class_attrs
+    is_java_data_holder = (
+        profile.name == "java"
+        and not cls.annotations
+        and all(m.name == cls.name for m in cls.methods)
+    )
+    return cfg.max_ideal_dataclass_attrs if ((cls_tags & _DATA_CLASS_MARKERS) or is_ts_data_holder or is_java_data_holder) else cfg.max_ideal_class_attrs
 
 
 class UniversalIRScorer:

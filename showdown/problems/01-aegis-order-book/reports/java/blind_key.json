@@ -1,0 +1,30 @@
+{
+  "gemini-carbon-low": {
+    "Candidate Alpha": "baseline",
+    "Candidate Beta": "code-health"
+  },
+  "gemini-helium-low": {
+    "Candidate Alpha": "code-health",
+    "Candidate Beta": "baseline"
+  },
+  "gemini-helium-medium": {
+    "Candidate Alpha": "baseline",
+    "Candidate Beta": "code-health"
+  },
+  "gemini-hydrogen-low": {
+    "Candidate Alpha": "code-health",
+    "Candidate Beta": "baseline"
+  },
+  "gemini-hydrogen-medium": {
+    "Candidate Alpha": "code-health",
+    "Candidate Beta": "baseline"
+  },
+  "gemini-neon-low": {
+    "Candidate Alpha": "baseline",
+    "Candidate Beta": "code-health"
+  },
+  "gemini-neon-medium": {
+    "Candidate Alpha": "baseline",
+    "Candidate Beta": "code-health"
+  }
+}

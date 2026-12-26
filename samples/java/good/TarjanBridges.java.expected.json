@@ -18,16 +18,16 @@
     "scores": {
       "srp": 100.0,
       "size": 100.0,
-      "complexity": 98.0,
-      "clean": 100.0,
+      "complexity": 98.3,
+      "clean": 89.9,
       "security": 100.0,
-      "composite": 99.6,
+      "composite": 98.1,
       "grade": "A"
     },
     "required_findings": [],
     "all_findings": [
       "[Method TarjanBridges.findBridges] Complexity: CC=6 (>5) (-4.0 pts)"
     ],
-    "rendered_console": "================================================================================================\nCODE HEALTH SCORECARD | Score: 99.6/100 (Grade A) | Files: 1 (src: 1, test: 0) | Classes: 1 | Functions/Methods: 2\nDimensions -> SRP: 100.0 | Size: 100.0 | Complexity: 98.0 | Clean: 100.0 | Security: 100.0\n================================================================================================\n\n[FILES SCORECARD]\nFile                                           Kind    LOC  Git   SRP  Size  Comp   Cln   Sec  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java           src      57    - 100.0 100.0  98.0 100.0 100.0   99.6   A\n\n[CLASSES SCORECARD]\nClass (file:line)                                    LOC  Mth LCOM4   CC  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java:29 TarjanBrid    57    2     1    7   99.6   A\n\n[FUNCTIONS & METHODS SCORECARD]\nSymbol (file:line)                                    LOC  CC  Cog Prm Nst  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java:52 TarjanBridge   19   6    5   2   1   99.2   A\n    - Complexity: CC=6 (>5) (-4.0 pts)\nsamples/java/good/TarjanBridges.java:31 TarjanBridge    3   1    0   0   0  100.0   A\n"
+    "rendered_console": "================================================================================================\nCODE HEALTH SCORECARD | Score: 98.1/100 (Grade A) | Files: 1 (src: 1, test: 0) | Classes: 2 | Functions/Methods: 4\nDimensions -> SRP: 100.0 | Size: 100.0 | Complexity: 98.3 | Clean: 89.9 | Security: 100.0\n================================================================================================\n\n[FILES SCORECARD]\nFile                                           Kind    LOC  Git   SRP  Size  Comp   Cln   Sec  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java           src      57    - 100.0 100.0  98.3  89.9 100.0   98.1   A\n\n[CLASSES SCORECARD]\nClass (file:line)                                    LOC  Mth LCOM4   CC  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java:78 BridgeFind    33    2     1    6   97.4   A\n    - Clean: missing class docstring (-15.0 pts)\nsamples/java/good/TarjanBridges.java:29 TarjanBrid    24    2     1    8   99.2   A\n\n[FUNCTIONS & METHODS SCORECARD]\nSymbol (file:line)                                    LOC  CC  Cog Prm Nst  Score Grd\n------------------------------------------------------------------------------------------------\nsamples/java/good/TarjanBridges.java:52 TarjanBridge   19   7    7   2   2   98.4   A\n    - Complexity: CC=7 (>5) (-8.0 pts)\nsamples/java/good/TarjanBridges.java:86 TarjanBridge    8   1    0   3   0   99.2   A\n    - Clean: missing public docstring (-5.0 pts)\nsamples/java/good/TarjanBridges.java:31 TarjanBridge    3   1    0   0   0  100.0   A\nsamples/java/good/TarjanBridges.java:102 TarjanBridg   17   5    8   2   3  100.0   A\n"
   }
 }

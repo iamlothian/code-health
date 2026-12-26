@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 _HARNESS_DIR = str(Path(__file__).resolve().parent)
@@ -37,6 +38,12 @@ class LanguageConfig:
     compile_cmd: list[str] | None
     run_cmd: list[str]
     code_health_lang: str
+    filename: str | None = None
+
+    @property
+    def expected_filename(self) -> str:
+        """Expected source filename inside each run directory."""
+        return self.filename or f"solution.{self.extension}"
 
 
 def find_repo_root(start: Path) -> Path:
@@ -59,6 +66,7 @@ def load_language_config(harness_dir: Path, lang: str) -> LanguageConfig:
         compile_cmd=entry.get("compile_cmd"),
         run_cmd=list(entry["run_cmd"]),
         code_health_lang=entry["code_health_lang"],
+        filename=entry.get("filename"),
     )
 
 
@@ -104,20 +112,21 @@ class ShowdownEvaluator:
         self.timeout_sec = timeout_sec
 
     @staticmethod
-    def format_cmd(template: list[str], solution_path: Path) -> list[str]:
+    def format_cmd(template: list[str], solution_path: Path, build_dir: Path | None = None) -> list[str]:
         """Substitute command placeholders for a target solution file."""
         mapping = {
             "{python}": sys.executable,
             "{solution}": str(solution_path),
             "{run_dir}": str(solution_path.parent),
+            "{build_dir}": str(build_dir) if build_dir is not None else str(solution_path.parent),
         }
         return [mapping.get(part, part) for part in template]
 
-    def compile_solution(self, solution_path: Path) -> str | None:
+    def compile_solution(self, solution_path: Path, build_dir: Path | None = None) -> str | None:
         """Run optional compilation step and return error text on failure."""
         if not self.lang_cfg.compile_cmd:
             return None
-        cmd = self.format_cmd(self.lang_cfg.compile_cmd, solution_path)
+        cmd = self.format_cmd(self.lang_cfg.compile_cmd, solution_path, build_dir)
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             return proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
@@ -191,14 +200,16 @@ class ShowdownEvaluator:
 
     def evaluate_solution_file(self, record: RunEvaluation, sol_path: Path, stem_out: Path) -> RunEvaluation:
         """Compile, test, and health-score a single solution file."""
-        compile_err = self.compile_solution(sol_path)
-        if compile_err:
-            record.status = "compile_error"
-            record.compile_error = compile_err
-            record.health = self.run_code_health(sol_path, stem_out)
-            return record
-        run_cmd = self.format_cmd(self.lang_cfg.run_cmd, sol_path)
-        outcomes = [self.run_single_test(run_cmd, inp, out) for inp, out in self.test_pairs]
+        with tempfile.TemporaryDirectory(prefix="showdown_build_") as tmp_dir:
+            build_dir = Path(tmp_dir)
+            compile_err = self.compile_solution(sol_path, build_dir)
+            if compile_err:
+                record.status = "compile_error"
+                record.compile_error = compile_err
+                record.health = self.run_code_health(sol_path, stem_out)
+                return record
+            run_cmd = self.format_cmd(self.lang_cfg.run_cmd, sol_path, build_dir)
+            outcomes = [self.run_single_test(run_cmd, inp, out) for inp, out in self.test_pairs]
         record.test_outcomes = outcomes
         record.tests_passed = sum(1 for t in outcomes if t.passed)
         record.total_time_ms = round(sum(t.elapsed_ms for t in outcomes), 2)
@@ -208,7 +219,7 @@ class ShowdownEvaluator:
 
     def evaluate_run_dir(self, model: str, condition: str, run_dir: Path, scorecard_dir: Path) -> RunEvaluation:
         """Evaluate one (model, condition) directory."""
-        expected_file = f"solution.{self.lang_cfg.extension}"
+        expected_file = self.lang_cfg.expected_filename
         sol_path, single_ok, extras = self.inspect_run_dir(run_dir, expected_file)
         if sol_path is None:
             status = "pending" if not extras else "invalid_files"

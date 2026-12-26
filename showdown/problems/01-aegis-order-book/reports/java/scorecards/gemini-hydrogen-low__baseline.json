@@ -1,0 +1,971 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/untitled-worktree/showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 5,
+  "functions_count": 21,
+  "scores": {
+    "srp": 28.8,
+    "size": 9.1,
+    "complexity": 10.7,
+    "clean": 58.2,
+    "security": 100.0,
+    "composite": 14.1,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 28.8,
+    "size": 9.1,
+    "complexity": 10.7,
+    "clean": 58.2,
+    "security": 100.0,
+    "composite": 14.1,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+      "is_test": false,
+      "loc": 503,
+      "internal_imports": [],
+      "duplicate_blocks": 6,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 28.8,
+        "size": 9.1,
+        "complexity": 10.7,
+        "clean": 58.2,
+        "security": 100.0,
+        "composite": 14.1,
+        "grade": "F"
+      },
+      "findings": [
+        "Clean (DRY): DRY-001 (type2, 40 toks, 6 LOC) L442-447 in Solution.handleCancel matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:551-557 (Solution.handleStats) (-4.0 pts)",
+        "Clean (DRY): DRY-002 (type2, 38 toks, 5 LOC) L489-494 in Solution.handleModify matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:553-559 (Solution.handleStats) (-4.0 pts)",
+        "Clean (DRY): DRY-003 (type2, 39 toks, 6 LOC) L225-231 in Solution.handlePlace matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:512-517 (Solution.handleModify) (-4.0 pts)",
+        "Clean (DRY): DRY-004 (type1, 38 toks, 6 LOC) L369-374 in Solution.matchOrder matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:377-382 (Solution.matchOrder) (-5.0 pts)",
+        "Clean (DRY): DRY-005 (type2, 36 toks, 6 LOC) L54-59 in Solution.Order.Order matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:60-65 (Solution.Order.Order) (-4.0 pts)",
+        "Clean (DRY): DRY-006 (type1, 41 toks, 5 LOC) L452-456 in Solution.handleCancel matches showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java:458-462 (Solution.handleCancel) (-5.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "Solution",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+          "lineno": 16,
+          "end_lineno": 567,
+          "loc": 449,
+          "methods_count": 19,
+          "attrs_count": 15,
+          "lcom4": 1,
+          "total_cc": 124,
+          "scores": {
+            "srp": 22.4,
+            "size": 0.0,
+            "complexity": 0.0,
+            "clean": 84.7,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: methods=19 (>10) (-36.0 pts)",
+            "SRP: self attributes=15 (>7) (-32.0 pts)",
+            "Size: class LOC=449 (>200) (-99.6 pts)",
+            "Complexity: total class CC=124 (>25) (-100.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "getAccount",
+              "qualname": "Solution.getAccount",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 97,
+              "end_lineno": 99,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "getBook",
+              "qualname": "Solution.getBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 101,
+              "end_lineno": 103,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "parseType",
+              "qualname": "Solution.parseType",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 105,
+              "end_lineno": 115,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 1,
+              "returns_count": 6,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 80.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 96.0,
+                "grade": "A"
+              },
+              "findings": [
+                "Complexity: CC=7 (>5) (-8.0 pts)",
+                "Complexity: returns=6 (>3) (-12.0 pts)"
+              ]
+            },
+            {
+              "name": "parseStp",
+              "qualname": "Solution.parseStp",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 117,
+              "end_lineno": 124,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 1,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "main",
+              "qualname": "Solution.main",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 126,
+              "end_lineno": 129,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "run",
+              "qualname": "Solution.run",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 131,
+              "end_lineno": 184,
+              "loc": 54,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 10,
+              "cognitive_complexity": 7,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 19,
+              "is_test": false,
+              "scores": {
+                "srp": 64.0,
+                "size": 52.5,
+                "complexity": 80.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 57.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=19 (>6) (-36.0 pts)",
+                "Size: LOC=54 (>25) (-47.5 pts)",
+                "Complexity: CC=10 (>5) (-20.0 pts)"
+              ]
+            },
+            {
+              "name": "handleRisk",
+              "qualname": "Solution.handleRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 186,
+              "end_lineno": 190,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handlePlace",
+              "qualname": "Solution.handlePlace",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 192,
+              "end_lineno": 231,
+              "loc": 35,
+              "params_count": 9,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 12,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 55.0,
+                "complexity": 63.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 60.0,
+                "grade": "D"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=35 (>25) (-15.0 pts)",
+                "Size: params=9 (>4) (-30.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=12 (>8) (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "canFillFok",
+              "qualname": "Solution.canFillFok",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 233,
+              "end_lineno": 262,
+              "loc": 29,
+              "params_count": 6,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 23,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 5,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 72.0,
+                "complexity": 35.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 40.5,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: LOC=29 (>25) (-6.0 pts)",
+                "Size: params=6 (>4) (-12.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=23 (>8) (-37.5 pts)"
+              ]
+            },
+            {
+              "name": "matchOrder",
+              "qualname": "Solution.matchOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 264,
+              "end_lineno": 390,
+              "loc": 116,
+              "params_count": 3,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 32,
+              "cognitive_complexity": 67,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 30,
+              "is_test": false,
+              "scores": {
+                "srp": 64.0,
+                "size": 0.0,
+                "complexity": 0.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 5.0,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=30 (>6) (-36.0 pts)",
+                "Size: LOC=116 (>25) (-100.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=32 (>5) (-100.0 pts)",
+                "Complexity: cognitive=67 (>8) (-100.0 pts)"
+              ]
+            },
+            {
+              "name": "restOrder",
+              "qualname": "Solution.restOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 392,
+              "end_lineno": 400,
+              "loc": 9,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "triggerStops",
+              "qualname": "Solution.triggerStops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 402,
+              "end_lineno": 417,
+              "loc": 15,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 3,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 7,
+              "is_test": false,
+              "scores": {
+                "srp": 97.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 99.1,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=7 (>6) (-3.0 pts)"
+              ]
+            },
+            {
+              "name": "collectTriggeredStops",
+              "qualname": "Solution.collectTriggeredStops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 419,
+              "end_lineno": 440,
+              "loc": 22,
+              "params_count": 4,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 9,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 9,
+              "is_test": false,
+              "scores": {
+                "srp": 91.0,
+                "size": 100.0,
+                "complexity": 89.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 95.2,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=9 (>6) (-9.0 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)",
+                "Complexity: cognitive=9 (>8) (-2.5 pts)"
+              ]
+            },
+            {
+              "name": "handleCancel",
+              "qualname": "Solution.handleCancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 442,
+              "end_lineno": 464,
+              "loc": 23,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 12,
+              "is_test": false,
+              "scores": {
+                "srp": 82.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 94.6,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=12 (>6) (-18.0 pts)"
+              ]
+            },
+            {
+              "name": "removeRestingOrder",
+              "qualname": "Solution.removeRestingOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 466,
+              "end_lineno": 478,
+              "loc": 13,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 4,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleModify",
+              "qualname": "Solution.handleModify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 480,
+              "end_lineno": 518,
+              "loc": 37,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 13,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 16,
+              "is_test": false,
+              "scores": {
+                "srp": 70.0,
+                "size": 82.0,
+                "complexity": 60.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 65.5,
+                "grade": "D"
+              },
+              "findings": [
+                "SRP: high external call fan-out=16 (>6) (-30.0 pts)",
+                "Size: LOC=37 (>25) (-18.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=13 (>8) (-12.5 pts)"
+              ]
+            },
+            {
+              "name": "handleBook",
+              "qualname": "Solution.handleBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 520,
+              "end_lineno": 535,
+              "loc": 16,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 6,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 7,
+              "is_test": false,
+              "scores": {
+                "srp": 97.0,
+                "size": 100.0,
+                "complexity": 92.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 97.5,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=7 (>6) (-3.0 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)"
+              ]
+            },
+            {
+              "name": "appendBookSide",
+              "qualname": "Solution.appendBookSide",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 537,
+              "end_lineno": 549,
+              "loc": 13,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 5,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleStats",
+              "qualname": "Solution.handleStats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 551,
+              "end_lineno": 566,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 18,
+              "is_test": false,
+              "scores": {
+                "srp": 64.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 69.0,
+                "grade": "D"
+              },
+              "findings": [
+                "SRP: high external call fan-out=18 (>6) (-36.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Account",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+          "lineno": 29,
+          "end_lineno": 33,
+          "loc": 5,
+          "methods_count": 0,
+          "attrs_count": 3,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+          "lineno": 35,
+          "end_lineno": 71,
+          "loc": 35,
+          "methods_count": 2,
+          "attrs_count": 14,
+          "lcom4": 1,
+          "total_cc": 2,
+          "scores": {
+            "srp": 72.0,
+            "size": 76.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 77.0,
+            "grade": "C"
+          },
+          "findings": [
+            "SRP: self attributes=14 (>7) (-28.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "totalQty",
+              "qualname": "Solution.Order.totalQty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 68,
+              "end_lineno": 70,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "Order",
+              "qualname": "Solution.Order.Order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+              "lineno": 51,
+              "end_lineno": 66,
+              "loc": 16,
+              "params_count": 12,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 52.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 57.0,
+                "grade": "F"
+              },
+              "findings": [
+                "Size: params=12 (>4) (-48.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+          "lineno": 73,
+          "end_lineno": 76,
+          "loc": 4,
+          "methods_count": 0,
+          "attrs_count": 2,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+          "lineno": 78,
+          "end_lineno": 87,
+          "loc": 10,
+          "methods_count": 0,
+          "attrs_count": 8,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        }
+      ],
+      "functions": [],
+      "duplicated_loc": 32,
+      "duplication_ratio": 6.36,
+      "dry_score": 74.0
+    }
+  ],
+  "dry": {
+    "total_loc": 503,
+    "duplicated_loc": 32,
+    "duplication_ratio": 6.36,
+    "dry_score": 74.0,
+    "clone_groups_count": 6,
+    "type1_groups": 2,
+    "type2_groups": 4,
+    "type3_groups": 0,
+    "intra_file_groups": 6,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 40,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 442,
+            "end_line": 447,
+            "symbol": "Solution.handleCancel",
+            "loc": 6,
+            "token_count": 40
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 551,
+            "end_line": 557,
+            "symbol": "Solution.handleStats",
+            "loc": 7,
+            "token_count": 40
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 38,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 489,
+            "end_line": 494,
+            "symbol": "Solution.handleModify",
+            "loc": 5,
+            "token_count": 38
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 553,
+            "end_line": 559,
+            "symbol": "Solution.handleStats",
+            "loc": 7,
+            "token_count": 38
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 39,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 225,
+            "end_line": 231,
+            "symbol": "Solution.handlePlace",
+            "loc": 6,
+            "token_count": 39
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 512,
+            "end_line": 517,
+            "symbol": "Solution.handleModify",
+            "loc": 6,
+            "token_count": 39
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 38,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 369,
+            "end_line": 374,
+            "symbol": "Solution.matchOrder",
+            "loc": 6,
+            "token_count": 38
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 377,
+            "end_line": 382,
+            "symbol": "Solution.matchOrder",
+            "loc": 6,
+            "token_count": 38
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 36,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 54,
+            "end_line": 59,
+            "symbol": "Solution.Order.Order",
+            "loc": 6,
+            "token_count": 36
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 60,
+            "end_line": 65,
+            "symbol": "Solution.Order.Order",
+            "loc": 6,
+            "token_count": 36
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 41,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 452,
+            "end_line": 456,
+            "symbol": "Solution.handleCancel",
+            "loc": 5,
+            "token_count": 41
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java",
+            "start_line": 458,
+            "end_line": 462,
+            "symbol": "Solution.handleCancel",
+            "loc": 5,
+            "token_count": 41
+          }
+        ]
+      }
+    ]
+  }
+}
