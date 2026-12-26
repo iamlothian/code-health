@@ -12,6 +12,50 @@ from _code_health.dry_models import (
 
 
 @dataclass(frozen=True)
+class FeatureChecks:
+    """Boolean feature, dimension, and granular rule toggles for code health scoring."""
+
+    git: bool = True
+    dry: bool = True
+    srp: bool = True
+    size: bool = True
+    complexity: bool = True
+    clean: bool = True
+    security: bool = True
+    framework_rules: bool = True
+    concerns: bool = True
+    external_calls: bool = True
+    bool_flags: bool = True
+    lcom4: bool = True
+    class_methods: bool = True
+    class_attrs: bool = True
+    module_structure: bool = True
+    func_loc: bool = True
+    func_params: bool = True
+    nesting: bool = True
+    class_loc: bool = True
+    file_loc: bool = True
+    cyclomatic: bool = True
+    cognitive: bool = True
+    returns: bool = True
+    class_cc: bool = True
+    docstrings: bool = True
+    type_annotations: bool = True
+    exceptions: bool = True
+    mid_file_imports: bool = True
+    micro_helpers: bool = True
+    fixed_index_packing: bool = True
+    test_assertions: bool = True
+    ts_ignore: bool = True
+
+    def enabled(self, check: str, dimension: str | None = None) -> bool:
+        """Return False if parent dimension is disabled, else the check's boolean value."""
+        if dimension is not None and not bool(getattr(self, dimension)):
+            return False
+        return bool(getattr(self, check))
+
+
+@dataclass(frozen=True)
 class RubricConfig:
     """Configuration weights and thresholds for deterministic code health scoring."""
 
@@ -55,6 +99,7 @@ class RubricConfig:
     dry_max_penalty_src: float = 35.0
     dry_max_penalty_test: float = 25.0
     dry_exclude_globs: tuple[str, ...] = ()
+    checks: FeatureChecks = field(default_factory=FeatureChecks)
 
 
 def clamp_score(value: float) -> float:
@@ -94,6 +139,16 @@ class DimensionScores:
     def from_raw(cls, raw: tuple[float, float, float, float, float], config: RubricConfig) -> DimensionScores:
         """Create clamped DimensionScores from (srp, size, complexity, clean, security) with worst-dimension ceiling."""
         s_srp, s_size, s_comp, s_clean, s_sec = (clamp_score(v) for v in raw)
+        dims = (
+            ("srp", config.weight_srp, s_srp),
+            ("size", config.weight_size, s_size),
+            ("complexity", config.weight_complexity, s_comp),
+            ("clean", config.weight_clean, s_clean),
+            ("security", config.weight_security, s_sec),
+        )
+        active = [score for name, weight, score in dims if weight > 0.0 and getattr(config.checks, name)]
+        if not active:
+            return cls(s_srp, s_size, s_comp, s_clean, s_sec, 100.0, "A")
         weighted = (
             config.weight_srp * s_srp
             + config.weight_size * s_size
@@ -101,7 +156,7 @@ class DimensionScores:
             + config.weight_clean * s_clean
             + config.weight_security * s_sec
         )
-        min_dim = min(s_srp, s_size, s_comp, s_clean, s_sec)
+        min_dim = min(active)
         if min_dim < 75.0:
             weighted = min(weighted, min_dim + 5.0, 79.5)
         comp = clamp_score(weighted)

@@ -132,17 +132,19 @@ def _score_source_clean_ir(
     func: IRFunction,
     profile: BaseProfileProtocol | None = None,
     parent: IRClass | None = None,
-    single_file_mode: bool = False,
+    config: RubricConfig | None = None,
 ) -> tuple[float, list[str]]:
+    cfg = config or RubricConfig()
+    chk = cfg.checks
     findings: list[str] = []
     pen = 0.0
     ctor_exempt = func.name == "constructor" and profile is not None and not profile.requires_constructor_docstring(parent)
-    priv_exempt = single_file_mode and "private" in func.modifiers
-    if not (ctor_exempt or priv_exempt) and not func.has_docstring and not func.name.startswith("_"):
+    priv_exempt = cfg.single_file_mode and "private" in func.modifiers
+    if chk.docstrings and not (ctor_exempt or priv_exempt) and not func.has_docstring and not func.name.startswith("_"):
         p_doc = 5.0 if func.loc <= 10 else 10.0
         pen += p_doc
         findings.append(f"Clean: missing public docstring (-{p_doc:.1f} pts)")
-    t_pen, t_findings = _score_source_type_annotations_ir(func, profile)
+    t_pen, t_findings = _score_source_type_annotations_ir(func, profile) if chk.type_annotations else (0.0, [])
     return pen + t_pen, findings + t_findings
 
 
@@ -202,19 +204,18 @@ class UniversalIRScorer:
         ext_calls = len({c.name for c in func.calls if not self.profile.map_concern(c.name)})
         is_entry = self.profile.is_entrypoint_func(func)
 
+        chk = self.cfg.checks
         s_srp, f_srp = self._score_srp(func, concerns, ext_calls, is_entry, is_test)
         s_size, f_size = self._score_size(func, is_entry, is_test)
         s_comp, f_comp = self._score_complexity(func)
-        p_cln, f_cln = (
-            _score_test_clean_ir(func, self.profile)
-            if is_test
-            else _score_source_clean_ir(func, self.profile, parent, self.cfg.single_file_mode)
-        )
-        p_ex, f_ex = (0.0, []) if self.profile.name in {"javascript", "typescript"} else _check_ir_exceptions(func.except_handlers)
+        p_cln, f_cln = self._score_clean_ir(func, is_test, parent)
+        skip_ec = self.profile.name in {"javascript", "typescript"}
+        p_ex, f_ex = (0.0, []) if (skip_ec or not chk.enabled("exceptions", "clean")) else _check_ir_exceptions(func.except_handlers)
         s_clean = 100.0 - p_cln - p_ex
-        s_sec, f_sec = (100.0, []) if self.profile.name in {"javascript", "typescript"} else _score_security_ir(func, is_test)
+        s_sec, f_sec = (100.0, []) if (skip_ec or not chk.security) else _score_security_ir(func, is_test)
 
-        penalties = self.profile.evaluate_function(func, parent)
+        raw_pen = self.profile.evaluate_function(func, parent) if chk.framework_rules else []
+        penalties = [p for p in raw_pen if getattr(chk, p.dimension, True)]
         raw_scores = (s_srp, s_size, s_comp, s_clean, s_sec)
         final_scores = _apply_ir_penalties(raw_scores, penalties)
         rule_findings = [p.finding for p in penalties]
@@ -245,21 +246,22 @@ class UniversalIRScorer:
         a_cnt = len(cls.fields)
         total_cc = sum(m.cyclomatic_complexity for m in methods)
 
+        chk = self.cfg.checks
         attr_cap = _resolve_ir_attr_cap(cls, self.profile, self.cfg)
-        lcom_excess = 0 if self.profile.is_lcom4_exempt(cls) else (cls.lcom4 - 1) * int(m_cnt > 2)
+        lcom_excess = 0 if (self.profile.is_lcom4_exempt(cls) or not chk.enabled("lcom4", "srp")) else (cls.lcom4 - 1) * int(m_cnt > 2)
         p_lcom, f_lcom = penalty_item(lcom_excess, 15.0, f"SRP: LCOM4={cls.lcom4} disconnected method groups")
-        p_mc, f_mc = penalty_item(m_cnt - self.cfg.max_ideal_class_methods, 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
-        p_fc, f_fc = penalty_item(a_cnt - attr_cap, 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
+        p_mc, f_mc = penalty_item((m_cnt - self.cfg.max_ideal_class_methods) * int(chk.enabled("class_methods", "srp")), 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
+        p_fc, f_fc = penalty_item((a_cnt - attr_cap) * int(chk.enabled("class_attrs", "srp")), 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
         s_srp = 100.0 - p_lcom - p_mc - p_fc
 
-        p_loc, f_loc = penalty_item(cls.loc - self.cfg.max_ideal_class_loc, 0.4, f"Size: class LOC={cls.loc} (>{self.cfg.max_ideal_class_loc})")
+        p_loc, f_loc = penalty_item((cls.loc - self.cfg.max_ideal_class_loc) * int(chk.enabled("class_loc", "size")), 0.4, f"Size: class LOC={cls.loc} (>{self.cfg.max_ideal_class_loc})")
         s_size = 100.0 - p_loc
 
-        p_cc, f_cc = penalty_item(total_cc - self.cfg.max_ideal_class_cc, 1.5, f"Complexity: total class CC={total_cc} (>{self.cfg.max_ideal_class_cc})")
+        p_cc, f_cc = penalty_item((total_cc - self.cfg.max_ideal_class_cc) * int(chk.enabled("class_cc", "complexity")), 1.5, f"Complexity: total class CC={total_cc} (>{self.cfg.max_ideal_class_cc})")
         s_comp = 100.0 - p_cc
 
-        p_doc, f_doc = penalty_item(int(not is_test and not cls.has_docstring), 15.0, "Clean: missing class docstring")
-        packed = getattr(cls, "packed_list_fields", [])
+        p_doc, f_doc = penalty_item(int(not is_test and not cls.has_docstring) * int(chk.enabled("docstrings", "clean")), 15.0, "Clean: missing class docstring")
+        packed = getattr(cls, "packed_list_fields", []) if chk.enabled("fixed_index_packing", "clean") else []
         p_pack, f_pack = penalty_item(
             len(packed), 10.0, f"Clean: fixed-index array packing on this.{', this.'.join(packed)} (use named fields or interface)", cap=20.0
         )
@@ -267,7 +269,8 @@ class UniversalIRScorer:
 
         raw_struct = (s_srp, s_size, s_comp, s_clean)
         blended = _blend_ir_class_methods(raw_struct, methods)
-        penalties = self.profile.evaluate_class(cls)
+        raw_pen = self.profile.evaluate_class(cls) if chk.framework_rules else []
+        penalties = [p for p in raw_pen if getattr(chk, p.dimension, True)]
         final_scores = _apply_ir_penalties(blended, penalties)
         rule_findings = [p.finding for p in penalties]
 
@@ -286,32 +289,48 @@ class UniversalIRScorer:
             methods=methods,
         )
 
+    def _score_clean_ir(self, func: IRFunction, is_test: bool, parent: IRClass | None) -> tuple[float, list[str]]:
+        chk = self.cfg.checks
+        if not chk.clean:
+            return 0.0, []
+        if is_test:
+            return _score_test_clean_ir(func, self.profile) if chk.test_assertions else (0.0, [])
+        return _score_source_clean_ir(func, self.profile, parent, self.cfg)
+
     def _score_srp(
         self, func: IRFunction, concerns: list[str], ext_calls: int, is_entry: bool, is_test: bool
     ) -> tuple[float, list[str]]:
-        if is_test:
+        chk = self.cfg.checks
+        if is_test or not chk.srp:
             return 100.0, []
-        p_c, f_c = penalty_item(len(concerns) - self.cfg.max_ideal_concerns, 12.0, f"SRP: mixes {len(concerns)} concerns ({', '.join(concerns)})")
-        p_ext, f_ext = penalty_item(ext_calls - self.cfg.max_ideal_external_calls, 3.0, f"SRP: high external call fan-out={ext_calls} (>{self.cfg.max_ideal_external_calls})", cap=36.0)
-        p_bool, f_bool = penalty_item(0 if is_entry else sum(1 for p in func.params if p.has_default and p.type_annotation == "bool"), 6.0, "SRP: boolean flag parameter with default value")
+        p_c, f_c = penalty_item((len(concerns) - self.cfg.max_ideal_concerns) * int(chk.concerns), 12.0, f"SRP: mixes {len(concerns)} concerns ({', '.join(concerns)})")
+        p_ext, f_ext = penalty_item((ext_calls - self.cfg.max_ideal_external_calls) * int(chk.external_calls), 3.0, f"SRP: high external call fan-out={ext_calls} (>{self.cfg.max_ideal_external_calls})", cap=36.0)
+        bool_cnt = 0 if is_entry else sum(1 for p in func.params if p.has_default and p.type_annotation == "bool")
+        p_bool, f_bool = penalty_item(bool_cnt * int(chk.bool_flags), 6.0, "SRP: boolean flag parameter with default value")
         return 100.0 - p_c - p_ext - p_bool, f_c + f_ext + f_bool
 
     def _score_size(self, func: IRFunction, is_entry: bool, is_test: bool) -> tuple[float, list[str]]:
+        chk = self.cfg.checks
+        if not chk.size:
+            return 100.0, []
         ideal = self.cfg.max_ideal_func_loc_test if is_test else self.cfg.max_ideal_func_loc_src
         mid = self.cfg.max_mid_func_loc_test if is_test else self.cfg.max_mid_func_loc_src
         r1, r2 = (1.0, 2.0) if is_test else (1.5, 2.5)
-        loc_pen = round(max(0, min(func.loc, mid) - ideal) * r1 + max(0, func.loc - mid) * r2, 1)
+        loc_pen = round(max(0, min(func.loc, mid) - ideal) * r1 + max(0, func.loc - mid) * r2, 1) * int(chk.func_loc)
         p_loc, f_loc = penalty_item(loc_pen, 1.0, f"Size: LOC={func.loc} (>{ideal})", cap=100.0)
 
         max_p = self.cfg.max_entrypoint_params if is_entry else self.cfg.max_ideal_params
-        p_prm, f_prm = penalty_item(len(func.params) - max_p, 6.0, f"Size: params={len(func.params)} (>{max_p})")
-        p_nst, f_nst = penalty_item(func.max_nesting - self.cfg.max_ideal_nesting, 10.0, f"Size: nesting depth={func.max_nesting} (>{self.cfg.max_ideal_nesting})")
+        p_prm, f_prm = penalty_item((len(func.params) - max_p) * int(chk.func_params), 6.0, f"Size: params={len(func.params)} (>{max_p})")
+        p_nst, f_nst = penalty_item((func.max_nesting - self.cfg.max_ideal_nesting) * int(chk.nesting), 10.0, f"Size: nesting depth={func.max_nesting} (>{self.cfg.max_ideal_nesting})")
         return 100.0 - p_loc - p_prm - p_nst, f_loc + f_prm + f_nst
 
     def _score_complexity(self, func: IRFunction) -> tuple[float, list[str]]:
+        chk = self.cfg.checks
+        if not chk.complexity:
+            return 100.0, []
         cc = func.cyclomatic_complexity
-        cc_pen = max(0, min(cc, self.cfg.max_mid_cc) - self.cfg.max_ideal_cc) * 4.0 + max(0, cc - self.cfg.max_mid_cc) * 7.0
+        cc_pen = (max(0, min(cc, self.cfg.max_mid_cc) - self.cfg.max_ideal_cc) * 4.0 + max(0, cc - self.cfg.max_mid_cc) * 7.0) * int(chk.cyclomatic)
         p_cc, f_cc = penalty_item(cc_pen, 1.0, f"Complexity: CC={cc} (>{self.cfg.max_ideal_cc})", cap=100.0)
-        p_cog, f_cog = penalty_item(func.cognitive_complexity - self.cfg.max_ideal_cogc, 2.5, f"Complexity: cognitive={func.cognitive_complexity} (>{self.cfg.max_ideal_cogc})")
-        p_ret, f_ret = penalty_item(func.returns_count - self.cfg.max_ideal_returns, 4.0, f"Complexity: returns={func.returns_count} (>{self.cfg.max_ideal_returns})")
+        p_cog, f_cog = penalty_item((func.cognitive_complexity - self.cfg.max_ideal_cogc) * int(chk.cognitive), 2.5, f"Complexity: cognitive={func.cognitive_complexity} (>{self.cfg.max_ideal_cogc})")
+        p_ret, f_ret = penalty_item((func.returns_count - self.cfg.max_ideal_returns) * int(chk.returns), 4.0, f"Complexity: returns={func.returns_count} (>{self.cfg.max_ideal_returns})")
         return 100.0 - p_cc - p_cog - p_ret, f_cc + f_cog + f_ret

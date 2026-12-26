@@ -16,7 +16,6 @@ from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import sys
-import tomllib
 from typing import Any
 
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
@@ -24,6 +23,7 @@ if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
 from _code_health.ast_engine import UnitScorer, compute_lcom4, count_effective_loc  # noqa: E402
+from _code_health.config import ConfigError, load_config, resolve_config_path  # noqa: E402
 from _code_health.ir_models import MissingNativeParserError  # noqa: E402
 from _code_health.models import (  # noqa: E402
     AnalysisContext,
@@ -33,6 +33,7 @@ from _code_health.models import (  # noqa: E402
     CodebaseHealthReport,
     DimensionScores,
     DrySummary,
+    FeatureChecks,
     FileReport,
     FunctionReport,
     GitFileStats,
@@ -55,8 +56,10 @@ __all__ = [
     "CloneLocation",
     "CodeHealthRunner",
     "CodebaseHealthReport",
+    "ConfigError",
     "DimensionScores",
     "DrySummary",
+    "FeatureChecks",
     "FileReport",
     "FunctionReport",
     "GitFileStats",
@@ -72,7 +75,9 @@ __all__ = [
     "compute_lcom4",
     "count_effective_loc",
     "is_test_file_path",
+    "load_config",
     "main",
+    "resolve_config_path",
     "score_to_grade",
 ]
 
@@ -109,23 +114,11 @@ def analyze_paths(paths: list[Path], repo_root: Path | None = None, **kwargs: An
     return CodeHealthRunner(repo_root=repo_root, config=kwargs.get("config"), git_mode=git_mode, dry_mode=dry_mode).run(paths)
 
 
-def _parse_config_text(raw: str, suffix: str) -> dict[str, Any]:
-    """Parse raw config text from JSON or TOML."""
-    if suffix == ".toml":
-        return dict(tomllib.loads(raw).get("tool", {}).get("code_health", {}))
-    return dict(json.loads(raw))
-
-
 def _load_custom_config(config_path: Path | None) -> RubricConfig:
-    """Load RubricConfig from optional JSON or TOML file."""
+    """Load RubricConfig from optional JSON or TOML file (backward-compatible wrapper)."""
     if config_path is None or not config_path.is_file():
         return RubricConfig()
-    data = _parse_config_text(config_path.read_text(encoding="utf-8"), config_path.suffix)
-    valid = RubricConfig.__dataclass_fields__
-    filtered = {k: v for k, v in data.items() if k in valid}
-    if isinstance(filtered.get("dry_exclude_globs"), list):
-        filtered["dry_exclude_globs"] = tuple(str(x) for x in filtered["dry_exclude_globs"])
-    return RubricConfig(**filtered)
+    return load_config(config_path)
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
@@ -182,18 +175,41 @@ def _resolve_targets(raw_paths: list[str], cwd: Path) -> list[Path]:
     return defaults or [cwd]
 
 
+def _emit_config_error(err: ConfigError, fmt: str) -> int:
+    """Write ConfigError to stdout (JSON mode) or stderr and return exit code 2."""
+    if fmt == "json":
+        payload = {"status": "invalid_config", "config_path": err.config_path, "message": str(err)}
+        sys.stdout.write(json.dumps(payload, indent=2) + "\n")
+    else:
+        sys.stderr.write(f"Configuration error: {err}\n")
+    return 2
+
+
+def _resolve_cli_config(args: argparse.Namespace, cwd: Path) -> RubricConfig:
+    """Load config file and apply single-setting CLI flag overrides."""
+    cfg = load_config(args.config, project_root=cwd)
+    if args.no_git:
+        cfg = replace(cfg, checks=replace(cfg.checks, git=False))
+    if args.no_dry:
+        cfg = replace(cfg, checks=replace(cfg.checks, dry=False))
+    if args.single_file:
+        cfg = replace(cfg, single_file_mode=True)
+    return cfg
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for standalone code health analysis."""
     args = _build_arg_parser().parse_args(argv)
     cwd = Path.cwd()
+    try:
+        cfg = _resolve_cli_config(args, cwd)
+    except ConfigError as err:
+        return _emit_config_error(err, args.format)
     targets = _resolve_targets(args.paths, cwd)
     git_mode = "no-git" if args.no_git else "git"
     dry_mode = "no-dry" if args.no_dry else "dry"
     lang = None if args.lang == "auto" else args.lang
     framework = None if args.framework == "auto" else args.framework
-    cfg = _load_custom_config(args.config)
-    if args.single_file:
-        cfg = replace(cfg, single_file_mode=True)
     try:
         report = CodeHealthRunner(
             cwd,

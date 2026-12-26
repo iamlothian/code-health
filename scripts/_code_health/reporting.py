@@ -219,10 +219,10 @@ class CodeHealthRunner:
     ) -> None:
         self.repo_root = (repo_root or Path.cwd()).resolve()
         self.cfg = config or RubricConfig()
-        self.use_git = git_mode != "no-git"
+        self.use_git = (git_mode != "no-git") and self.cfg.checks.git
         self.lang_override = lang_override
         self.framework_override = framework_override
-        self.use_dry = dry_mode != "no-dry"
+        self.use_dry = (dry_mode != "no-dry") and self.cfg.checks.dry and self.cfg.checks.clean
 
     def run(self, paths: list[Path]) -> CodebaseHealthReport:
         """Discover and analyze all Python, Java, JS, and TS files under paths."""

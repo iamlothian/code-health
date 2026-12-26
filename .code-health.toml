@@ -1,0 +1,106 @@
+# py-code-health default configuration
+#
+# Copy this file to your project root as `.code-health.toml` or to your home
+# directory as `~/.code-health.toml` (or `~/.config/code-health/config.toml`).
+#
+# Precedence (first match wins — NO merging between project and global files):
+#   1. Explicit `--config <path>`
+#   2. Project root (cwd): `.code-health.toml` -> `pyproject.toml` (`[tool.code_health]`) -> `.code-health.json`
+#   3. Global user home: `~/.code-health.toml` -> `~/.config/code-health/config.toml` -> `~/.code-health.json`
+#   4. Built-in defaults
+#
+# Explicit CLI flags (`--no-git`, `--no-dry`, `--single-file`) override only
+# their individual setting and preserve all other values from this file.
+
+[weights]
+# All five dimension weights must be finite numbers in [0.0, 1.0] and MUST sum to 1.0.
+# Dimensions with weight 0.0 (or disabled in [checks]) are excluded from the < 75.0 ceiling.
+srp = 0.30         # Single Responsibility & Cohesion
+size = 0.25        # Size & Conciseness
+complexity = 0.20  # Complexity & Readability
+clean = 0.15       # Clean Code & Idioms (includes DRY penalties)
+security = 0.10    # Security & Operational Hygiene
+
+[checks]
+# High-level pipeline, dimension, and framework rule toggles
+git = true              # Git log churn, co-change coupling, and divergent change
+dry = true              # Duplicate-code / clone detection (Type 1/2/3)
+srp = true              # Parent toggle for Single Responsibility & Cohesion dimension
+size = true             # Parent toggle for Size & Conciseness dimension
+complexity = true       # Parent toggle for Complexity & Readability dimension
+clean = true            # Parent toggle for Clean Code & Idioms dimension (also gates DRY)
+security = true         # Parent toggle for Security & Operational Hygiene dimension
+framework_rules = true  # Language/UI framework rule evaluators (Spring Boot, React, Next.js, Angular)
+
+# Granular SRP rule toggles
+concerns = true          # Mixed operational concerns per function/method
+external_calls = true    # External call fan-out threshold
+bool_flags = true        # Boolean default flag parameters
+lcom4 = true             # Class LCOM4 disconnected method groups
+class_methods = true     # Class method count threshold
+class_attrs = true       # Class attribute/field count threshold
+module_structure = true  # Module class, top-level function, and internal import counts
+
+# Granular Size rule toggles
+func_loc = true    # Function/method effective LOC
+func_params = true # Function/method parameter count
+nesting = true     # Maximum control-flow nesting depth
+class_loc = true   # Class effective LOC
+file_loc = true    # Module/file effective LOC
+
+# Granular Complexity rule toggles
+cyclomatic = true # Cyclomatic complexity (CC)
+cognitive = true  # Cognitive complexity
+returns = true    # Return statement count
+class_cc = true   # Total class cyclomatic complexity
+
+# Granular Clean Code rule toggles
+docstrings = true          # Missing module/class/function docstrings
+type_annotations = true    # Missing parameter/return type annotations
+exceptions = true          # Bare `except:` and swallowed broad exception handlers
+mid_file_imports = true    # Mid-file/late imports (Python)
+micro_helpers = true       # Single-use micro-helper fragmentation
+fixed_index_packing = true # Fixed-index list/array packing
+test_assertions = true     # Test assertion hygiene (0 or >8 assertions)
+ts_ignore = true           # `@ts-ignore` / `@ts-nocheck` directives
+
+[thresholds]
+# Numeric thresholds must be >= 0.
+max_ideal_func_loc_src = 25
+max_mid_func_loc_src = 50
+max_ideal_func_loc_test = 40
+max_mid_func_loc_test = 75
+max_ideal_params = 4
+max_entrypoint_params = 6
+max_ideal_nesting = 3
+max_ideal_cc = 5
+max_mid_cc = 10
+max_ideal_cogc = 8
+max_ideal_returns = 3
+max_ideal_concerns = 2
+max_ideal_external_calls = 6
+max_ideal_class_loc = 200
+max_ideal_class_methods = 10
+max_ideal_class_attrs = 7
+max_ideal_dataclass_attrs = 12
+max_ideal_class_cc = 25
+max_ideal_file_loc = 350
+max_mid_file_loc = 600
+max_ideal_micro_helpers = 4
+single_file_mode = false
+max_ideal_internal_imports = 5
+max_ideal_commits = 8
+
+[dry]
+# Numeric DRY settings must be >= 0; `type3_similarity` must be in [0.0, 1.0].
+min_tokens = 35
+min_lines = 5
+min_tokens_test = 55
+min_lines_test = 8
+type3_similarity = 0.70
+max_gap_tokens = 12
+max_ideal_pct_src = 10.0
+max_ideal_pct_test = 15.0
+max_penalty_src = 35.0
+max_penalty_test = 25.0
+exclude_globs = []
