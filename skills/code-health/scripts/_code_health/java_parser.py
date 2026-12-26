@@ -105,6 +105,19 @@ def _count_effective_java_loc(node: Any, lines: list[str]) -> int:
     return max(1, count)
 
 
+_JAVA_NESTING_NODES = frozenset({
+    "if_statement",
+    "for_statement",
+    "enhanced_for_statement",
+    "while_statement",
+    "do_statement",
+    "switch_expression",
+    "switch_statement",
+    "try_statement",
+    "catch_clause",
+})
+
+
 class _MethodCSTVisitor:
     """Computes complexity, nesting, calls, and field references for a Java method node."""
 
@@ -142,7 +155,15 @@ class _MethodCSTVisitor:
             self._record_call(node)
         elif t in {"identifier", "field_access"}:
             self._record_field_access(node)
-        self.scan(node, depth)
+        if t == "if_statement":
+            alt = node.child_by_field_name("alternative")
+            for child in node.children:
+                next_d = depth if (child == alt and child.type == "if_statement") else depth + 1
+                self._dispatch_node(child, next_d)
+        elif t in _JAVA_NESTING_NODES:
+            self.scan(node, depth + 1)
+        else:
+            self.scan(node, depth)
 
     def _visit_if(self, node: Any, depth: int) -> None:
         self.stats[0] += 1

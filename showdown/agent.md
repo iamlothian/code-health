@@ -58,6 +58,15 @@ uv run python <script.py> ...
 
 The evaluation harness (`showdown/harness/evaluate.py`) automatically resolves `sys.executable` when running Python submissions and `scripts/code_health.py`.
 
+**Java-specific notes (Windows / Python 3.15 hosts):**
+- The single source file is named `Solution.java` with `public class Solution` containing `public static void main(String[] args)`.
+- Verify sample inputs using the JDK 11+ in-memory single-file launcher (`java Solution.java`) so zero `.class` artifacts are left on disk.
+- Run `code_health.py` and `evaluate.py` with Python 3.13 + the `java` extra because `tree-sitter` lacks prebuilt wheels on CPython 3.15:
+  ```powershell
+  uv run --python 3.13 --extra java python scripts/code_health.py <Solution.java> --no-git --single-file
+  uv run --python 3.13 --extra java python showdown/harness/evaluate.py --problem 01-aegis-order-book --lang java --judge-packet
+  ```
+
 ---
 
 ## 4. Copy-Ready Dispatch Prompt Templates
@@ -157,7 +166,7 @@ Create empty run folders under `showdown/problems/<problem>/runs/<lang>/<model-s
 Dispatch both templates from Section 4, then re-run `evaluate.py`.
 
 ### Adding a New Language
-1. Add the language profile (`extension`, `compile_cmd`, `run_cmd`, `code_health_lang`) to `showdown/harness/languages.json`.
+1. Add the language profile (`extension`, optional `filename`, `compile_cmd`, `run_cmd`, `code_health_lang`) to `showdown/harness/languages.json`. Compiled languages should write build outputs into `{build_dir}` (an isolated temp directory managed by `evaluate.py`) so run directories stay strictly single-file.
 2. Ensure required Tree-Sitter parsers are installed for `code_health.py` (e.g., `tree-sitter-javascript`, `tree-sitter-typescript`, `tree-sitter-java`).
 3. Create `runs/<lang>/<model-slug>/{baseline,code-health}/` and dispatch using the same `PROBLEM.md`.
 

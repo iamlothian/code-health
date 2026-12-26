@@ -1,0 +1,358 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/untitled-worktree/showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 1,
+  "functions_count": 1,
+  "scores": {
+    "srp": 73.0,
+    "size": 0.0,
+    "complexity": 100.0,
+    "clean": 45.0,
+    "security": 100.0,
+    "composite": 5.0,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 73.0,
+    "size": 0.0,
+    "complexity": 100.0,
+    "clean": 45.0,
+    "security": 100.0,
+    "composite": 5.0,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+      "is_test": false,
+      "loc": 649,
+      "internal_imports": [],
+      "duplicate_blocks": 8,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 73.0,
+        "size": 0.0,
+        "complexity": 100.0,
+        "clean": 45.0,
+        "security": 100.0,
+        "composite": 5.0,
+        "grade": "F"
+      },
+      "findings": [
+        "Clean (DRY): DRY-001 (type1, 76 toks, 12 LOC) L638-651 in Solution.MatchingEngine.collectTriggeredStops matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:653-665 (Solution.MatchingEngine.collectTriggeredStops) (-5.0 pts)",
+        "Clean (DRY): DRY-002 (type3, 89.2%, 46 toks, 9 LOC) L42-50 in Solution.AccountRisk.canAdd matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:52-61 (Solution.AccountRisk.canModify) (-3.0 pts)",
+        "Clean (DRY): DRY-003 (type2, 35 toks, 8 LOC) L243-251 in Solution.MatchingEngine.handlePlace matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:266-275 (Solution.MatchingEngine.handlePlace) (-4.0 pts)",
+        "Clean (DRY): DRY-004 (type2, 36 toks, 7 LOC) L285-291 in Solution.MatchingEngine.handleCancel matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:312-319 (Solution.MatchingEngine.handleModify) (-4.0 pts)",
+        "Clean (DRY): DRY-005 (type3, 75.0%, 56 toks, 6 LOC) L728-733 in Solution.main matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:740-745 (Solution.main) (-3.0 pts)",
+        "Clean (DRY): DRY-006 (type2, 41 toks, 6 LOC) L726-731 in Solution.main matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:753-758 (Solution.main) (-4.0 pts)",
+        "Clean (DRY): DRY-007 (type3, 100.0%, 45 toks, 5 LOC) L372-376 in Solution.MatchingEngine.handleBook matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:378-382 (Solution.MatchingEngine.handleBook) (-3.0 pts)",
+        "Clean (DRY): DRY-008 (type2, 35 toks, 5 LOC) L442-446 in Solution.MatchingEngine.canFillFok matches showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java:504-509 (Solution.MatchingEngine.executeMatchingAndRest) (-4.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "Solution",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+          "lineno": 19,
+          "end_lineno": 767,
+          "loc": 649,
+          "methods_count": 1,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 5,
+          "scores": {
+            "srp": 73.0,
+            "size": 0.0,
+            "complexity": 100.0,
+            "clean": 75.0,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "Size: class LOC=649 (>200) (-100.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "main",
+              "qualname": "Solution.main",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+              "lineno": 710,
+              "end_lineno": 766,
+              "loc": 56,
+              "params_count": 1,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 7,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 15,
+              "is_test": false,
+              "scores": {
+                "srp": 73.0,
+                "size": 47.5,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 52.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=15 (>6) (-27.0 pts)",
+                "Size: LOC=56 (>25) (-52.5 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        }
+      ],
+      "functions": [],
+      "duplicated_loc": 59,
+      "duplication_ratio": 9.09,
+      "dry_score": 70.0
+    }
+  ],
+  "dry": {
+    "total_loc": 649,
+    "duplicated_loc": 59,
+    "duplication_ratio": 9.09,
+    "dry_score": 70.0,
+    "clone_groups_count": 8,
+    "type1_groups": 1,
+    "type2_groups": 4,
+    "type3_groups": 3,
+    "intra_file_groups": 8,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 76,
+        "loc": 12,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 638,
+            "end_line": 651,
+            "symbol": "Solution.MatchingEngine.collectTriggeredStops",
+            "loc": 12,
+            "token_count": 76
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 653,
+            "end_line": 665,
+            "symbol": "Solution.MatchingEngine.collectTriggeredStops",
+            "loc": 12,
+            "token_count": 76
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8923,
+        "tokens": 46,
+        "loc": 10,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 42,
+            "end_line": 50,
+            "symbol": "Solution.AccountRisk.canAdd",
+            "loc": 9,
+            "token_count": 36
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 52,
+            "end_line": 61,
+            "symbol": "Solution.AccountRisk.canModify",
+            "loc": 10,
+            "token_count": 46
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 35,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 243,
+            "end_line": 251,
+            "symbol": "Solution.MatchingEngine.handlePlace",
+            "loc": 8,
+            "token_count": 35
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 266,
+            "end_line": 275,
+            "symbol": "Solution.MatchingEngine.handlePlace",
+            "loc": 8,
+            "token_count": 35
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 36,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 285,
+            "end_line": 291,
+            "symbol": "Solution.MatchingEngine.handleCancel",
+            "loc": 7,
+            "token_count": 36
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 312,
+            "end_line": 319,
+            "symbol": "Solution.MatchingEngine.handleModify",
+            "loc": 7,
+            "token_count": 36
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.75,
+        "tokens": 56,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 728,
+            "end_line": 733,
+            "symbol": "Solution.main",
+            "loc": 6,
+            "token_count": 42
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 740,
+            "end_line": 745,
+            "symbol": "Solution.main",
+            "loc": 6,
+            "token_count": 56
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 41,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 726,
+            "end_line": 731,
+            "symbol": "Solution.main",
+            "loc": 6,
+            "token_count": 41
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 753,
+            "end_line": 758,
+            "symbol": "Solution.main",
+            "loc": 6,
+            "token_count": 41
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-007",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 45,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 372,
+            "end_line": 376,
+            "symbol": "Solution.MatchingEngine.handleBook",
+            "loc": 5,
+            "token_count": 45
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 378,
+            "end_line": 382,
+            "symbol": "Solution.MatchingEngine.handleBook",
+            "loc": 5,
+            "token_count": 45
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-008",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 35,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 442,
+            "end_line": 446,
+            "symbol": "Solution.MatchingEngine.canFillFok",
+            "loc": 5,
+            "token_count": 35
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-neon-medium/baseline/Solution.java",
+            "start_line": 504,
+            "end_line": 509,
+            "symbol": "Solution.MatchingEngine.executeMatchingAndRest",
+            "loc": 5,
+            "token_count": 35
+          }
+        ]
+      }
+    ]
+  }
+}

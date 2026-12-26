@@ -1,0 +1,783 @@
+{
+  "target_paths": [
+    "C:/Users/Matt/.gemini/antigravity/worktrees/py-code-health/untitled-worktree/showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java"
+  ],
+  "files_count": 1,
+  "src_files_count": 1,
+  "test_files_count": 0,
+  "classes_count": 1,
+  "functions_count": 17,
+  "scores": {
+    "srp": 65.1,
+    "size": 0.0,
+    "complexity": 3.2,
+    "clean": 59.7,
+    "security": 100.0,
+    "composite": 5.0,
+    "grade": "F"
+  },
+  "src_scores": {
+    "srp": 65.1,
+    "size": 0.0,
+    "complexity": 3.2,
+    "clean": 59.7,
+    "security": 100.0,
+    "composite": 5.0,
+    "grade": "F"
+  },
+  "test_scores": {
+    "srp": 100.0,
+    "size": 100.0,
+    "complexity": 100.0,
+    "clean": 100.0,
+    "security": 100.0,
+    "composite": 100.0,
+    "grade": "A"
+  },
+  "grade_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 1
+  },
+  "files": [
+    {
+      "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+      "is_test": false,
+      "loc": 629,
+      "internal_imports": [],
+      "duplicate_blocks": 7,
+      "mid_file_imports": 0,
+      "git": null,
+      "scores": {
+        "srp": 65.1,
+        "size": 0.0,
+        "complexity": 3.2,
+        "clean": 59.7,
+        "security": 100.0,
+        "composite": 5.0,
+        "grade": "F"
+      },
+      "findings": [
+        "Clean (DRY): DRY-001 (type3, 98.5%, 66 toks, 11 LOC) L501-511 in Solution.collectTriggeredStops matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:514-524 (Solution.collectTriggeredStops) (-3.0 pts)",
+        "Clean (DRY): DRY-002 (type3, 95.2%, 63 toks, 8 LOC) L318-325 in Solution.handlePlace matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:649-657 (Solution.handleModify) (-3.0 pts)",
+        "Clean (DRY): DRY-003 (type3, 85.7%, 63 toks, 8 LOC) L281-290 in Solution.handlePlace matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:299-307 (Solution.handlePlace) (-3.0 pts)",
+        "Clean (DRY): DRY-004 (type2, 47 toks, 8 LOC) L240-247 in Solution.getAccount matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:249-256 (Solution.getSymbolBook) (-4.0 pts)",
+        "Clean (DRY): DRY-005 (type2, 41 toks, 7 LOC) L726-732 in Solution.run matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:757-763 (Solution.run) (-4.0 pts)",
+        "Clean (DRY): DRY-006 (type3, 78.0%, 50 toks, 5 LOC) L560-566 in Solution.runStopCascade matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:641-648 (Solution.handleModify) (-3.0 pts)",
+        "Clean (DRY): DRY-007 (type1, 35 toks, 5 LOC) L314-318 in Solution.handlePlace matches showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java:321-325 (Solution.handlePlace) (-5.0 pts)"
+      ],
+      "classes": [
+        {
+          "name": "Solution",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 19,
+          "end_lineno": 778,
+          "loc": 629,
+          "methods_count": 17,
+          "attrs_count": 6,
+          "lcom4": 1,
+          "total_cc": 81,
+          "scores": {
+            "srp": 65.1,
+            "size": 0.0,
+            "complexity": 3.2,
+            "clean": 84.7,
+            "security": 100.0,
+            "composite": 5.0,
+            "grade": "F"
+          },
+          "findings": [
+            "SRP: methods=17 (>10) (-28.0 pts)",
+            "Size: class LOC=629 (>200) (-100.0 pts)",
+            "Complexity: total class CC=81 (>25) (-84.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "getAccount",
+              "qualname": "Solution.getAccount",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 240,
+              "end_lineno": 247,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "getSymbolBook",
+              "qualname": "Solution.getSymbolBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 249,
+              "end_lineno": 256,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleRisk",
+              "qualname": "Solution.handleRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 258,
+              "end_lineno": 262,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "exceedsRisk",
+              "qualname": "Solution.exceedsRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 264,
+              "end_lineno": 271,
+              "loc": 6,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handlePlace",
+              "qualname": "Solution.handlePlace",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 273,
+              "end_lineno": 336,
+              "loc": 52,
+              "params_count": 9,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 12,
+              "cognitive_complexity": 17,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 11,
+              "is_test": false,
+              "scores": {
+                "srp": 85.0,
+                "size": 27.5,
+                "complexity": 43.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 32.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
+                "Size: LOC=52 (>25) (-42.5 pts)",
+                "Size: params=9 (>4) (-30.0 pts)",
+                "Complexity: CC=12 (>5) (-34.0 pts)",
+                "Complexity: cognitive=17 (>8) (-22.5 pts)"
+              ]
+            },
+            {
+              "name": "crosses",
+              "qualname": "Solution.crosses",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 338,
+              "end_lineno": 347,
+              "loc": 10,
+              "params_count": 4,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "canFillFok",
+              "qualname": "Solution.canFillFok",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 349,
+              "end_lineno": 400,
+              "loc": 42,
+              "params_count": 6,
+              "max_nesting": 4,
+              "cyclomatic_complexity": 11,
+              "cognitive_complexity": 27,
+              "returns_count": 3,
+              "concerns": [],
+              "external_calls_count": 10,
+              "is_test": false,
+              "scores": {
+                "srp": 88.0,
+                "size": 52.5,
+                "complexity": 25.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 30.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=10 (>6) (-12.0 pts)",
+                "Size: LOC=42 (>25) (-25.5 pts)",
+                "Size: params=6 (>4) (-12.0 pts)",
+                "Size: nesting depth=4 (>3) (-10.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)",
+                "Complexity: cognitive=27 (>8) (-47.5 pts)"
+              ]
+            },
+            {
+              "name": "executeMatch",
+              "qualname": "Solution.executeMatch",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 416,
+              "end_lineno": 495,
+              "loc": 62,
+              "params_count": 2,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 10,
+              "cognitive_complexity": 20,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 12,
+              "is_test": false,
+              "scores": {
+                "srp": 82.0,
+                "size": 32.5,
+                "complexity": 50.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 37.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=12 (>6) (-18.0 pts)",
+                "Size: LOC=62 (>25) (-67.5 pts)",
+                "Complexity: CC=10 (>5) (-20.0 pts)",
+                "Complexity: cognitive=20 (>8) (-30.0 pts)"
+              ]
+            },
+            {
+              "name": "collectTriggeredStops",
+              "qualname": "Solution.collectTriggeredStops",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 497,
+              "end_lineno": 532,
+              "loc": 31,
+              "params_count": 4,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 9,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 13,
+              "is_test": false,
+              "scores": {
+                "srp": 79.0,
+                "size": 91.0,
+                "complexity": 89.5,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 89.4,
+                "grade": "B"
+              },
+              "findings": [
+                "SRP: high external call fan-out=13 (>6) (-21.0 pts)",
+                "Size: LOC=31 (>25) (-9.0 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)",
+                "Complexity: cognitive=9 (>8) (-2.5 pts)"
+              ]
+            },
+            {
+              "name": "runStopCascade",
+              "qualname": "Solution.runStopCascade",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 534,
+              "end_lineno": 576,
+              "loc": 25,
+              "params_count": 3,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 5,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 8,
+              "is_test": false,
+              "scores": {
+                "srp": 94.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.2,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=8 (>6) (-6.0 pts)"
+              ]
+            },
+            {
+              "name": "handleCancel",
+              "qualname": "Solution.handleCancel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 578,
+              "end_lineno": 598,
+              "loc": 20,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 4,
+              "cognitive_complexity": 3,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 6,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "handleModify",
+              "qualname": "Solution.handleModify",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 600,
+              "end_lineno": 663,
+              "loc": 53,
+              "params_count": 3,
+              "max_nesting": 3,
+              "cyclomatic_complexity": 8,
+              "cognitive_complexity": 12,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 11,
+              "is_test": false,
+              "scores": {
+                "srp": 85.0,
+                "size": 55.0,
+                "complexity": 78.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 60.0,
+                "grade": "D"
+              },
+              "findings": [
+                "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
+                "Size: LOC=53 (>25) (-45.0 pts)",
+                "Complexity: CC=8 (>5) (-12.0 pts)",
+                "Complexity: cognitive=12 (>8) (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "handleBook",
+              "qualname": "Solution.handleBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 665,
+              "end_lineno": 670,
+              "loc": 6,
+              "params_count": 2,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 3,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "formatSide",
+              "qualname": "Solution.formatSide",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 672,
+              "end_lineno": 693,
+              "loc": 22,
+              "params_count": 2,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 8,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 7,
+              "is_test": false,
+              "scores": {
+                "srp": 97.0,
+                "size": 100.0,
+                "complexity": 96.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 98.3,
+                "grade": "A"
+              },
+              "findings": [
+                "SRP: high external call fan-out=7 (>6) (-3.0 pts)",
+                "Complexity: CC=6 (>5) (-4.0 pts)"
+              ]
+            },
+            {
+              "name": "handleStats",
+              "qualname": "Solution.handleStats",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 695,
+              "end_lineno": 709,
+              "loc": 15,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 100.0,
+                "grade": "A"
+              },
+              "findings": []
+            },
+            {
+              "name": "run",
+              "qualname": "Solution.run",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 711,
+              "end_lineno": 773,
+              "loc": 62,
+              "params_count": 0,
+              "max_nesting": 2,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 7,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 15,
+              "is_test": false,
+              "scores": {
+                "srp": 73.0,
+                "size": 32.5,
+                "complexity": 100.0,
+                "clean": 100.0,
+                "security": 100.0,
+                "composite": 37.5,
+                "grade": "F"
+              },
+              "findings": [
+                "SRP: high external call fan-out=15 (>6) (-27.0 pts)",
+                "Size: LOC=62 (>25) (-67.5 pts)"
+              ]
+            },
+            {
+              "name": "main",
+              "qualname": "Solution.main",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 775,
+              "end_lineno": 777,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        }
+      ],
+      "functions": [],
+      "duplicated_loc": 53,
+      "duplication_ratio": 8.43,
+      "dry_score": 75.0
+    }
+  ],
+  "dry": {
+    "total_loc": 629,
+    "duplicated_loc": 53,
+    "duplication_ratio": 8.43,
+    "dry_score": 75.0,
+    "clone_groups_count": 7,
+    "type1_groups": 1,
+    "type2_groups": 2,
+    "type3_groups": 4,
+    "intra_file_groups": 7,
+    "cross_file_groups": 0,
+    "clone_groups": [
+      {
+        "group_id": "DRY-001",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9848,
+        "tokens": 66,
+        "loc": 11,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 501,
+            "end_line": 511,
+            "symbol": "Solution.collectTriggeredStops",
+            "loc": 11,
+            "token_count": 66
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 514,
+            "end_line": 524,
+            "symbol": "Solution.collectTriggeredStops",
+            "loc": 11,
+            "token_count": 66
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-002",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.9524,
+        "tokens": 63,
+        "loc": 9,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 318,
+            "end_line": 325,
+            "symbol": "Solution.handlePlace",
+            "loc": 8,
+            "token_count": 60
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 649,
+            "end_line": 657,
+            "symbol": "Solution.handleModify",
+            "loc": 9,
+            "token_count": 63
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-003",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.8571,
+        "tokens": 63,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 281,
+            "end_line": 290,
+            "symbol": "Solution.handlePlace",
+            "loc": 8,
+            "token_count": 63
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 299,
+            "end_line": 307,
+            "symbol": "Solution.handlePlace",
+            "loc": 7,
+            "token_count": 54
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-004",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 47,
+        "loc": 8,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 240,
+            "end_line": 247,
+            "symbol": "Solution.getAccount",
+            "loc": 8,
+            "token_count": 47
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 249,
+            "end_line": 256,
+            "symbol": "Solution.getSymbolBook",
+            "loc": 8,
+            "token_count": 47
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-005",
+        "clone_type": "type2",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 41,
+        "loc": 7,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 726,
+            "end_line": 732,
+            "symbol": "Solution.run",
+            "loc": 7,
+            "token_count": 41
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 757,
+            "end_line": 763,
+            "symbol": "Solution.run",
+            "loc": 7,
+            "token_count": 41
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-006",
+        "clone_type": "type3",
+        "scope": "intra_file",
+        "similarity": 0.78,
+        "tokens": 50,
+        "loc": 6,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 560,
+            "end_line": 566,
+            "symbol": "Solution.runStopCascade",
+            "loc": 5,
+            "token_count": 39
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 641,
+            "end_line": 648,
+            "symbol": "Solution.handleModify",
+            "loc": 6,
+            "token_count": 50
+          }
+        ]
+      },
+      {
+        "group_id": "DRY-007",
+        "clone_type": "type1",
+        "scope": "intra_file",
+        "similarity": 1.0,
+        "tokens": 35,
+        "loc": 5,
+        "occurrences": [
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 314,
+            "end_line": 318,
+            "symbol": "Solution.handlePlace",
+            "loc": 5,
+            "token_count": 35
+          },
+          {
+            "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+            "start_line": 321,
+            "end_line": 325,
+            "symbol": "Solution.handlePlace",
+            "loc": 5,
+            "token_count": 35
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -442,6 +442,54 @@ def test_cli_lang_and_framework_overrides(tmp_path: Path) -> None:
     assert not any(f.endswith(".py") for f in scanned_files2)
 
 
+def test_java_nesting_depth_and_else_if_chains(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+
+    code = """
+public class NestingSample {
+    /** Nested if inside for inside if should reach depth 3. */
+    public int deeplyNested(int[] items, boolean flag) {
+        int sum = 0;
+        if (flag) {
+            for (int x : items) {
+                if (x > 0) {
+                    sum += x;
+                }
+            }
+        }
+        return sum;
+    }
+
+    /** Chained if/else-if should stay at nesting depth 1. */
+    public int chainedElseIf(int x) {
+        if (x < 0) {
+            return -1;
+        } else if (x == 0) {
+            return 0;
+        } else if (x < 10) {
+            return 1;
+        } else {
+            return 2;
+        }
+    }
+}
+"""
+    f = tmp_path / "NestingSample.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "NestingSample.java", is_test=False)
+    methods = {m.name: m for m in ir_mod.classes[0].methods}
+
+    nested = methods["deeplyNested"]
+    assert nested.max_nesting == 3
+    assert nested.cognitive_complexity == 6  # if(1) + for(2) + if(3)
+
+    chained = methods["chainedElseIf"]
+    assert chained.max_nesting == 1
+
+
+
 
 
 
