@@ -264,12 +264,13 @@ class ModuleAnalyzer:
         is_test = is_test_file_path(rel_path)
         gstat = self.git_stats.get(rel_path) if self.git_stats else None
         meta = _TargetMeta(resolved, rel_path, is_test, gstat)
-        active_interner = interner if interner is not None else (TokenInterner(self.cfg.dry_exclude_globs) if run_local_dry else None)
+        do_dry = run_local_dry and self.cfg.checks.dry and self.cfg.checks.clean
+        active_interner = interner if interner is not None else (TokenInterner(self.cfg.dry_exclude_globs) if do_dry else None)
         if resolved.suffix.lower() in _NATIVE_PARSERS:
             report, stream = self._analyze_native(meta, active_interner)
         else:
             report, stream = self._analyze_python(meta, active_interner)
-        if run_local_dry and stream is not None:
+        if do_dry and stream is not None:
             per_file, _ = DryAnalyzer(self.cfg).analyze([stream])  # type: ignore[list-item]
             if report.file_path in per_file:
                 report = apply_dry_metrics(report, per_file[report.file_path], self.cfg)
@@ -326,27 +327,28 @@ class ModuleAnalyzer:
         classes = [scorer.score_class(c, rel_path, is_test) for c in ir_mod.classes]  # type: ignore[attr-defined]
         functions = [scorer.score_function(f, rel_path, is_test) for f in ir_mod.functions]  # type: ignore[attr-defined]
 
-        srp_pen, g_findings = self._score_git_srp(gstat) if gstat else (0.0, [])
-        p_loc, f_loc = _file_loc_penalty(loc, self.cfg, language=getattr(ir_mod, "language", "python"))
-        ts_ig = getattr(ir_mod, "ts_ignore_count", 0)
+        chk = self.cfg.checks
+        srp_pen, g_findings = self._score_git_srp(gstat) if (gstat and chk.enabled("git", "srp")) else (0.0, [])
+        p_loc, f_loc = _file_loc_penalty(loc, self.cfg, language=getattr(ir_mod, "language", "python")) if chk.enabled("file_loc", "size") else (0.0, [])
+        ts_ig = getattr(ir_mod, "ts_ignore_count", 0) * int(chk.enabled("ts_ignore", "clean"))
         p_ts, f_ts = penalty_item(
             ts_ig, 10.0, f"Clean (TS): {ts_ig} '@ts-ignore'/'@ts-nocheck' directive(s) suppress compiler checks", cap=20.0
         )
         micro_cnt = 0 if is_test else _count_ir_single_use_micro_helpers(ir_mod)
         p_micro, f_micro = penalty_item(
-            micro_cnt - self.cfg.max_ideal_micro_helpers,
+            (micro_cnt - self.cfg.max_ideal_micro_helpers) * int(chk.enabled("micro_helpers", "clean")),
             3.0,
             f"Clean: {micro_cnt} single-use micro-helpers (<=4 LOC, >{self.cfg.max_ideal_micro_helpers}) — avoid artificial fragmentation",
             cap=18.0,
         )
 
-        mod_penalties = profile.evaluate_module(ir_mod)
+        mod_penalties = profile.evaluate_module(ir_mod) if chk.framework_rules else []
         dim_pens = {"srp": 0.0, "size": 0.0, "clean": 0.0, "security": 0.0}
         mod_findings: list[str] = []
         for p in mod_penalties:
-            if p.dimension in dim_pens:
+            if p.dimension in dim_pens and getattr(chk, p.dimension, True):
                 dim_pens[p.dimension] += p.penalty_points
-            mod_findings.append(p.finding)
+                mod_findings.append(p.finding)
 
         mod_scores = (
             100.0 - srp_pen - dim_pens["srp"],
@@ -373,13 +375,14 @@ class ModuleAnalyzer:
         return name == "__init__.py" and not has_exec and len(lines) <= 10
 
     def _score_module(self, m: _ModuleMetrics) -> tuple[tuple[float, float, float], list[str]]:
+        chk = self.cfg.checks
         srp, f_srp = self._score_module_srp(m)
-        p_loc, f_loc = _file_loc_penalty(m.loc, self.cfg)
-        no_doc = int(not m.is_test) * int(ast.get_docstring(m.tree) is None)
+        p_loc, f_loc = _file_loc_penalty(m.loc, self.cfg) if chk.enabled("file_loc", "size") else (0.0, [])
+        no_doc = int(not m.is_test) * int(ast.get_docstring(m.tree) is None) * int(chk.enabled("docstrings", "clean"))
         p_doc, f_doc = penalty_item(no_doc, 10.0, "Clean: missing module docstring")
-        p_mid, f_mid = penalty_item(m.mid_imp, 4.0, f"Clean: {m.mid_imp} mid-file/late import(s)", cap=20.0)
+        p_mid, f_mid = penalty_item(m.mid_imp * int(chk.enabled("mid_file_imports", "clean")), 4.0, f"Clean: {m.mid_imp} mid-file/late import(s)", cap=20.0)
         p_micro, f_micro = penalty_item(
-            (m.micro_helpers - self.cfg.max_ideal_micro_helpers) * int(not m.is_test),
+            (m.micro_helpers - self.cfg.max_ideal_micro_helpers) * int(not m.is_test) * int(chk.enabled("micro_helpers", "clean")),
             3.0,
             f"Clean: {m.micro_helpers} single-use micro-helpers (<=3 LOC, >{self.cfg.max_ideal_micro_helpers}) — avoid artificial fragmentation",
             cap=18.0,
@@ -387,12 +390,13 @@ class ModuleAnalyzer:
         return (srp, 100.0 - p_loc, 100.0 - p_doc - p_mid - p_micro), f_srp + f_loc + f_doc + f_mid + f_micro
 
     def _score_module_srp(self, m: _ModuleMetrics) -> tuple[float, list[str]]:
-        src_mult = int(not m.is_test)
+        chk = self.cfg.checks
+        src_mult = int(not m.is_test) * int(chk.enabled("module_structure", "srp"))
         cls_mult = 0 if self.cfg.single_file_mode else src_mult
         p1, f1 = penalty_item((m.non_exempt_cls - 4) * cls_mult, 3.0, f"SRP: {m.non_exempt_cls} non-model classes in single module")
         p2, f2 = penalty_item((m.fn_cnt - 15) * src_mult, 3.0, f"SRP: {m.fn_cnt} top-level functions in module (>15)")
         p3, f3 = penalty_item((m.imp_cnt - self.cfg.max_ideal_internal_imports) * src_mult, 5.0, f"SRP: imports {m.imp_cnt} internal modules (>{self.cfg.max_ideal_internal_imports})")
-        g_pen, g_findings = self._score_git_srp(m.gstat) if m.gstat else (0.0, [])
+        g_pen, g_findings = self._score_git_srp(m.gstat) if (m.gstat and chk.enabled("git", "srp")) else (0.0, [])
         return 100.0 - p1 - p2 - p3 - g_pen, f1 + f2 + f3 + g_findings
 
     def _score_git_srp(self, gstat: GitFileStats) -> tuple[float, list[str]]:

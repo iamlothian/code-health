@@ -311,7 +311,11 @@ class UnitScorer:
         s_size, f_size = self._score_size(loc, len(params), cf.max_nesting, is_entry)
         s_comp, f_comp = self._score_complexity(cf.cc, cf.cog, cf.returns)
         s_clean, f_clean = self._score_clean(node, loc)
-        s_sec, f_sec = _SecurityHygieneScanner(node, params, self.ctx.is_test).evaluate()
+        s_sec, f_sec = (
+            _SecurityHygieneScanner(node, params, self.ctx.is_test).evaluate()
+            if self.cfg.checks.security
+            else (100.0, [])
+        )
 
         scores = DimensionScores.from_raw((s_srp, s_size, s_comp, s_clean, s_sec), self.cfg)
         qualname = f"{self.ctx.class_name}.{node.name}" if self.ctx.class_name else node.name
@@ -337,16 +341,17 @@ class UnitScorer:
 
     def _score_class_structure(self, node: ast.ClassDef, loc: int, stats: tuple[int, int, int, int]) -> tuple[tuple[float, float, float, float], list[str]]:
         """Score class-level structural SRP, size, complexity, and docstring hygiene."""
+        chk = self.cfg.checks
         m_cnt, a_cnt, lcom4, total_cc = stats
         attr_cap = self.cfg.max_ideal_dataclass_attrs if _is_data_container(node) else self.cfg.max_ideal_class_attrs
-        p_lcom, f_lcom = penalty_item((lcom4 - 1) * int(m_cnt > 2), 15.0, f"SRP: LCOM4={lcom4} disconnected method groups")
-        p_mth, f_mth = penalty_item(m_cnt - self.cfg.max_ideal_class_methods, 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
-        p_atr, f_atr = penalty_item(a_cnt - attr_cap, 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
-        p_loc, f_loc = penalty_item(loc - self.cfg.max_ideal_class_loc, 0.4, f"Size: class LOC={loc} (>{self.cfg.max_ideal_class_loc})")
-        p_cc, f_cc = penalty_item(total_cc - self.cfg.max_ideal_class_cc, 1.5, f"Complexity: total class CC={total_cc} (>{self.cfg.max_ideal_class_cc})")
-        no_doc = int(not self.ctx.is_test) * int(not node.name.startswith("_")) * int(ast.get_docstring(node) is None)
+        p_lcom, f_lcom = penalty_item((lcom4 - 1) * int(m_cnt > 2) * int(chk.enabled("lcom4", "srp")), 15.0, f"SRP: LCOM4={lcom4} disconnected method groups")
+        p_mth, f_mth = penalty_item((m_cnt - self.cfg.max_ideal_class_methods) * int(chk.enabled("class_methods", "srp")), 4.0, f"SRP: methods={m_cnt} (>{self.cfg.max_ideal_class_methods})")
+        p_atr, f_atr = penalty_item((a_cnt - attr_cap) * int(chk.enabled("class_attrs", "srp")), 4.0, f"SRP: self attributes={a_cnt} (>{attr_cap})")
+        p_loc, f_loc = penalty_item((loc - self.cfg.max_ideal_class_loc) * int(chk.enabled("class_loc", "size")), 0.4, f"Size: class LOC={loc} (>{self.cfg.max_ideal_class_loc})")
+        p_cc, f_cc = penalty_item((total_cc - self.cfg.max_ideal_class_cc) * int(chk.enabled("class_cc", "complexity")), 1.5, f"Complexity: total class CC={total_cc} (>{self.cfg.max_ideal_class_cc})")
+        no_doc = int(not self.ctx.is_test) * int(not node.name.startswith("_")) * int(ast.get_docstring(node) is None) * int(chk.enabled("docstrings", "clean"))
         p_doc, f_doc = penalty_item(no_doc, 15.0, "Clean: missing class docstring")
-        packed = [] if self.ctx.is_test else _detect_fixed_index_list_packing(node)
+        packed = [] if (self.ctx.is_test or not chk.enabled("fixed_index_packing", "clean")) else _detect_fixed_index_list_packing(node)
         p_pack, f_pack = penalty_item(
             len(packed), 10.0, f"Clean: fixed-index list packing on self.{', self.'.join(packed)} (use named fields or @dataclass)", cap=20.0
         )
@@ -355,45 +360,59 @@ class UnitScorer:
     def _score_srp(
         self, node: ast.FunctionDef | ast.AsyncFunctionDef, concerns: list[str], ext_calls: int, is_entry: bool
     ) -> tuple[float, list[str]]:
-        if self.ctx.is_test:
+        chk = self.cfg.checks
+        if self.ctx.is_test or not chk.srp:
             return 100.0, []
         defaults = node.args.defaults + list(filter(None, node.args.kw_defaults))
         bool_defs = 0 if is_entry else sum(1 for d in defaults if isinstance(getattr(d, "value", None), bool))
-        p1, f1 = penalty_item(len(concerns) - self.cfg.max_ideal_concerns, 12.0, f"SRP: mixes {len(concerns)} concerns ({', '.join(concerns)})")
-        p2, f2 = penalty_item(ext_calls - self.cfg.max_ideal_external_calls, 3.0, f"SRP: high external call fan-out={ext_calls} (>{self.cfg.max_ideal_external_calls})", cap=36.0)
-        p3, f3 = penalty_item(bool_defs, 6.0, f"SRP: {bool_defs} bool default flag parameter(s)")
+        p1, f1 = penalty_item((len(concerns) - self.cfg.max_ideal_concerns) * int(chk.concerns), 12.0, f"SRP: mixes {len(concerns)} concerns ({', '.join(concerns)})")
+        p2, f2 = penalty_item((ext_calls - self.cfg.max_ideal_external_calls) * int(chk.external_calls), 3.0, f"SRP: high external call fan-out={ext_calls} (>{self.cfg.max_ideal_external_calls})", cap=36.0)
+        p3, f3 = penalty_item(bool_defs * int(chk.bool_flags), 6.0, f"SRP: {bool_defs} bool default flag parameter(s)")
         return 100.0 - p1 - p2 - p3, f1 + f2 + f3
 
     def _score_size(self, loc: int, params_count: int, max_nesting: int, is_entry: bool) -> tuple[float, list[str]]:
+        chk = self.cfg.checks
+        if not chk.size:
+            return 100.0, []
         ideal = self.cfg.max_ideal_func_loc_test if self.ctx.is_test else self.cfg.max_ideal_func_loc_src
         mid = self.cfg.max_mid_func_loc_test if self.ctx.is_test else self.cfg.max_mid_func_loc_src
         r1, r2 = (1.0, 2.0) if self.ctx.is_test else (1.5, 2.5)
-        loc_pen = round(max(0, min(loc, mid) - ideal) * r1 + max(0, loc - mid) * r2, 1)
+        loc_pen = round(max(0, min(loc, mid) - ideal) * r1 + max(0, loc - mid) * r2, 1) * int(chk.func_loc)
         p1, f1 = penalty_item(loc_pen, 1.0, f"Size: LOC={loc} (>{ideal})", cap=100.0)
         max_p = self.cfg.max_entrypoint_params if is_entry else self.cfg.max_ideal_params
-        p2, f2 = penalty_item(params_count - max_p, 6.0, f"Size: params={params_count} (>{max_p})")
-        p3, f3 = penalty_item(max_nesting - self.cfg.max_ideal_nesting, 10.0, f"Size: nesting depth={max_nesting} (>{self.cfg.max_ideal_nesting})")
+        p2, f2 = penalty_item((params_count - max_p) * int(chk.func_params), 6.0, f"Size: params={params_count} (>{max_p})")
+        p3, f3 = penalty_item((max_nesting - self.cfg.max_ideal_nesting) * int(chk.nesting), 10.0, f"Size: nesting depth={max_nesting} (>{self.cfg.max_ideal_nesting})")
         return 100.0 - p1 - p2 - p3, f1 + f2 + f3
 
     def _score_complexity(self, cc: int, cogc: int, returns_count: int) -> tuple[float, list[str]]:
-        cc_pen = max(0, min(cc, self.cfg.max_mid_cc) - self.cfg.max_ideal_cc) * 4.0 + max(0, cc - self.cfg.max_mid_cc) * 7.0
+        chk = self.cfg.checks
+        if not chk.complexity:
+            return 100.0, []
+        cc_pen = (max(0, min(cc, self.cfg.max_mid_cc) - self.cfg.max_ideal_cc) * 4.0 + max(0, cc - self.cfg.max_mid_cc) * 7.0) * int(chk.cyclomatic)
         p1, f1 = penalty_item(cc_pen, 1.0, f"Complexity: CC={cc} (>{self.cfg.max_ideal_cc})", cap=100.0)
-        p2, f2 = penalty_item(cogc - self.cfg.max_ideal_cogc, 2.5, f"Complexity: cognitive={cogc} (>{self.cfg.max_ideal_cogc})")
-        p3, f3 = penalty_item(returns_count - self.cfg.max_ideal_returns, 4.0, f"Complexity: returns={returns_count} (>{self.cfg.max_ideal_returns})")
+        p2, f2 = penalty_item((cogc - self.cfg.max_ideal_cogc) * int(chk.cognitive), 2.5, f"Complexity: cognitive={cogc} (>{self.cfg.max_ideal_cogc})")
+        p3, f3 = penalty_item((returns_count - self.cfg.max_ideal_returns) * int(chk.returns), 4.0, f"Complexity: returns={returns_count} (>{self.cfg.max_ideal_returns})")
         return 100.0 - p1 - p2 - p3, f1 + f2 + f3
 
     def _score_clean(self, node: ast.FunctionDef | ast.AsyncFunctionDef, loc: int) -> tuple[float, list[str]]:
-        score, findings = _score_test_clean(node) if self.ctx.is_test else self._score_src_clean(node, loc)
-        exc_pen, exc_findings = _check_exception_handlers(node)
+        chk = self.cfg.checks
+        if not chk.clean:
+            return 100.0, []
+        if self.ctx.is_test:
+            score, findings = _score_test_clean(node) if chk.test_assertions else (100.0, [])
+        else:
+            score, findings = self._score_src_clean(node, loc)
+        exc_pen, exc_findings = _check_exception_handlers(node) if chk.exceptions else (0.0, [])
         return score - exc_pen, findings + exc_findings
 
     def _score_src_clean(self, node: ast.FunctionDef | ast.AsyncFunctionDef, loc: int) -> tuple[float, list[str]]:
+        chk = self.cfg.checks
         non_self = [a for a in node.args.args + node.args.kwonlyargs if a.arg not in {"self", "cls"}]
         untyped = [a.arg for a in non_self if a.annotation is None]
-        no_ret = int(node.returns is None) * int(not node.name.startswith("__"))
-        no_doc = int(not node.name.startswith("_")) * int(ast.get_docstring(node) is None)
+        no_ret = int(node.returns is None) * int(not node.name.startswith("__")) * int(chk.type_annotations)
+        no_doc = int(not node.name.startswith("_")) * int(ast.get_docstring(node) is None) * int(chk.docstrings)
         p1, f1 = penalty_item(no_ret, 10.0, "Clean: missing return type annotation")
-        p2, f2 = penalty_item(len(untyped), 5.0, f"Clean: {len(untyped)} untyped param(s) ({', '.join(untyped[:3])})", cap=25.0)
+        p2, f2 = penalty_item(len(untyped) * int(chk.type_annotations), 5.0, f"Clean: {len(untyped)} untyped param(s) ({', '.join(untyped[:3])})", cap=25.0)
         p3, f3 = penalty_item(no_doc, 5.0 if loc <= 10 else 10.0, "Clean: missing public docstring")
         return 100.0 - p1 - p2 - p3, f1 + f2 + f3
 
