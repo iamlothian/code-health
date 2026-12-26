@@ -5,24 +5,24 @@
   "files_count": 1,
   "src_files_count": 1,
   "test_files_count": 0,
-  "classes_count": 1,
-  "functions_count": 17,
+  "classes_count": 11,
+  "functions_count": 33,
   "scores": {
-    "srp": 65.1,
-    "size": 0.0,
-    "complexity": 3.2,
-    "clean": 59.7,
+    "srp": 69.9,
+    "size": 29.1,
+    "complexity": 30.4,
+    "clean": 58.0,
     "security": 100.0,
-    "composite": 5.0,
+    "composite": 34.1,
     "grade": "F"
   },
   "src_scores": {
-    "srp": 65.1,
-    "size": 0.0,
-    "complexity": 3.2,
-    "clean": 59.7,
+    "srp": 69.9,
+    "size": 29.1,
+    "complexity": 30.4,
+    "clean": 58.0,
     "security": 100.0,
-    "composite": 5.0,
+    "composite": 34.1,
     "grade": "F"
   },
   "test_scores": {
@@ -51,12 +51,12 @@
       "mid_file_imports": 0,
       "git": null,
       "scores": {
-        "srp": 65.1,
-        "size": 0.0,
-        "complexity": 3.2,
-        "clean": 59.7,
+        "srp": 69.9,
+        "size": 29.1,
+        "complexity": 30.4,
+        "clean": 58.0,
         "security": 100.0,
-        "composite": 5.0,
+        "composite": 34.1,
         "grade": "F"
       },
       "findings": [
@@ -74,15 +74,15 @@
           "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
           "lineno": 19,
           "end_lineno": 778,
-          "loc": 629,
+          "loc": 438,
           "methods_count": 17,
           "attrs_count": 6,
           "lcom4": 1,
-          "total_cc": 81,
+          "total_cc": 109,
           "scores": {
             "srp": 65.1,
             "size": 0.0,
-            "complexity": 3.2,
+            "complexity": 0.0,
             "clean": 84.7,
             "security": 100.0,
             "composite": 5.0,
@@ -90,8 +90,8 @@
           },
           "findings": [
             "SRP: methods=17 (>10) (-28.0 pts)",
-            "Size: class LOC=629 (>200) (-100.0 pts)",
-            "Complexity: total class CC=81 (>25) (-84.0 pts)",
+            "Size: class LOC=438 (>200) (-95.2 pts)",
+            "Complexity: total class CC=109 (>25) (-100.0 pts)",
             "Clean: missing class docstring (-15.0 pts)"
           ],
           "methods": [
@@ -208,8 +208,8 @@
               "loc": 52,
               "params_count": 9,
               "max_nesting": 2,
-              "cyclomatic_complexity": 12,
-              "cognitive_complexity": 17,
+              "cyclomatic_complexity": 15,
+              "cognitive_complexity": 20,
               "returns_count": 3,
               "concerns": [],
               "external_calls_count": 11,
@@ -217,18 +217,18 @@
               "scores": {
                 "srp": 85.0,
                 "size": 27.5,
-                "complexity": 43.5,
+                "complexity": 15.0,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 32.5,
+                "composite": 20.0,
                 "grade": "F"
               },
               "findings": [
                 "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
                 "Size: LOC=52 (>25) (-42.5 pts)",
                 "Size: params=9 (>4) (-30.0 pts)",
-                "Complexity: CC=12 (>5) (-34.0 pts)",
-                "Complexity: cognitive=17 (>8) (-22.5 pts)"
+                "Complexity: CC=15 (>5) (-55.0 pts)",
+                "Complexity: cognitive=20 (>8) (-30.0 pts)"
               ]
             },
             {
@@ -266,8 +266,8 @@
               "loc": 42,
               "params_count": 6,
               "max_nesting": 4,
-              "cyclomatic_complexity": 11,
-              "cognitive_complexity": 27,
+              "cyclomatic_complexity": 13,
+              "cognitive_complexity": 29,
               "returns_count": 3,
               "concerns": [],
               "external_calls_count": 10,
@@ -275,10 +275,10 @@
               "scores": {
                 "srp": 88.0,
                 "size": 52.5,
-                "complexity": 25.5,
+                "complexity": 6.5,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 30.5,
+                "composite": 11.5,
                 "grade": "F"
               },
               "findings": [
@@ -286,8 +286,8 @@
                 "Size: LOC=42 (>25) (-25.5 pts)",
                 "Size: params=6 (>4) (-12.0 pts)",
                 "Size: nesting depth=4 (>3) (-10.0 pts)",
-                "Complexity: CC=11 (>5) (-27.0 pts)",
-                "Complexity: cognitive=27 (>8) (-47.5 pts)"
+                "Complexity: CC=13 (>5) (-41.0 pts)",
+                "Complexity: cognitive=29 (>8) (-52.5 pts)"
               ]
             },
             {
@@ -299,8 +299,8 @@
               "loc": 62,
               "params_count": 2,
               "max_nesting": 3,
-              "cyclomatic_complexity": 10,
-              "cognitive_complexity": 20,
+              "cyclomatic_complexity": 14,
+              "cognitive_complexity": 26,
               "returns_count": 2,
               "concerns": [],
               "external_calls_count": 12,
@@ -308,17 +308,17 @@
               "scores": {
                 "srp": 82.0,
                 "size": 32.5,
-                "complexity": 50.0,
+                "complexity": 7.0,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 37.5,
+                "composite": 12.0,
                 "grade": "F"
               },
               "findings": [
                 "SRP: high external call fan-out=12 (>6) (-18.0 pts)",
                 "Size: LOC=62 (>25) (-67.5 pts)",
-                "Complexity: CC=10 (>5) (-20.0 pts)",
-                "Complexity: cognitive=20 (>8) (-30.0 pts)"
+                "Complexity: CC=14 (>5) (-48.0 pts)",
+                "Complexity: cognitive=26 (>8) (-45.0 pts)"
               ]
             },
             {
@@ -361,8 +361,8 @@
               "loc": 25,
               "params_count": 3,
               "max_nesting": 2,
-              "cyclomatic_complexity": 4,
-              "cognitive_complexity": 5,
+              "cyclomatic_complexity": 5,
+              "cognitive_complexity": 6,
               "returns_count": 0,
               "concerns": [],
               "external_calls_count": 8,
@@ -389,8 +389,8 @@
               "loc": 20,
               "params_count": 1,
               "max_nesting": 1,
-              "cyclomatic_complexity": 4,
-              "cognitive_complexity": 3,
+              "cyclomatic_complexity": 6,
+              "cognitive_complexity": 5,
               "returns_count": 1,
               "concerns": [],
               "external_calls_count": 6,
@@ -398,13 +398,15 @@
               "scores": {
                 "srp": 100.0,
                 "size": 100.0,
-                "complexity": 100.0,
+                "complexity": 96.0,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 100.0,
+                "composite": 99.2,
                 "grade": "A"
               },
-              "findings": []
+              "findings": [
+                "Complexity: CC=6 (>5) (-4.0 pts)"
+              ]
             },
             {
               "name": "handleModify",
@@ -415,8 +417,8 @@
               "loc": 53,
               "params_count": 3,
               "max_nesting": 3,
-              "cyclomatic_complexity": 8,
-              "cognitive_complexity": 12,
+              "cyclomatic_complexity": 13,
+              "cognitive_complexity": 17,
               "returns_count": 2,
               "concerns": [],
               "external_calls_count": 11,
@@ -424,17 +426,17 @@
               "scores": {
                 "srp": 85.0,
                 "size": 55.0,
-                "complexity": 78.0,
+                "complexity": 36.5,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 60.0,
-                "grade": "D"
+                "composite": 41.5,
+                "grade": "F"
               },
               "findings": [
                 "SRP: high external call fan-out=11 (>6) (-15.0 pts)",
                 "Size: LOC=53 (>25) (-45.0 pts)",
-                "Complexity: CC=8 (>5) (-12.0 pts)",
-                "Complexity: cognitive=12 (>8) (-10.0 pts)"
+                "Complexity: CC=13 (>5) (-41.0 pts)",
+                "Complexity: cognitive=17 (>8) (-22.5 pts)"
               ]
             },
             {
@@ -445,9 +447,9 @@
               "end_lineno": 670,
               "loc": 6,
               "params_count": 2,
-              "max_nesting": 0,
-              "cyclomatic_complexity": 1,
-              "cognitive_complexity": 0,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
               "returns_count": 0,
               "concerns": [],
               "external_calls_count": 3,
@@ -472,8 +474,8 @@
               "loc": 22,
               "params_count": 2,
               "max_nesting": 2,
-              "cyclomatic_complexity": 6,
-              "cognitive_complexity": 8,
+              "cyclomatic_complexity": 9,
+              "cognitive_complexity": 11,
               "returns_count": 2,
               "concerns": [],
               "external_calls_count": 7,
@@ -481,15 +483,16 @@
               "scores": {
                 "srp": 97.0,
                 "size": 100.0,
-                "complexity": 96.0,
+                "complexity": 76.5,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 98.3,
+                "composite": 94.4,
                 "grade": "A"
               },
               "findings": [
                 "SRP: high external call fan-out=7 (>6) (-3.0 pts)",
-                "Complexity: CC=6 (>5) (-4.0 pts)"
+                "Complexity: CC=9 (>5) (-16.0 pts)",
+                "Complexity: cognitive=11 (>8) (-7.5 pts)"
               ]
             },
             {
@@ -501,8 +504,8 @@
               "loc": 15,
               "params_count": 1,
               "max_nesting": 1,
-              "cyclomatic_complexity": 2,
-              "cognitive_complexity": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
               "returns_count": 1,
               "concerns": [],
               "external_calls_count": 4,
@@ -527,7 +530,7 @@
               "loc": 62,
               "params_count": 0,
               "max_nesting": 2,
-              "cyclomatic_complexity": 5,
+              "cyclomatic_complexity": 10,
               "cognitive_complexity": 7,
               "returns_count": 0,
               "concerns": [],
@@ -536,7 +539,7 @@
               "scores": {
                 "srp": 73.0,
                 "size": 32.5,
-                "complexity": 100.0,
+                "complexity": 80.0,
                 "clean": 100.0,
                 "security": 100.0,
                 "composite": 37.5,
@@ -544,7 +547,8 @@
               },
               "findings": [
                 "SRP: high external call fan-out=15 (>6) (-27.0 pts)",
-                "Size: LOC=62 (>25) (-67.5 pts)"
+                "Size: LOC=62 (>25) (-67.5 pts)",
+                "Complexity: CC=10 (>5) (-20.0 pts)"
               ]
             },
             {
@@ -561,6 +565,703 @@
               "returns_count": 0,
               "concerns": [],
               "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Side",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 21,
+          "end_lineno": 23,
+          "loc": 3,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "OrderType",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 25,
+          "end_lineno": 27,
+          "loc": 3,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "StpMode",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 29,
+          "end_lineno": 31,
+          "loc": 3,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "OrderStatus",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 33,
+          "end_lineno": 35,
+          "loc": 3,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Account",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 37,
+          "end_lineno": 46,
+          "loc": 9,
+          "methods_count": 1,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "Account",
+              "qualname": "Solution.Account.Account",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 43,
+              "end_lineno": 45,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 48,
+          "end_lineno": 95,
+          "loc": 44,
+          "methods_count": 2,
+          "attrs_count": 16,
+          "lcom4": 1,
+          "total_cc": 2,
+          "scores": {
+            "srp": 64.0,
+            "size": 82.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 69.0,
+            "grade": "D"
+          },
+          "findings": [
+            "SRP: self attributes=16 (>7) (-36.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "totalQty",
+              "qualname": "Solution.Order.totalQty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 92,
+              "end_lineno": 94,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "Order",
+              "qualname": "Solution.Order.Order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 68,
+              "end_lineno": 90,
+              "loc": 23,
+              "params_count": 10,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 64.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 69.0,
+                "grade": "D"
+              },
+              "findings": [
+                "Size: params=10 (>4) (-36.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 97,
+          "end_lineno": 140,
+          "loc": 40,
+          "methods_count": 4,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 7,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 96.6,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "addLast",
+              "qualname": "Solution.PriceLevel.addLast",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 107,
+              "end_lineno": 118,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "remove",
+              "qualname": "Solution.PriceLevel.remove",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 120,
+              "end_lineno": 135,
+              "loc": 16,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "isEmpty",
+              "qualname": "Solution.PriceLevel.isEmpty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 137,
+              "end_lineno": 139,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "PriceLevel",
+              "qualname": "Solution.PriceLevel.PriceLevel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 103,
+              "end_lineno": 105,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 142,
+          "end_lineno": 223,
+          "loc": 67,
+          "methods_count": 8,
+          "attrs_count": 11,
+          "lcom4": 2,
+          "total_cc": 14,
+          "scores": {
+            "srp": 69.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 79.4,
+            "security": 100.0,
+            "composite": 74.0,
+            "grade": "C"
+          },
+          "findings": [
+            "SRP: LCOM4=2 disconnected method groups (-15.0 pts)",
+            "SRP: self attributes=11 (>7) (-16.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "getSideMap",
+              "qualname": "Solution.SymbolBook.getSideMap",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 172,
+              "end_lineno": 174,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "getOppositeSideMap",
+              "qualname": "Solution.SymbolBook.getOppositeSideMap",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 176,
+              "end_lineno": 178,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addResting",
+              "qualname": "Solution.SymbolBook.addResting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 180,
+              "end_lineno": 190,
+              "loc": 11,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeResting",
+              "qualname": "Solution.SymbolBook.removeResting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 192,
+              "end_lineno": 200,
+              "loc": 9,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addPendingStop",
+              "qualname": "Solution.SymbolBook.addPendingStop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 202,
+              "end_lineno": 209,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "removePendingStop",
+              "qualname": "Solution.SymbolBook.removePendingStop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 211,
+              "end_lineno": 218,
+              "loc": 8,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "pendingStopCount",
+              "qualname": "Solution.SymbolBook.pendingStopCount",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 220,
+              "end_lineno": 222,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 2,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "SymbolBook",
+              "qualname": "Solution.SymbolBook.SymbolBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 168,
+              "end_lineno": 170,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MatchOutcome",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 225,
+          "end_lineno": 231,
+          "loc": 7,
+          "methods_count": 0,
+          "attrs_count": 5,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "SimOrder",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+          "lineno": 402,
+          "end_lineno": 414,
+          "loc": 12,
+          "methods_count": 1,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "SimOrder",
+              "qualname": "Solution.SimOrder.SimOrder",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-carbon-low/baseline/Solution.java",
+              "lineno": 408,
+              "end_lineno": 413,
+              "loc": 6,
+              "params_count": 4,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
               "is_test": false,
               "scores": {
                 "srp": 100.0,

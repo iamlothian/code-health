@@ -6,768 +6,797 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.Set;
+import java.util.StringTokenizer;
 import java.util.TreeMap;
 
-/** CLI entry point for the Aegis Limit Order Book and Continuous Clearing Engine. */
+/**
+ * Entry point for the Aegis Limit Order Book and Continuous Clearing Engine.
+ */
 public class Solution {
-    /** Reads commands from stdin, runs the matching engine, and writes output to stdout. */
+    /**
+     * Reads commands from stdin, executes them via {@link MatchingEngine}, and prints output.
+     *
+     * @param args unused command-line arguments
+     * @throws IOException if reading from standard input fails
+     */
     public static void main(String[] args) throws IOException {
-        EngineState state = new EngineState();
-        CommandDispatcher dispatcher = new CommandDispatcher(state);
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (!dispatcher.executeLine(line)) {
-                    break;
-                }
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        MatchingEngine engine = new MatchingEngine();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty()) {
+                continue;
             }
+            if (trimmed.equals("END")) {
+                break;
+            }
+            engine.executeLine(trimmed);
         }
-        System.out.print(state.output());
+        System.out.print(engine.getOutput());
     }
 }
 
-/** Order side in the limit order book. */
+/** Order side (buy or sell). */
 enum Side {
-    BUY, SELL
+    BUY,
+    SELL
 }
 
 /** Supported order types. */
 enum OrderType {
-    LIMIT, MARKET, IOC, FOK, ICEBERG, STOP_LIMIT
+    LIMIT,
+    MARKET,
+    IOC,
+    FOK,
+    ICEBERG,
+    STOP_LIMIT
 }
 
-/** Self-trade prevention policies. */
+/** Self-trade prevention mode. */
 enum StpMode {
-    NONE, CANCEL_NEWEST, CANCEL_OLDEST
+    NONE,
+    CANCEL_NEWEST,
+    CANCEL_OLDEST
 }
 
-/** Parsed command payload for a PLACE order request. */
+/** Immutable metadata for a submitted order. */
 record OrderSpec(
-        long id,
-        String account,
-        String symbol,
-        Side side,
-        OrderType type,
-        long price,
-        long qty,
-        long extra,
-        StpMode stp) {
-    /** Returns a copy of this specification with updated price and quantity. */
-    OrderSpec withPriceQty(long newPrice, long newQty) {
-        return new OrderSpec(id, account, symbol, side, type, newPrice, newQty, extra, stp);
-    }
+    long orderId,
+    String account,
+    String symbol,
+    Side side,
+    OrderType type,
+    long displayQty,
+    long stopPrice,
+    StpMode stp
+) {}
 
-    /** Returns a copy of this specification converted to a LIMIT order. */
-    OrderSpec asLimit(long newQty) {
-        return new OrderSpec(id, account, symbol, side, OrderType.LIMIT, price, newQty, 0L, stp);
-    }
-}
+/** Parsed PLACE command payload. */
+record PlaceCommand(OrderSpec spec, long price, long qty) {}
 
-/** Immutable heap entry enabling O(log N) lazy deletion on priority resets. */
-record HeapEntry(long price, long prio, Order order) {
-    /** Creates a price-time priority comparator for resting orders on the given side. */
-    static Comparator<HeapEntry> comparatorFor(Side side) {
-        return (a, b) -> {
-            int p = side == Side.BUY
-                    ? Long.compare(b.price(), a.price())
-                    : Long.compare(a.price(), b.price());
-            return p != 0 ? p : Long.compare(a.prio(), b.prio());
-        };
+/** Price range of trades executed during a single matching pass. */
+record TradeRange(boolean traded, long minPx, long maxPx) {
+    /** Empty range representing zero trades. */
+    static final TradeRange NONE = new TradeRange(false, Long.MAX_VALUE, Long.MIN_VALUE);
+
+    /** Returns an updated range incorporating the given execution price. */
+    TradeRange include(long price) {
+        return new TradeRange(true, Math.min(minPx, price), Math.max(maxPx, price));
     }
 }
 
-/** Tracks simulated remaining visible and hidden quantities for an iceberg slice. */
-record SliceState(long visible, long hidden) {
-}
+/** Mutable slice state used during side-effect-free FOK simulation. */
+final class SimSlice {
+    final String account;
+    final long displayQty;
+    long visible;
+    long hidden;
 
-/** Trade execution price bounds recorded during a single matching step. */
-final class MatchOutcome {
-    long rem;
-    long minPrice = Long.MAX_VALUE;
-    long maxPrice = Long.MIN_VALUE;
-    int tradeCount;
-    boolean cancelledNewest;
-
-    /** Creates a match outcome initialized with the incoming remaining quantity. */
-    MatchOutcome(long initialRem) {
-        this.rem = initialRem;
+    /** Creates a simulation slice copied from an active resting order. */
+    SimSlice(Order order) {
+        this.account = order.spec.account();
+        this.displayQty = order.spec.displayQty();
+        this.visible = order.visibleQty;
+        this.hidden = order.hiddenQty;
     }
 
-    /** Records an executed trade price into the min/max range. */
-    void recordPrice(long execPrice) {
-        if (execPrice < minPrice) {
-            minPrice = execPrice;
-        }
-        if (execPrice > maxPrice) {
-            maxPrice = execPrice;
-        }
-        tradeCount++;
-    }
-
-    /** Returns true if at least one trade occurred in this matching step. */
-    boolean hasTrades() {
-        return tradeCount > 0;
+    /** Replenishes visible quantity from hidden reserve when depleted. */
+    void replenish() {
+        long moved = Math.min(displayQty, hidden);
+        visible = moved;
+        hidden -= moved;
     }
 }
 
-/** Represents a resting order or a pending stop-limit order. */
+/** Mutable runtime state for a single resting or pending order. */
 final class Order {
     final OrderSpec spec;
+    long price;
     long visibleQty;
     long hiddenQty;
     long prio;
-    boolean active = true;
+    boolean active;
+    boolean resting;
 
-    /** Constructs an order with explicit visible, hidden, and priority values. */
-    Order(OrderSpec spec, long visibleQty, long hiddenQty, long prio) {
+    /** Creates a new order with the given immutable spec and initial quantities. */
+    Order(OrderSpec spec, long price, long visibleQty, long hiddenQty, long prio) {
         this.spec = spec;
+        this.price = price;
         this.visibleQty = visibleQty;
         this.hiddenQty = hiddenQty;
         this.prio = prio;
+        this.active = true;
     }
 
-    /** Returns total remaining quantity including any hidden iceberg reserve. */
+    /** Returns the total remaining quantity (visible plus hidden reserve). */
     long totalQty() {
         return visibleQty + hiddenQty;
     }
 
-    /** Returns remaining open notional value for risk accounting. */
-    long remainingNotional() {
-        return totalQty() * spec.price();
+    /** Returns the total open notional for this order. */
+    long notional() {
+        return totalQty() * price;
     }
 }
 
 /** Tracks per-account open-notional limits and current exposure. */
 final class RiskLedger {
-    private final Map<String, Long> maxNotional = new HashMap<>();
-    private final Map<String, Long> openNotional = new HashMap<>();
+    private final Map<String, Long> limits = new HashMap<>();
+    private final Map<String, Long> open = new HashMap<>();
 
-    /** Sets or updates the open-notional limit for an account. */
-    void setLimit(String account, long limit) {
-        maxNotional.put(account, limit);
+    /** Sets or updates the open-notional cap for an account. */
+    void setLimit(String account, long maxNotional) {
+        limits.put(account, maxNotional);
     }
 
-    /** Returns true if placing an order with the given notional is permitted. */
-    boolean canPlace(String account, long notional) {
-        Long limit = maxNotional.get(account);
-        return limit == null || current(account) + notional <= limit;
+    /** Checks whether adding delta notional stays within the account cap. */
+    boolean hasCapacity(String account, long delta) {
+        Long cap = limits.get(account);
+        if (cap == null) {
+            return true;
+        }
+        return open.getOrDefault(account, 0L) + delta <= cap;
     }
 
-    /** Returns true if modifying an order from oldNotional to newNotional is permitted. */
-    boolean canModify(String account, long oldNotional, long newNotional) {
-        Long limit = maxNotional.get(account);
-        return limit == null || current(account) - oldNotional + newNotional <= limit;
-    }
-
-    /** Adds exposure to an account's open notional. */
-    void addExposure(String account, long delta) {
-        if (delta != 0L) {
-            openNotional.put(account, current(account) + delta);
+    /** Adds notional exposure to an account. */
+    void add(String account, long notional) {
+        if (notional > 0) {
+            open.put(account, open.getOrDefault(account, 0L) + notional);
         }
     }
 
-    /** Releases exposure from an account's open notional. */
-    void releaseExposure(String account, long delta) {
-        if (delta != 0L) {
-            openNotional.put(account, current(account) - delta);
+    /** Releases notional exposure from an account. */
+    void release(String account, long notional) {
+        if (notional <= 0) {
+            return;
         }
-    }
-
-    private long current(String account) {
-        return openNotional.getOrDefault(account, 0L);
+        long updated = open.getOrDefault(account, 0L) - notional;
+        if (updated == 0) {
+            open.remove(account);
+        } else {
+            open.put(account, updated);
+        }
     }
 }
 
-/** Maintains one side (bids or asks) of a symbol's limit order book. */
-final class BookSide {
-    private final Side side;
-    final PriorityQueue<HeapEntry> heap;
-    private final TreeMap<Long, Long> visibleDepth;
+/** FIFO queue of orders sharing a single price level. */
+final class PriceLevel {
+    final Deque<Order> queue = new ArrayDeque<>();
+    long visibleTotal;
 
-    /** Creates a book side with price-time priority ordering. */
-    BookSide(Side side) {
-        this.side = side;
-        this.heap = new PriorityQueue<>(HeapEntry.comparatorFor(side));
-        this.visibleDepth = side == Side.BUY
-                ? new TreeMap<>(Comparator.reverseOrder())
-                : new TreeMap<>();
-    }
-
-    /** Inserts an active resting order into the heap and updates visible L2 depth. */
+    /** Appends an order to the back of the FIFO queue. */
     void add(Order order) {
-        heap.add(new HeapEntry(order.spec.price(), order.prio, order));
-        addDepth(order.spec.price(), order.visibleQty);
+        queue.addLast(order);
+        visibleTotal += order.visibleQty;
     }
 
-    /** Updates aggregated visible depth at a price level by a signed delta. */
-    void addDepth(long price, long delta) {
-        if (delta == 0L) {
-            return;
+    /** Discards inactive orders from the front and returns the best active order. */
+    Order peekActive() {
+        while (!queue.isEmpty() && !queue.peekFirst().active) {
+            queue.removeFirst();
         }
-        long next = visibleDepth.getOrDefault(price, 0L) + delta;
-        if (next <= 0L) {
-            visibleDepth.remove(price);
-        } else {
-            visibleDepth.put(price, next);
+        return queue.peekFirst();
+    }
+
+    /** Removes the front active order from the queue. */
+    void pollFront() {
+        Order front = queue.removeFirst();
+        visibleTotal -= front.visibleQty;
+    }
+
+    /** Moves an active replenished iceberg order to the back of the queue. */
+    void rotateReplenished(Order order, long newPrio) {
+        queue.removeFirst();
+        long moved = Math.min(order.spec.displayQty(), order.hiddenQty);
+        order.visibleQty = moved;
+        order.hiddenQty -= moved;
+        order.prio = newPrio;
+        visibleTotal += moved;
+        queue.addLast(order);
+    }
+
+    /** Returns true when no visible volume remains on this level. */
+    boolean isEmpty() {
+        return visibleTotal <= 0 || peekActive() == null;
+    }
+}
+
+/** Price-ordered side of a symbol's limit order book. */
+final class BookSide {
+    private final TreeMap<Long, PriceLevel> levels;
+    private final boolean isBuy;
+
+    /** Creates a buy (descending) or sell (ascending) book side. */
+    BookSide(boolean isBuy) {
+        this.isBuy = isBuy;
+        this.levels = isBuy ? new TreeMap<>(Comparator.reverseOrder()) : new TreeMap<>();
+    }
+
+    /** Inserts a resting order at its limit price level. */
+    void add(Order order) {
+        PriceLevel level = levels.computeIfAbsent(order.price, k -> new PriceLevel());
+        level.add(order);
+    }
+
+    /** Marks a resting order inactive and deducts its visible volume from its level. */
+    void remove(Order order) {
+        order.active = false;
+        PriceLevel level = levels.get(order.price);
+        if (level != null) {
+            level.visibleTotal -= order.visibleQty;
+            pruneIfEmpty(order.price, level);
         }
     }
 
-    /** Pops and returns the next valid best entry, skipping lazily deleted ones. */
-    HeapEntry pollValid() {
-        while (!heap.isEmpty()) {
-            HeapEntry top = heap.poll();
-            if (isValid(top)) {
-                return top;
+    /** Returns the best active order on this side, or null if empty. */
+    Order peekBest() {
+        while (!levels.isEmpty()) {
+            Map.Entry<Long, PriceLevel> entry = levels.firstEntry();
+            Order best = entry.getValue().peekActive();
+            if (best != null && entry.getValue().visibleTotal > 0) {
+                return best;
             }
+            levels.remove(entry.getKey());
         }
         return null;
     }
 
-    /** Returns true if the entry matches the current active state of its order. */
-    boolean isValid(HeapEntry entry) {
-        Order o = entry.order();
-        return o.active && o.prio == entry.prio() && o.spec.price() == entry.price();
+    /** Returns the price level object for the given price, if present. */
+    PriceLevel levelAt(long price) {
+        return levels.get(price);
     }
 
-    /** Returns true if the incoming price crosses the resting best price. */
-    boolean crosses(OrderType incomingType, long incomingPrice, long restingPrice) {
-        if (incomingType == OrderType.MARKET) {
+    /** Removes the price level if it has no remaining active orders. */
+    void pruneLevel(long price) {
+        PriceLevel level = levels.get(price);
+        if (level != null) {
+            pruneIfEmpty(price, level);
+        }
+    }
+
+    private void pruneIfEmpty(long price, PriceLevel level) {
+        if (level.isEmpty()) {
+            levels.remove(price);
+        }
+    }
+
+    /** Checks whether an incoming price crosses a resting price on this side. */
+    boolean crosses(OrderType type, long incomingPrice, long restingPrice) {
+        if (type == OrderType.MARKET) {
             return true;
         }
-        return side == Side.SELL ? restingPrice <= incomingPrice : restingPrice >= incomingPrice;
+        return isBuy ? restingPrice >= incomingPrice : restingPrice <= incomingPrice;
     }
 
-    /** Formats up to depth visible price levels for the BOOK query. */
+    /** Exposes ordered levels for read-only simulation and L2 snapshots. */
+    Iterable<Map.Entry<Long, PriceLevel>> entries() {
+        return levels.entrySet();
+    }
+
+    /** Formats up to depth visible price levels for the BOOK command. */
     String formatDepth(int depth) {
-        if (depth <= 0 || visibleDepth.isEmpty()) {
+        if (depth <= 0) {
             return "NONE";
         }
         StringBuilder sb = new StringBuilder();
         int count = 0;
-        for (Map.Entry<Long, Long> e : visibleDepth.entrySet()) {
+        for (Map.Entry<Long, PriceLevel> entry : levels.entrySet()) {
+            long vol = entry.getValue().visibleTotal;
+            if (vol <= 0) {
+                continue;
+            }
             if (count > 0) {
                 sb.append(',');
             }
-            sb.append(e.getKey()).append(':').append(e.getValue());
+            sb.append(entry.getKey()).append(':').append(vol);
             count++;
             if (count >= depth) {
                 break;
             }
         }
-        return sb.toString();
+        return count == 0 ? "NONE" : sb.toString();
     }
 }
 
-/** Tracks trade statistics for a single symbol. */
+/** Per-symbol trade execution statistics. */
 final class SymbolStats {
-    long tradeCount;
+    long trades;
     long totalVol;
     long totalNotional;
-    long lastTradePrice;
+    long lastPrice;
     boolean hasTrade;
 
-    /** Records an executed trade in the symbol's cumulative statistics. */
-    void recordTrade(long execPrice, long qty) {
-        tradeCount++;
+    /** Records an executed trade. */
+    void record(long price, long qty) {
+        trades++;
         totalVol += qty;
-        totalNotional += qty * execPrice;
-        lastTradePrice = execPrice;
+        totalNotional += qty * price;
+        lastPrice = price;
         hasTrade = true;
     }
 
-    /** Formats the last trade price or NONE when no trades have executed. */
-    String lastPriceText() {
-        return hasTrade ? Long.toString(lastTradePrice) : "NONE";
+    /** Formats the STATS output line for a symbol. */
+    String format(String symbol, int openCount, int stopCount) {
+        String lastStr = hasTrade ? Long.toString(lastPrice) : "NONE";
+        return "STATS " + symbol
+            + " TRADES " + trades
+            + " VOL " + totalVol
+            + " NOTIONAL " + totalNotional
+            + " LAST " + lastStr
+            + " OPEN " + openCount
+            + " STOPS " + stopCount;
     }
 }
 
-/** Holds both book sides, pending stops, and statistics for a single symbol. */
+/** Holds both book sides, pending stop orders, and stats for a single symbol. */
 final class SymbolBook {
     final String symbol;
-    final BookSide bids = new BookSide(Side.BUY);
-    final BookSide asks = new BookSide(Side.SELL);
-    final Map<Long, Order> pendingStops = new HashMap<>();
+    final BookSide bids = new BookSide(true);
+    final BookSide asks = new BookSide(false);
+    final List<Order> pendingStops = new ArrayList<>();
     final SymbolStats stats = new SymbolStats();
-    int openOrderCount;
+    int openCount;
 
-    /** Creates an empty order book for the specified symbol. */
+    /** Creates an empty order book for the given symbol. */
     SymbolBook(String symbol) {
         this.symbol = symbol;
     }
 
-    /** Returns the book side matching the given side. */
-    BookSide side(Side s) {
-        return s == Side.BUY ? bids : asks;
+    /** Returns the resting side matching the given order side. */
+    BookSide sideFor(Side side) {
+        return side == Side.BUY ? bids : asks;
     }
 
-    /** Returns the opposite book side for matching an incoming order. */
-    BookSide opposite(Side s) {
-        return s == Side.BUY ? asks : bids;
+    /** Returns the opposite resting side for matching. */
+    BookSide oppositeOf(Side side) {
+        return side == Side.BUY ? asks : bids;
+    }
+
+    /** Adds a resting order to this symbol's book. */
+    void addResting(Order order) {
+        order.resting = true;
+        order.active = true;
+        sideFor(order.spec.side()).add(order);
+        openCount++;
+    }
+
+    /** Removes a resting order from this symbol's book. */
+    void removeResting(Order order) {
+        order.resting = false;
+        sideFor(order.spec.side()).remove(order);
+        openCount--;
+    }
+
+    /** Extracts and sorts pending stops triggered by the given trade range. */
+    List<Order> popTriggeredStops(TradeRange range) {
+        List<Order> triggered = new ArrayList<>();
+        if (!range.traded() || pendingStops.isEmpty()) {
+            return triggered;
+        }
+        List<Order> remaining = new ArrayList<>();
+        for (Order stop : pendingStops) {
+            if (isStopTriggered(stop, range)) {
+                triggered.add(stop);
+            } else {
+                remaining.add(stop);
+            }
+        }
+        pendingStops.clear();
+        pendingStops.addAll(remaining);
+        triggered.sort(Comparator.comparingLong(o -> o.prio));
+        return triggered;
+    }
+
+    private boolean isStopTriggered(Order stop, TradeRange range) {
+        long trigger = stop.spec.stopPrice();
+        return stop.spec.side() == Side.BUY
+            ? trigger <= range.maxPx()
+            : trigger >= range.minPx();
     }
 }
 
-/** Temporary state used to simulate FOK fillability without mutating the book. */
-final class FokSimulator {
-    private final BookSide opp;
-    private final OrderSpec spec;
-    private final List<HeapEntry> touched = new ArrayList<>();
-    private final Set<Long> cancelledIds = new HashSet<>();
-    private final Map<Long, SliceState> slices = new HashMap<>();
-    private final PriorityQueue<HeapEntry> replenished;
-    private long simPrio = 1L;
-
-    /** Creates a simulator for an incoming FOK order against the opposite side. */
-    FokSimulator(BookSide opp, OrderSpec spec) {
-        this.opp = opp;
-        this.spec = spec;
-        Side restingSide = spec.side() == Side.BUY ? Side.SELL : Side.BUY;
-        this.replenished = new PriorityQueue<>(HeapEntry.comparatorFor(restingSide));
-    }
-
-    /** Returns true if the entire FOK quantity can be filled atomically. */
-    boolean canFillAll() {
-        long rem = spec.qty();
-        try {
-            while (rem > 0L) {
-                HeapEntry best = nextCandidate();
-                if (best == null || !opp.crosses(spec.type(), spec.price(), best.price())) {
-                    return false;
-                }
-                Order resting = best.order();
-                if (isStpConflict(resting)) {
-                    if (spec.stp() == StpMode.CANCEL_NEWEST) {
-                        return false;
-                    }
-                    cancelledIds.add(resting.spec.id());
-                    continue;
-                }
-                SliceState st = slices.getOrDefault(resting.spec.id(), new SliceState(resting.visibleQty, resting.hiddenQty));
-                long fill = Math.min(rem, st.visible());
-                rem -= fill;
-                applySimulatedFill(resting, st.visible() - fill, st.hidden());
-            }
-            return true;
-        } finally {
-            opp.heap.addAll(touched);
-        }
-    }
-
-    private boolean isStpConflict(Order resting) {
-        return spec.account().equals(resting.spec.account()) && spec.stp() != StpMode.NONE;
-    }
-
-    private void applySimulatedFill(Order resting, long vis, long hid) {
-        long id = resting.spec.id();
-        if (vis > 0L) {
-            slices.put(id, new SliceState(vis, hid));
-            return;
-        }
-        if (hid <= 0L) {
-            cancelledIds.add(id);
-            return;
-        }
-        long nextVis = Math.min(resting.spec.extra(), hid);
-        slices.put(id, new SliceState(nextVis, hid - nextVis));
-        replenished.add(new HeapEntry(resting.spec.price(), simPrio++, resting));
-    }
-
-    private HeapEntry nextCandidate() {
-        while (true) {
-            HeapEntry realTop = peekValidReal();
-            HeapEntry repTop = replenished.peek();
-            if (realTop == null && repTop == null) {
-                return null;
-            }
-            if (repTop != null && (realTop == null || preferReplenished(repTop, realTop))) {
-                replenished.poll();
-                if (!cancelledIds.contains(repTop.order().spec.id())) {
-                    return repTop;
-                }
-                continue;
-            }
-            HeapEntry popped = opp.heap.poll();
-            touched.add(popped);
-            if (!cancelledIds.contains(popped.order().spec.id())) {
-                return popped;
-            }
-        }
-    }
-
-    private boolean preferReplenished(HeapEntry rep, HeapEntry real) {
-        if (rep.price() == real.price()) {
-            return false;
-        }
-        return spec.side() == Side.BUY ? rep.price() < real.price() : rep.price() > real.price();
-    }
-
-    private HeapEntry peekValidReal() {
-        while (!opp.heap.isEmpty()) {
-            HeapEntry top = opp.heap.peek();
-            if (opp.isValid(top) && !cancelledIds.contains(top.order().spec.id())) {
-                return top;
-            }
-            touched.add(opp.heap.poll());
-        }
-        return null;
-    }
-}
-
-/** Shared mutable engine state spanning books, orders, risk, sequences, and output. */
-final class EngineState {
-    final Map<String, SymbolBook> books = new HashMap<>();
-    final Map<Long, Order> ordersById = new HashMap<>();
-    final RiskLedger risk = new RiskLedger();
+/** Formats and buffers all engine output events. */
+final class OutputLog {
     private final StringBuilder out = new StringBuilder();
     private long tradeSeq;
-    private long prioSeq;
 
-    /** Allocates the next 1-based global trade sequence number. */
-    long nextTradeSeq() {
-        return ++tradeSeq;
+    /** Emits a TRADE event line. */
+    void trade(String symbol, long buyId, long sellId, long price, long qty) {
+        tradeSeq++;
+        out.append("TRADE ").append(tradeSeq).append(' ')
+            .append(symbol).append(' ')
+            .append(buyId).append(' ')
+            .append(sellId).append(' ')
+            .append(price).append(' ')
+            .append(qty).append('\n');
     }
 
-    /** Allocates the next 1-based global time-priority sequence number. */
-    long nextPrio() {
-        return ++prioSeq;
+    /** Emits a single-argument event line such as TRIGGERED or MODIFIED. */
+    void event(String kind, long orderId) {
+        out.append(kind).append(' ').append(orderId).append('\n');
     }
 
-    /** Returns or creates the order book for the specified symbol. */
-    SymbolBook book(String symbol) {
-        return books.computeIfAbsent(symbol, SymbolBook::new);
+    /** Emits an event line with an order id and reason code. */
+    void status(String kind, long orderId, String reason) {
+        out.append(kind).append(' ').append(orderId).append(' ').append(reason).append('\n');
     }
 
-    /** Appends one output line to the engine buffer. */
-    void emit(String line) {
+    /** Emits a BOOK snapshot line. */
+    void book(String symbol, String bids, String asks) {
+        out.append("BOOK ").append(symbol)
+            .append(" BIDS ").append(bids)
+            .append(" ASKS ").append(asks).append('\n');
+    }
+
+    /** Emits a pre-formatted line. */
+    void raw(String line) {
         out.append(line).append('\n');
     }
 
-    /** Returns the accumulated output buffer. */
-    String output() {
+    /** Returns the accumulated output text. */
+    String content() {
         return out.toString();
     }
 }
 
-/** Executes price-time priority matching, STP, fills, and remainder handling. */
-final class OrderMatcher {
-    private final EngineState state;
+/** Performs side-effect-free fill-or-kill liquidity simulation. */
+final class FokSimulator {
+    private FokSimulator() {}
 
-    /** Creates a matcher operating on the shared engine state. */
-    OrderMatcher(EngineState state) {
-        this.state = state;
-    }
-
-    /** Runs aggressive matching for an incoming order against the opposite book side. */
-    MatchOutcome matchIncoming(SymbolBook sb, OrderSpec spec) {
-        BookSide opp = sb.opposite(spec.side());
-        MatchOutcome outcome = new MatchOutcome(spec.qty());
-        while (outcome.rem > 0L) {
-            HeapEntry best = opp.pollValid();
-            if (best == null || !opp.crosses(spec.type(), spec.price(), best.price())) {
-                if (best != null) {
-                    opp.heap.add(best);
-                }
+    /** Returns true if the opposite side can completely fill the incoming FOK command. */
+    static boolean canFill(SymbolBook book, PlaceCommand cmd) {
+        BookSide opp = book.oppositeOf(cmd.spec().side());
+        long rem = cmd.qty();
+        for (Map.Entry<Long, PriceLevel> entry : opp.entries()) {
+            if (!opp.crosses(OrderType.FOK, cmd.price(), entry.getKey())) {
                 break;
             }
-            Order resting = best.order();
-            if (spec.account().equals(resting.spec.account()) && spec.stp() != StpMode.NONE) {
-                if (handleStp(sb, opp, spec, best, outcome)) {
-                    break;
+            long result = simulateLevel(entry.getValue(), cmd.spec(), rem);
+            if (result < 0) {
+                return false;
+            }
+            rem = result;
+            if (rem == 0) {
+                return true;
+            }
+        }
+        return rem == 0;
+    }
+
+    private static long simulateLevel(PriceLevel level, OrderSpec spec, long rem) {
+        Deque<SimSlice> simQueue = new ArrayDeque<>();
+        for (Order order : level.queue) {
+            if (order.active) {
+                simQueue.addLast(new SimSlice(order));
+            }
+        }
+        while (rem > 0 && !simQueue.isEmpty()) {
+            SimSlice slice = simQueue.removeFirst();
+            if (slice.account.equals(spec.account()) && spec.stp() != StpMode.NONE) {
+                if (spec.stp() == StpMode.CANCEL_NEWEST) {
+                    return -1;
                 }
                 continue;
             }
-            executeFill(sb, opp, spec, resting, outcome);
-        }
-        return outcome;
-    }
-
-    /** Handles remaining unmatched quantity after matching completes. */
-    void handleRemainder(SymbolBook sb, OrderSpec spec, long prio, MatchOutcome outcome, boolean addExposure) {
-        if (outcome.cancelledNewest || outcome.rem <= 0L) {
-            return;
-        }
-        if (spec.type() == OrderType.LIMIT || spec.type() == OrderType.ICEBERG) {
-            long vis = spec.type() == OrderType.ICEBERG ? Math.min(spec.extra(), outcome.rem) : outcome.rem;
-            Order resting = new Order(spec, vis, outcome.rem - vis, prio);
-            sb.side(spec.side()).add(resting);
-            sb.openOrderCount++;
-            state.ordersById.put(spec.id(), resting);
-            if (addExposure) {
-                state.risk.addExposure(spec.account(), outcome.rem * spec.price());
+            long fill = Math.min(rem, slice.visible);
+            rem -= fill;
+            slice.visible -= fill;
+            if (slice.visible == 0 && slice.hidden > 0) {
+                slice.replenish();
+                simQueue.addLast(slice);
             }
-        } else if (spec.type() == OrderType.IOC) {
-            state.emit("CANCELLED " + spec.id() + " IOC");
-        } else if (spec.type() == OrderType.MARKET) {
-            state.emit("CANCELLED " + spec.id() + " MARKET_UNFILLED");
+        }
+        return rem;
+    }
+}
+
+/** Executes price-time matching, fills, remainder resting, and stop cascades. */
+final class OrderMatcher {
+    private final Map<Long, Order> ordersById;
+    private final RiskLedger risk;
+    private final OutputLog out;
+    private long prioSeq;
+
+    /** Creates a matcher sharing the engine's order index, risk ledger, and output log. */
+    OrderMatcher(Map<Long, Order> ordersById, RiskLedger risk, OutputLog out) {
+        this.ordersById = ordersById;
+        this.risk = risk;
+        this.out = out;
+    }
+
+    /** Allocates the next monotonic time-priority sequence value. */
+    long nextPrio() {
+        return ++prioSeq;
+    }
+
+    /** Matches an incoming order and runs any triggered stop-limit cascade. */
+    void matchAndCascade(SymbolBook book, Order incoming) {
+        TradeRange range = executeMatch(book, incoming);
+        if (range.traded()) {
+            runStopCascade(book, range);
         }
     }
 
-    private boolean handleStp(SymbolBook sb, BookSide opp, OrderSpec spec, HeapEntry best, MatchOutcome outcome) {
-        if (spec.stp() == StpMode.CANCEL_NEWEST) {
-            opp.heap.add(best);
-            outcome.cancelledNewest = true;
-            state.emit("CANCELLED " + spec.id() + " STP");
-            return true;
-        }
-        Order resting = best.order();
-        resting.active = false;
-        opp.addDepth(resting.spec.price(), -resting.visibleQty);
-        state.risk.releaseExposure(resting.spec.account(), resting.remainingNotional());
-        sb.openOrderCount--;
-        state.ordersById.remove(resting.spec.id());
-        state.emit("CANCELLED " + resting.spec.id() + " STP");
-        return false;
+    /** Removes a resting order, releases its risk exposure, and emits CANCELLED. */
+    void cancelResting(SymbolBook book, Order order, String reason) {
+        book.removeResting(order);
+        ordersById.remove(order.spec.orderId());
+        risk.release(order.spec.account(), order.notional());
+        out.status("CANCELLED", order.spec.orderId(), reason);
     }
 
-    private void executeFill(SymbolBook sb, BookSide opp, OrderSpec spec, Order resting, MatchOutcome outcome) {
-        long fillQty = Math.min(outcome.rem, resting.visibleQty);
-        long execPrice = resting.spec.price();
-        long buyId = spec.side() == Side.BUY ? spec.id() : resting.spec.id();
-        long sellId = spec.side() == Side.SELL ? spec.id() : resting.spec.id();
-        state.emit("TRADE " + state.nextTradeSeq() + " " + sb.symbol + " " + buyId + " " + sellId + " " + execPrice + " " + fillQty);
-        sb.stats.recordTrade(execPrice, fillQty);
-        outcome.recordPrice(execPrice);
-        outcome.rem -= fillQty;
+    private TradeRange executeMatch(SymbolBook book, Order incoming) {
+        BookSide opp = book.oppositeOf(incoming.spec.side());
+        TradeRange range = TradeRange.NONE;
+        boolean cancelledNewest = false;
+        while (incoming.visibleQty > 0) {
+            Order best = opp.peekBest();
+            if (best == null || !opp.crosses(incoming.spec.type(), incoming.price, best.price)) {
+                break;
+            }
+            if (isSelfTrade(incoming, best)) {
+                if (incoming.spec.stp() == StpMode.CANCEL_NEWEST) {
+                    out.status("CANCELLED", incoming.spec.orderId(), "STP");
+                    cancelledNewest = true;
+                    break;
+                }
+                cancelResting(book, best, "STP");
+                continue;
+            }
+            range = range.include(executeFill(book, incoming, best));
+        }
+        if (!cancelledNewest && incoming.visibleQty > 0) {
+            handleRemainder(book, incoming);
+        }
+        return range;
+    }
+
+    private boolean isSelfTrade(Order incoming, Order resting) {
+        return incoming.spec.stp() != StpMode.NONE
+            && incoming.spec.account().equals(resting.spec.account());
+    }
+
+    private long executeFill(SymbolBook book, Order incoming, Order resting) {
+        long fillQty = Math.min(incoming.visibleQty, resting.visibleQty);
+        long execPrice = resting.price;
+        emitTradeForFill(book.symbol, incoming, resting, execPrice, fillQty);
+        book.stats.record(execPrice, fillQty);
+        incoming.visibleQty -= fillQty;
         resting.visibleQty -= fillQty;
-        opp.addDepth(execPrice, -fillQty);
-        state.risk.releaseExposure(resting.spec.account(), fillQty * execPrice);
-        completeOrReplenish(sb, opp, resting);
+        risk.release(resting.spec.account(), fillQty * resting.price);
+        BookSide opp = book.oppositeOf(incoming.spec.side());
+        PriceLevel level = opp.levelAt(execPrice);
+        level.visibleTotal -= fillQty;
+        if (resting.visibleQty == 0) {
+            settleDepleted(book, opp, level, resting);
+        }
+        return execPrice;
     }
 
-    private void completeOrReplenish(SymbolBook sb, BookSide opp, Order resting) {
-        if (resting.visibleQty > 0L) {
-            opp.heap.add(new HeapEntry(resting.spec.price(), resting.prio, resting));
+    private void emitTradeForFill(String symbol, Order incoming, Order resting, long price, long qty) {
+        boolean incomingBuys = incoming.spec.side() == Side.BUY;
+        long buyId = incomingBuys ? incoming.spec.orderId() : resting.spec.orderId();
+        long sellId = incomingBuys ? resting.spec.orderId() : incoming.spec.orderId();
+        out.trade(symbol, buyId, sellId, price, qty);
+    }
+
+    private void settleDepleted(SymbolBook book, BookSide opp, PriceLevel level, Order resting) {
+        if (resting.hiddenQty > 0) {
+            level.rotateReplenished(resting, nextPrio());
             return;
         }
-        if (resting.hiddenQty > 0L) {
-            long nextVis = Math.min(resting.spec.extra(), resting.hiddenQty);
-            resting.visibleQty = nextVis;
-            resting.hiddenQty -= nextVis;
-            resting.prio = state.nextPrio();
-            opp.add(resting);
-            return;
-        }
+        level.pollFront();
+        opp.pruneLevel(resting.price);
         resting.active = false;
-        sb.openOrderCount--;
-        state.ordersById.remove(resting.spec.id());
-    }
-}
-
-/** Manages pending STOP_LIMIT submissions and breadth-first trigger cascades. */
-final class StopCoordinator {
-    private final EngineState state;
-    private final OrderMatcher matcher;
-
-    /** Creates a stop coordinator backed by the shared state and matcher. */
-    StopCoordinator(EngineState state, OrderMatcher matcher) {
-        this.state = state;
-        this.matcher = matcher;
+        resting.resting = false;
+        book.openCount--;
+        ordersById.remove(resting.spec.orderId());
     }
 
-    /** Stores a new pending STOP_LIMIT order and reserves its open notional. */
-    void submitStopLimit(SymbolBook sb, OrderSpec spec) {
-        Order stop = new Order(spec, spec.qty(), 0L, state.nextPrio());
-        sb.pendingStops.put(spec.id(), stop);
-        state.ordersById.put(spec.id(), stop);
-        state.risk.addExposure(spec.account(), stop.remainingNotional());
-    }
-
-    /** Executes matching and triggers any cascading stop-limit orders in BFS order. */
-    void matchAndCascade(SymbolBook sb, OrderSpec spec, long prio) {
-        MatchOutcome outcome = matcher.matchIncoming(sb, spec);
-        matcher.handleRemainder(sb, spec, prio, outcome, true);
-        if (outcome.hasTrades()) {
-            triggerCascade(sb, outcome.minPrice, outcome.maxPrice);
+    private void handleRemainder(SymbolBook book, Order incoming) {
+        OrderType type = incoming.spec.type();
+        if (type == OrderType.LIMIT || type == OrderType.STOP_LIMIT) {
+            restOrder(book, incoming, incoming.visibleQty, 0L);
+        } else if (type == OrderType.ICEBERG) {
+            long vis = Math.min(incoming.spec.displayQty(), incoming.visibleQty);
+            restOrder(book, incoming, vis, incoming.visibleQty - vis);
+        } else if (type == OrderType.IOC) {
+            out.status("CANCELLED", incoming.spec.orderId(), "IOC");
+        } else if (type == OrderType.MARKET) {
+            out.status("CANCELLED", incoming.spec.orderId(), "MARKET_UNFILLED");
         }
     }
 
-    private void triggerCascade(SymbolBook sb, long initMin, long initMax) {
-        Deque<Order> queue = new ArrayDeque<>();
-        enqueueTriggered(sb, initMin, initMax, queue);
+    private void restOrder(SymbolBook book, Order order, long visible, long hidden) {
+        order.visibleQty = visible;
+        order.hiddenQty = hidden;
+        book.addResting(order);
+        ordersById.put(order.spec.orderId(), order);
+        risk.add(order.spec.account(), order.notional());
+    }
+
+    private void runStopCascade(SymbolBook book, TradeRange initialRange) {
+        Deque<Order> queue = new ArrayDeque<>(book.popTriggeredStops(initialRange));
         while (!queue.isEmpty()) {
-            Order stop = queue.poll();
-            state.emit("TRIGGERED " + stop.spec.id());
-            long prio = state.nextPrio();
-            OrderSpec limitSpec = stop.spec.asLimit(stop.totalQty());
-            MatchOutcome outcome = matcher.matchIncoming(sb, limitSpec);
-            long filled = limitSpec.qty() - outcome.rem;
-            state.risk.releaseExposure(stop.spec.account(), filled * stop.spec.price());
-            if (outcome.cancelledNewest) {
-                state.risk.releaseExposure(stop.spec.account(), outcome.rem * stop.spec.price());
-            } else {
-                matcher.handleRemainder(sb, limitSpec, prio, outcome, false);
+            Order stop = queue.removeFirst();
+            if (!stop.active) {
+                continue;
             }
-            if (outcome.hasTrades()) {
-                enqueueTriggered(sb, outcome.minPrice, outcome.maxPrice, queue);
+            out.event("TRIGGERED", stop.spec.orderId());
+            risk.release(stop.spec.account(), stop.notional());
+            ordersById.remove(stop.spec.orderId());
+            stop.prio = nextPrio();
+            TradeRange nextRange = executeMatch(book, stop);
+            if (nextRange.traded()) {
+                queue.addAll(book.popTriggeredStops(nextRange));
             }
-        }
-    }
-
-    private void enqueueTriggered(SymbolBook sb, long minPx, long maxPx, Deque<Order> queue) {
-        List<Order> triggered = new ArrayList<>();
-        for (Order stop : sb.pendingStops.values()) {
-            boolean fire = stop.spec.side() == Side.BUY ? stop.spec.extra() <= maxPx : stop.spec.extra() >= minPx;
-            if (fire) {
-                triggered.add(stop);
-            }
-        }
-        if (triggered.isEmpty()) {
-            return;
-        }
-        triggered.sort(Comparator.comparingLong(o -> o.prio));
-        for (Order stop : triggered) {
-            sb.pendingStops.remove(stop.spec.id());
-            state.ordersById.remove(stop.spec.id());
-            stop.active = false;
-            queue.addLast(stop);
         }
     }
 }
 
-/** Parses and dispatches input commands to the order book engine. */
-final class CommandDispatcher {
-    private final EngineState state;
-    private final StopCoordinator stops;
+/** Coordinates command parsing, validation, lifecycle operations, and queries. */
+final class MatchingEngine {
+    private final Map<String, SymbolBook> books = new HashMap<>();
+    private final Map<Long, Order> ordersById = new HashMap<>();
+    private final RiskLedger risk = new RiskLedger();
+    private final OutputLog out = new OutputLog();
+    private final OrderMatcher matcher = new OrderMatcher(ordersById, risk, out);
 
-    /** Creates a dispatcher bound to the given engine state. */
-    CommandDispatcher(EngineState state) {
-        this.state = state;
-        this.stops = new StopCoordinator(state, new OrderMatcher(state));
-    }
-
-    /** Parses and executes a single command line. Returns false on END. */
-    boolean executeLine(String line) {
-        String trimmed = line.trim();
-        if (trimmed.isEmpty()) {
-            return true;
-        }
-        String[] tok = trimmed.split("\\s+");
-        if ("END".equals(tok[0])) {
-            return false;
-        }
-        dispatch(tok[0], tok);
-        return true;
-    }
-
-    private void dispatch(String cmd, String[] tok) {
+    /** Parses and executes a single command line. */
+    void executeLine(String line) {
+        StringTokenizer tok = new StringTokenizer(line);
+        String cmd = tok.nextToken();
         switch (cmd) {
-            case "RISK" -> state.risk.setLimit(tok[1], Long.parseLong(tok[2]));
-            case "PLACE" -> handlePlace(parseOrderSpec(tok));
-            case "CANCEL" -> handleCancel(Long.parseLong(tok[1]));
-            case "MODIFY" -> handleModify(Long.parseLong(tok[1]), Long.parseLong(tok[2]), Long.parseLong(tok[3]));
-            case "BOOK" -> handleBook(tok[1], Integer.parseInt(tok[2]));
-            case "STATS" -> handleStats(tok[1]);
-            default -> {
-            }
+            case "RISK" -> risk.setLimit(tok.nextToken(), Long.parseLong(tok.nextToken()));
+            case "PLACE" -> handlePlace(parsePlace(tok));
+            case "CANCEL" -> handleCancel(Long.parseLong(tok.nextToken()));
+            case "MODIFY" -> handleModify(
+                Long.parseLong(tok.nextToken()),
+                Long.parseLong(tok.nextToken()),
+                Long.parseLong(tok.nextToken())
+            );
+            case "BOOK" -> handleBook(tok.nextToken(), Integer.parseInt(tok.nextToken()));
+            case "STATS" -> handleStats(tok.nextToken());
+            default -> throw new IllegalArgumentException("Unknown command: " + cmd);
         }
     }
 
-    private OrderSpec parseOrderSpec(String[] tok) {
-        return new OrderSpec(
-                Long.parseLong(tok[1]),
-                tok[2],
-                tok[3],
-                Side.valueOf(tok[4]),
-                OrderType.valueOf(tok[5]),
-                Long.parseLong(tok[6]),
-                Long.parseLong(tok[7]),
-                Long.parseLong(tok[8]),
-                StpMode.valueOf(tok[9]));
+    /** Returns the accumulated output text. */
+    String getOutput() {
+        return out.content();
     }
 
-    private void handlePlace(OrderSpec spec) {
-        boolean needsRisk = spec.type() == OrderType.LIMIT
-                || spec.type() == OrderType.ICEBERG
-                || spec.type() == OrderType.STOP_LIMIT;
-        if (needsRisk && !state.risk.canPlace(spec.account(), spec.qty() * spec.price())) {
-            state.emit("REJECTED " + spec.id() + " RISK_LIMIT");
+    private PlaceCommand parsePlace(StringTokenizer tok) {
+        long orderId = Long.parseLong(tok.nextToken());
+        String account = tok.nextToken();
+        String symbol = tok.nextToken();
+        Side side = Side.valueOf(tok.nextToken());
+        OrderType type = OrderType.valueOf(tok.nextToken());
+        long price = Long.parseLong(tok.nextToken());
+        long qty = Long.parseLong(tok.nextToken());
+        long extra = Long.parseLong(tok.nextToken());
+        StpMode stp = StpMode.valueOf(tok.nextToken());
+        long display = type == OrderType.ICEBERG ? extra : qty;
+        long stopPx = type == OrderType.STOP_LIMIT ? extra : 0L;
+        OrderSpec spec = new OrderSpec(orderId, account, symbol, side, type, display, stopPx, stp);
+        return new PlaceCommand(spec, price, qty);
+    }
+
+    private void handlePlace(PlaceCommand cmd) {
+        OrderSpec spec = cmd.spec();
+        if (needsRiskCheck(spec.type()) && !risk.hasCapacity(spec.account(), cmd.qty() * cmd.price())) {
+            out.status("REJECTED", spec.orderId(), "RISK_LIMIT");
             return;
         }
-        SymbolBook sb = state.book(spec.symbol());
+        SymbolBook book = books.computeIfAbsent(spec.symbol(), SymbolBook::new);
         if (spec.type() == OrderType.STOP_LIMIT) {
-            stops.submitStopLimit(sb, spec);
+            Order stop = new Order(spec, cmd.price(), cmd.qty(), 0L, matcher.nextPrio());
+            book.pendingStops.add(stop);
+            ordersById.put(spec.orderId(), stop);
+            risk.add(spec.account(), cmd.qty() * cmd.price());
             return;
         }
-        if (spec.type() == OrderType.FOK && !new FokSimulator(sb.opposite(spec.side()), spec).canFillAll()) {
-            state.emit("REJECTED " + spec.id() + " FOK_UNFILLABLE");
+        if (spec.type() == OrderType.FOK && !FokSimulator.canFill(book, cmd)) {
+            out.status("REJECTED", spec.orderId(), "FOK_UNFILLABLE");
             return;
         }
-        stops.matchAndCascade(sb, spec, state.nextPrio());
+        Order incoming = new Order(spec, cmd.price(), cmd.qty(), 0L, matcher.nextPrio());
+        matcher.matchAndCascade(book, incoming);
+    }
+
+    private boolean needsRiskCheck(OrderType type) {
+        return type == OrderType.LIMIT || type == OrderType.ICEBERG || type == OrderType.STOP_LIMIT;
     }
 
     private void handleCancel(long orderId) {
-        Order order = state.ordersById.remove(orderId);
+        Order order = ordersById.get(orderId);
         if (order == null || !order.active) {
-            state.emit("ERR " + orderId + " NOT_FOUND");
+            out.status("ERR", orderId, "NOT_FOUND");
+            return;
+        }
+        SymbolBook book = books.get(order.spec.symbol());
+        if (order.resting) {
+            matcher.cancelResting(book, order, "USER");
             return;
         }
         order.active = false;
-        SymbolBook sb = state.book(order.spec.symbol());
-        state.risk.releaseExposure(order.spec.account(), order.remainingNotional());
-        if (order.spec.type() == OrderType.STOP_LIMIT) {
-            sb.pendingStops.remove(orderId);
-        } else {
-            sb.side(order.spec.side()).addDepth(order.spec.price(), -order.visibleQty);
-            sb.openOrderCount--;
-        }
-        state.emit("CANCELLED " + orderId + " USER");
+        book.pendingStops.remove(order);
+        ordersById.remove(orderId);
+        risk.release(order.spec.account(), order.notional());
+        out.status("CANCELLED", orderId, "USER");
     }
 
     private void handleModify(long orderId, long newPrice, long newQty) {
-        Order order = state.ordersById.get(orderId);
-        if (order == null || !order.active || order.spec.type() == OrderType.STOP_LIMIT) {
-            state.emit("ERR " + orderId + " NOT_MODIFIABLE");
+        Order order = ordersById.get(orderId);
+        if (order == null || !order.active || !order.resting) {
+            out.status("ERR", orderId, "NOT_MODIFIABLE");
             return;
         }
-        long oldNotional = order.remainingNotional();
+        long oldNotional = order.notional();
         long newNotional = newQty * newPrice;
-        if (!state.risk.canModify(order.spec.account(), oldNotional, newNotional)) {
-            state.emit("REJECTED " + orderId + " RISK_LIMIT");
+        if (!risk.hasCapacity(order.spec.account(), newNotional - oldNotional)) {
+            out.status("REJECTED", orderId, "RISK_LIMIT");
             return;
         }
-        state.emit("MODIFIED " + orderId);
-        SymbolBook sb = state.book(order.spec.symbol());
-        state.risk.releaseExposure(order.spec.account(), oldNotional);
-        if (newPrice == order.spec.price() && newQty <= order.totalQty()) {
-            modifyInPlace(sb, order, newQty, newNotional);
-        } else {
-            order.active = false;
-            sb.side(order.spec.side()).addDepth(order.spec.price(), -order.visibleQty);
-            sb.openOrderCount--;
-            state.ordersById.remove(orderId);
-            stops.matchAndCascade(sb, order.spec.withPriceQty(newPrice, newQty), state.nextPrio());
+        out.event("MODIFIED", orderId);
+        risk.release(order.spec.account(), oldNotional);
+        SymbolBook book = books.get(order.spec.symbol());
+        if (newPrice == order.price && newQty <= order.totalQty()) {
+            modifyInPlace(book, order, newQty);
+            risk.add(order.spec.account(), newNotional);
+            return;
         }
+        book.removeResting(order);
+        ordersById.remove(orderId);
+        Order replacement = new Order(order.spec, newPrice, newQty, 0L, matcher.nextPrio());
+        matcher.matchAndCascade(book, replacement);
     }
 
-    private void modifyInPlace(SymbolBook sb, Order order, long newQty, long newNotional) {
+    private void modifyInPlace(SymbolBook book, Order order, long newQty) {
         long oldVis = order.visibleQty;
         long newVis = order.spec.type() == OrderType.ICEBERG ? Math.min(oldVis, newQty) : newQty;
         order.visibleQty = newVis;
-        order.hiddenQty = order.spec.type() == OrderType.ICEBERG ? newQty - newVis : 0L;
-        sb.side(order.spec.side()).addDepth(order.spec.price(), newVis - oldVis);
-        state.risk.addExposure(order.spec.account(), newNotional);
+        order.hiddenQty = newQty - newVis;
+        PriceLevel level = book.sideFor(order.spec.side()).levelAt(order.price);
+        level.visibleTotal -= (oldVis - newVis);
     }
 
     private void handleBook(String symbol, int depth) {
-        SymbolBook sb = state.books.get(symbol);
-        String bids = sb == null ? "NONE" : sb.bids.formatDepth(depth);
-        String asks = sb == null ? "NONE" : sb.asks.formatDepth(depth);
-        state.emit("BOOK " + symbol + " BIDS " + bids + " ASKS " + asks);
+        SymbolBook book = books.get(symbol);
+        String bids = book == null ? "NONE" : book.bids.formatDepth(depth);
+        String asks = book == null ? "NONE" : book.asks.formatDepth(depth);
+        out.book(symbol, bids, asks);
     }
 
     private void handleStats(String symbol) {
-        SymbolBook sb = state.books.get(symbol);
-        if (sb == null) {
-            state.emit("STATS " + symbol + " TRADES 0 VOL 0 NOTIONAL 0 LAST NONE OPEN 0 STOPS 0");
+        SymbolBook book = books.get(symbol);
+        if (book == null) {
+            out.raw("STATS " + symbol + " TRADES 0 VOL 0 NOTIONAL 0 LAST NONE OPEN 0 STOPS 0");
             return;
         }
-        SymbolStats st = sb.stats;
-        state.emit("STATS " + symbol + " TRADES " + st.tradeCount + " VOL " + st.totalVol
-                + " NOTIONAL " + st.totalNotional + " LAST " + st.lastPriceText()
-                + " OPEN " + sb.openOrderCount + " STOPS " + sb.pendingStops.size());
+        out.raw(book.stats.format(symbol, book.openCount, book.pendingStops.size()));
     }
 }

@@ -489,6 +489,220 @@ public class NestingSample {
     assert chained.max_nesting == 1
 
 
+def test_java_nested_classes_extracted_with_isolated_loc(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+    from _code_health.ir_scorer import UniversalIRScorer
+    from _code_health.profiles_java import JAVA_PROFILE
+
+    code = """
+/** Outer entry class. */
+public class Solution {
+    /** Entrypoint. */
+    public static void main(String[] args) {
+        new Engine().run(1);
+    }
+
+    static record Order(long id) {}
+
+    static class Engine {
+        int run(int x) {
+            if (x > 0) {
+                for (int i = 0; i < x; i++) {
+                    if (i % 2 == 0) {
+                        if (x > 1) {
+                            x--;
+                        }
+                    }
+                }
+            }
+            return x;
+        }
+    }
+}
+"""
+    f = tmp_path / "Solution.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "Solution.java", is_test=False)
+    by_qual = {c.qualname: c for c in ir_mod.classes}
+
+    assert set(by_qual) == {"Solution", "Solution.Order", "Solution.Engine"}
+    assert [m.qualname for m in by_qual["Solution"].methods] == ["Solution.main"]
+    assert [m.qualname for m in by_qual["Solution.Engine"].methods] == ["Solution.Engine.run"]
+    assert by_qual["Solution"].loc < 10
+    assert ir_mod.loc == sum(c.loc for c in ir_mod.classes)
+
+    engine_run = by_qual["Solution.Engine"].methods[0]
+    assert engine_run.max_nesting == 4
+
+    scorer = UniversalIRScorer(RubricConfig(), JAVA_PROFILE)
+    engine_rep = scorer.score_class(by_qual["Solution.Engine"], "Solution.java", is_test=False)
+    assert engine_rep.scores.complexity < 100.0
+    assert engine_rep.scores.size < 100.0
+    assert any("missing class docstring" in msg for msg in engine_rep.findings)
+
+
+def test_java_boolean_and_ternary_complexity(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+
+    code = """
+public class BoolOps {
+    /** Uses &&, ||, and ternary expression. */
+    public int decide(int a, int b, boolean ok) {
+        if (a > 0 && b > 0 || ok) {
+            return a > b ? a : b;
+        }
+        return 0;
+    }
+}
+"""
+    f = tmp_path / "BoolOps.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "BoolOps.java", is_test=False)
+    m = ir_mod.classes[0].methods[0]
+    assert m.cyclomatic_complexity == 5  # base(1) + if(1) + &&(1) + ||(1) + ?:(1)
+    assert m.cognitive_complexity == 5   # if(1) + &&(1) + ||(1) + ternary@depth1(2)
+    assert m.max_nesting == 2            # ternary inside if
+
+
+def test_java_switch_counts_non_default_branches(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+
+    code = """
+public class SwitchSample {
+    /** Arrow switch with 3 non-default rules. */
+    public int arrow(int k) {
+        return switch (k) {
+            case 1 -> 10;
+            case 2 -> 20;
+            case 3 -> 30;
+            default -> 0;
+        };
+    }
+
+    /** Classic switch with 2 non-default groups. */
+    public int classic(int k) {
+        int r = 0;
+        switch (k) {
+            case 1: r = 10; break;
+            case 2: r = 20; break;
+            default: r = 0; break;
+        }
+        return r;
+    }
+}
+"""
+    f = tmp_path / "SwitchSample.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "SwitchSample.java", is_test=False)
+    methods = {m.name: m for m in ir_mod.classes[0].methods}
+    assert methods["arrow"].cyclomatic_complexity == 4    # base(1) + 3 non-default
+    assert methods["classic"].cyclomatic_complexity == 3  # base(1) + 2 non-default
+
+
+def test_java_record_components_and_compact_constructor(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+    from _code_health.ir_scorer import UniversalIRScorer
+    from _code_health.profiles_java import JavaLanguageProfile
+
+    code = """
+/** Wide order record. */
+public record WideOrder(int a, int b, int c, int d, int e, int f, int g, int h) {
+    public WideOrder {
+        if (a < 0) {
+            throw new IllegalArgumentException("neg");
+        }
+    }
+}
+"""
+    f = tmp_path / "WideOrder.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "WideOrder.java", is_test=False)
+    cls = ir_mod.classes[0]
+    assert "record" in cls.base_types
+    assert len(cls.fields) == 8
+    assert [m.name for m in cls.methods] == ["WideOrder"]
+
+    rep = UniversalIRScorer(RubricConfig(), JavaLanguageProfile()).score_class(cls, "WideOrder.java", is_test=False)
+    assert not any("self attributes=" in msg for msg in rep.findings)
+    assert not any("missing public docstring" in msg for msg in rep.methods[0].findings)
+
+
+def test_java_lcom4_ignores_external_field_access(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+
+    code = """
+public class DisjointWithExternals {
+    private int a;
+    private int b;
+
+    public int readA(Other other) {
+        return this.a + other.shared;
+    }
+
+    public int readB(Other other) {
+        return this.b + other.shared;
+    }
+
+    public int readC(Other other) {
+        return other.shared + System.out.hashCode();
+    }
+}
+"""
+    f = tmp_path / "DisjointWithExternals.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "DisjointWithExternals.java", is_test=False)
+    cls = ir_mod.classes[0]
+    assert cls.lcom4 == 3
+
+
+def test_java_main_entrypoint_and_constructor_docstring_exemption(tmp_path: Path) -> None:
+    pytest.importorskip("tree_sitter_java")
+    from _code_health.java_parser import parse_java_file
+    from _code_health.ir_scorer import UniversalIRScorer
+    from _code_health.profiles_java import JAVA_PROFILE
+
+    code = """
+import org.springframework.stereotype.Service;
+
+/** Service with DI constructor. */
+@Service
+public class SampleSvc {
+    private final int val;
+
+    public SampleSvc(int val) {
+        this.val = val;
+    }
+
+    /** Main entry. */
+    public static void main(String[] args) {}
+}
+"""
+    f = tmp_path / "SampleSvc.java"
+    f.write_text(code, encoding="utf-8")
+
+    ir_mod = parse_java_file(f, "SampleSvc.java", is_test=False)
+    cls = ir_mod.classes[0]
+    methods = {m.name: m for m in cls.methods}
+    assert JAVA_PROFILE.is_entrypoint_func(methods["main"]) is True
+    assert JAVA_PROFILE.requires_constructor_docstring(cls) is False
+
+    rep = UniversalIRScorer(RubricConfig(), JAVA_PROFILE).score_class(cls, "SampleSvc.java", is_test=False)
+    ctor_rep = next(m for m in rep.methods if m.name == "SampleSvc")
+    assert not any("missing public docstring" in msg for msg in ctor_rep.findings)
+
+
+
+
 
 
 

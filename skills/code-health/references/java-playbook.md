@@ -133,3 +133,13 @@ Test files (`*Test.java`, `*Tests.java`, `*IT.java`, or paths inside `test/` / `
 - **Finding: `Clean (Test): X assertions in single test (>8)`** (`-3.0 pts` per assertion over `8`, capped at `-30.0 pts`)
   - *Fix:* Split large multi-scenario test methods into focused per-behavior `@Test` cases or `@ParameterizedTest` variants.
 
+---
+
+## 7. Hot-Path Performance Hygiene
+
+Modular Java refactoring does **not** require sacrificing runtime latency in high-throughput CLI or matching-engine paths:
+- Prefer `StringTokenizer` or index-based scanning over `line.split("\\s+")` inside tight input loops (avoids regex compilation and array churn).
+- Prefer `BufferedWriter` or batched `StringBuilder` output over per-line `String.format` / `System.out.println`.
+- Prefer $O(\log N)$ indexed structures (`TreeMap` / `TreeSet`) and intrusive doubly linked lists or `ArrayDeque` over $O(N)$ linear scans for queues, stops, and level lookups.
+
+

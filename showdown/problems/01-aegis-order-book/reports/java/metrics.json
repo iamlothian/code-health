@@ -12,110 +12,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 3018.48,
-      "stress_time_ms": 519.79,
+      "total_time_ms": 3044.07,
+      "stress_time_ms": 574.28,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 256.44,
+          "elapsed_ms": 216.45,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 218.53,
+          "elapsed_ms": 247.0,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 212.21,
+          "elapsed_ms": 254.24,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 211.13,
+          "elapsed_ms": 256.34,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 220.66,
+          "elapsed_ms": 215.82,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 228.15,
+          "elapsed_ms": 214.94,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 233.58,
+          "elapsed_ms": 211.21,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 242.86,
+          "elapsed_ms": 205.81,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 235.1,
+          "elapsed_ms": 200.94,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 228.85,
+          "elapsed_ms": 228.74,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 211.18,
+          "elapsed_ms": 218.3,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 519.79,
+          "elapsed_ms": 574.28,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 34.1,
         "grade": "F",
-        "srp": 65.1,
-        "size": 0.0,
-        "complexity": 3.2,
-        "clean": 59.7,
+        "srp": 69.9,
+        "size": 29.1,
+        "complexity": 30.4,
+        "clean": 58.0,
         "security": 100.0,
         "loc": 629,
-        "classes_count": 1,
-        "functions_count": 17,
-        "max_cc": 12,
-        "max_cogc": 27,
+        "classes_count": 11,
+        "functions_count": 33,
+        "max_cc": 15,
+        "max_cogc": 29,
         "max_nesting": 4,
-        "findings_count": 40
+        "findings_count": 73
       }
     },
     {
@@ -127,110 +127,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 4120.08,
-      "stress_time_ms": 597.52,
+      "total_time_ms": 3409.21,
+      "stress_time_ms": 589.1,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 299.34,
+          "elapsed_ms": 286.56,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 291.64,
+          "elapsed_ms": 266.51,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 463.47,
+          "elapsed_ms": 230.12,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 307.36,
+          "elapsed_ms": 239.7,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 272.16,
+          "elapsed_ms": 269.75,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 303.94,
+          "elapsed_ms": 232.62,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 489.7,
+          "elapsed_ms": 236.39,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 377.35,
+          "elapsed_ms": 298.24,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 247.01,
+          "elapsed_ms": 285.2,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 234.54,
+          "elapsed_ms": 235.14,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 236.05,
+          "elapsed_ms": 239.88,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 597.52,
+          "elapsed_ms": 589.1,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 96.1,
+        "composite": 98.6,
         "grade": "A",
-        "srp": 97.4,
-        "size": 90.7,
-        "complexity": 99.0,
-        "clean": 96.1,
+        "srp": 98.0,
+        "size": 97.0,
+        "complexity": 99.7,
+        "clean": 100.0,
         "security": 100.0,
-        "loc": 811,
-        "classes_count": 25,
-        "functions_count": 98,
-        "max_cc": 5,
-        "max_cogc": 8,
+        "loc": 770,
+        "classes_count": 26,
+        "functions_count": 90,
+        "max_cc": 7,
+        "max_cogc": 7,
         "max_nesting": 3,
-        "findings_count": 97
+        "findings_count": 20
       }
     },
     {
@@ -242,110 +242,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 1820.86,
-      "stress_time_ms": 383.63,
+      "total_time_ms": 2631.11,
+      "stress_time_ms": 590.64,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 171.09,
+          "elapsed_ms": 184.18,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 147.76,
+          "elapsed_ms": 154.57,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 119.68,
+          "elapsed_ms": 125.18,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 120.39,
+          "elapsed_ms": 163.86,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 117.36,
+          "elapsed_ms": 122.25,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 119.63,
+          "elapsed_ms": 129.16,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 137.59,
+          "elapsed_ms": 155.49,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 123.85,
+          "elapsed_ms": 156.78,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 126.01,
+          "elapsed_ms": 193.0,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 123.4,
+          "elapsed_ms": 323.11,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 130.47,
+          "elapsed_ms": 332.89,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 383.63,
+          "elapsed_ms": 590.64,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 24.7,
         "grade": "F",
-        "srp": 42.8,
-        "size": 0.0,
-        "complexity": 5.8,
-        "clean": 60.3,
+        "srp": 52.5,
+        "size": 19.7,
+        "complexity": 19.7,
+        "clean": 59.3,
         "security": 100.0,
         "loc": 543,
-        "classes_count": 1,
-        "functions_count": 14,
-        "max_cc": 20,
-        "max_cogc": 56,
+        "classes_count": 5,
+        "functions_count": 22,
+        "max_cc": 31,
+        "max_cogc": 62,
         "max_nesting": 4,
-        "findings_count": 32
+        "findings_count": 48
       }
     },
     {
@@ -357,110 +357,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 3336.15,
-      "stress_time_ms": 706.8,
+      "total_time_ms": 2734.84,
+      "stress_time_ms": 487.67,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 268.32,
+          "elapsed_ms": 194.2,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 218.09,
+          "elapsed_ms": 190.99,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 223.4,
+          "elapsed_ms": 240.28,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 225.71,
+          "elapsed_ms": 193.62,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 225.74,
+          "elapsed_ms": 205.84,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 262.9,
+          "elapsed_ms": 197.72,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 308.46,
+          "elapsed_ms": 196.32,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 231.43,
+          "elapsed_ms": 195.02,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 212.57,
+          "elapsed_ms": 199.35,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 228.01,
+          "elapsed_ms": 215.75,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 224.72,
+          "elapsed_ms": 218.08,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 706.8,
+          "elapsed_ms": 487.67,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 96.2,
+        "composite": 95.9,
         "grade": "A",
-        "srp": 90.1,
-        "size": 99.3,
-        "complexity": 99.2,
-        "clean": 97.0,
+        "srp": 91.9,
+        "size": 99.8,
+        "complexity": 91.9,
+        "clean": 100.0,
         "security": 100.0,
-        "loc": 623,
+        "loc": 636,
         "classes_count": 18,
-        "functions_count": 61,
-        "max_cc": 6,
-        "max_cogc": 12,
-        "max_nesting": 4,
-        "findings_count": 32
+        "functions_count": 66,
+        "max_cc": 10,
+        "max_cogc": 14,
+        "max_nesting": 3,
+        "findings_count": 33
       }
     },
     {
@@ -472,110 +472,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 2142.18,
-      "stress_time_ms": 553.54,
+      "total_time_ms": 2316.2,
+      "stress_time_ms": 579.03,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 153.39,
+          "elapsed_ms": 188.72,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 146.99,
+          "elapsed_ms": 140.87,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 142.3,
+          "elapsed_ms": 140.17,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 144.8,
+          "elapsed_ms": 141.27,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 145.55,
+          "elapsed_ms": 136.59,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 144.66,
+          "elapsed_ms": 183.65,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 150.16,
+          "elapsed_ms": 153.71,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 138.8,
+          "elapsed_ms": 167.12,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 139.55,
+          "elapsed_ms": 193.27,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 141.42,
+          "elapsed_ms": 148.88,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 141.02,
+          "elapsed_ms": 142.92,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 553.54,
+          "elapsed_ms": 579.03,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 34.1,
         "grade": "F",
-        "srp": 63.1,
-        "size": 0.0,
-        "complexity": 14.5,
-        "clean": 58.7,
+        "srp": 67.2,
+        "size": 35.1,
+        "complexity": 29.1,
+        "clean": 57.0,
         "security": 100.0,
         "loc": 553,
-        "classes_count": 1,
-        "functions_count": 16,
-        "max_cc": 20,
-        "max_cogc": 45,
+        "classes_count": 9,
+        "functions_count": 33,
+        "max_cc": 29,
+        "max_cogc": 59,
         "max_nesting": 4,
-        "findings_count": 39
+        "findings_count": 72
       }
     },
     {
@@ -587,110 +587,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 3249.46,
-      "stress_time_ms": 625.49,
+      "total_time_ms": 3244.15,
+      "stress_time_ms": 580.19,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 264.19,
+          "elapsed_ms": 229.0,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 252.5,
+          "elapsed_ms": 220.48,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 244.81,
+          "elapsed_ms": 220.22,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 234.95,
+          "elapsed_ms": 222.06,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 245.04,
+          "elapsed_ms": 250.73,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 215.45,
+          "elapsed_ms": 226.44,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 218.45,
+          "elapsed_ms": 272.54,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 259.68,
+          "elapsed_ms": 238.46,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 243.92,
+          "elapsed_ms": 233.23,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 209.94,
+          "elapsed_ms": 238.94,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 235.04,
+          "elapsed_ms": 311.86,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 625.49,
+          "elapsed_ms": 580.19,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 97.0,
+        "composite": 97.8,
         "grade": "A",
-        "srp": 92.3,
+        "srp": 95.0,
         "size": 100.0,
-        "complexity": 98.8,
+        "complexity": 98.6,
         "clean": 97.0,
         "security": 100.0,
-        "loc": 728,
-        "classes_count": 20,
-        "functions_count": 83,
-        "max_cc": 6,
-        "max_cogc": 11,
+        "loc": 722,
+        "classes_count": 21,
+        "functions_count": 86,
+        "max_cc": 7,
+        "max_cogc": 8,
         "max_nesting": 3,
-        "findings_count": 26
+        "findings_count": 29
       }
     },
     {
@@ -702,110 +702,110 @@
       "extra_files": [],
       "tests_passed": 10,
       "tests_total": 12,
-      "total_time_ms": 2026.75,
-      "stress_time_ms": 416.63,
+      "total_time_ms": 2004.15,
+      "stress_time_ms": 385.95,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 143.9,
+          "elapsed_ms": 184.79,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 134.84,
+          "elapsed_ms": 137.84,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 131.71,
+          "elapsed_ms": 136.71,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 130.18,
+          "elapsed_ms": 131.44,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 131.78,
+          "elapsed_ms": 136.39,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 138.23,
+          "elapsed_ms": 139.86,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 179.31,
+          "elapsed_ms": 169.74,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": false,
-          "elapsed_ms": 145.46,
+          "elapsed_ms": 166.66,
           "exit_code": 0,
           "failure_detail": "line 11: expected 'TRADE 4 AMD 6 5 100 5', got 'TRADE 4 AMD 6 4 100 5'"
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 155.39,
+          "elapsed_ms": 137.22,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 148.59,
+          "elapsed_ms": 133.03,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 170.73,
+          "elapsed_ms": 144.52,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": false,
-          "elapsed_ms": 416.63,
+          "elapsed_ms": 385.95,
           "exit_code": 0,
           "failure_detail": "line 775: expected 'TRADE 484 TSLA 197 151 100 14', got 'TRADE 484 TSLA 197 78 106 22'"
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 14.1,
         "grade": "F",
-        "srp": 22.4,
-        "size": 0.0,
-        "complexity": 6.0,
-        "clean": 58.7,
+        "srp": 28.8,
+        "size": 9.1,
+        "complexity": 10.7,
+        "clean": 58.2,
         "security": 100.0,
         "loc": 503,
-        "classes_count": 1,
-        "functions_count": 19,
-        "max_cc": 23,
-        "max_cogc": 53,
+        "classes_count": 5,
+        "functions_count": 21,
+        "max_cc": 32,
+        "max_cogc": 67,
         "max_nesting": 4,
-        "findings_count": 37
+        "findings_count": 52
       }
     },
     {
@@ -817,110 +817,110 @@
       "extra_files": [],
       "tests_passed": 11,
       "tests_total": 12,
-      "total_time_ms": 3283.05,
-      "stress_time_ms": 666.57,
+      "total_time_ms": 3040.72,
+      "stress_time_ms": 621.81,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 229.85,
+          "elapsed_ms": 211.11,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 236.79,
+          "elapsed_ms": 200.52,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 240.39,
+          "elapsed_ms": 204.85,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 227.44,
+          "elapsed_ms": 259.56,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 239.37,
+          "elapsed_ms": 201.68,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 221.47,
+          "elapsed_ms": 267.01,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 215.9,
+          "elapsed_ms": 204.08,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 258.63,
+          "elapsed_ms": 241.86,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 225.59,
+          "elapsed_ms": 204.87,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 254.23,
+          "elapsed_ms": 230.21,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 266.82,
+          "elapsed_ms": 193.16,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": false,
-          "elapsed_ms": 666.57,
+          "elapsed_ms": 621.81,
           "exit_code": 0,
-          "failure_detail": "line 13797: expected 'REJECTED 5025 FOK_UNFILLABLE', got 'TRADE 9256 TSLA 3949 5025 92 78'"
+          "failure_detail": "line 552: expected 'ERR 42 NOT_FOUND', got 'CANCELLED 42 USER'"
         }
       ],
       "health": {
-        "composite": 97.5,
+        "composite": 93.8,
         "grade": "A",
-        "srp": 95.8,
-        "size": 99.6,
-        "complexity": 97.9,
-        "clean": 95.0,
+        "srp": 89.0,
+        "size": 99.4,
+        "complexity": 91.0,
+        "clean": 94.0,
         "security": 100.0,
-        "loc": 545,
+        "loc": 566,
         "classes_count": 17,
-        "functions_count": 52,
+        "functions_count": 53,
         "max_cc": 7,
-        "max_cogc": 15,
-        "max_nesting": 4,
-        "findings_count": 25
+        "max_cogc": 9,
+        "max_nesting": 3,
+        "findings_count": 38
       }
     },
     {
@@ -932,110 +932,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 2012.37,
-      "stress_time_ms": 386.84,
+      "total_time_ms": 1924.04,
+      "stress_time_ms": 375.34,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 161.4,
+          "elapsed_ms": 153.85,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 139.36,
+          "elapsed_ms": 137.03,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 144.04,
+          "elapsed_ms": 137.64,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 141.51,
+          "elapsed_ms": 137.69,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 133.72,
+          "elapsed_ms": 134.24,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 135.35,
+          "elapsed_ms": 140.4,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 173.96,
+          "elapsed_ms": 153.58,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 192.84,
+          "elapsed_ms": 140.66,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 132.63,
+          "elapsed_ms": 144.02,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 134.29,
+          "elapsed_ms": 136.96,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 136.43,
+          "elapsed_ms": 132.63,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 386.84,
+          "elapsed_ms": 375.34,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 45.3,
         "grade": "F",
-        "srp": 67.0,
-        "size": 0.0,
-        "complexity": 100.0,
-        "clean": 40.0,
+        "srp": 74.5,
+        "size": 41.6,
+        "complexity": 40.3,
+        "clean": 42.2,
         "security": 100.0,
         "loc": 634,
-        "classes_count": 1,
-        "functions_count": 1,
-        "max_cc": 5,
-        "max_cogc": 7,
-        "max_nesting": 2,
-        "findings_count": 15
+        "classes_count": 11,
+        "functions_count": 33,
+        "max_cc": 24,
+        "max_cogc": 49,
+        "max_nesting": 5,
+        "findings_count": 92
       }
     },
     {
@@ -1047,110 +1047,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 2509.98,
-      "stress_time_ms": 606.97,
+      "total_time_ms": 3483.06,
+      "stress_time_ms": 717.54,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 175.63,
+          "elapsed_ms": 240.4,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 169.02,
+          "elapsed_ms": 240.69,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 169.18,
+          "elapsed_ms": 272.39,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 173.08,
+          "elapsed_ms": 275.83,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 171.57,
+          "elapsed_ms": 241.26,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 169.83,
+          "elapsed_ms": 245.27,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 175.25,
+          "elapsed_ms": 264.73,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 192.58,
+          "elapsed_ms": 248.05,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 170.7,
+          "elapsed_ms": 230.51,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 167.2,
+          "elapsed_ms": 235.28,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 168.97,
+          "elapsed_ms": 271.11,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 606.97,
+          "elapsed_ms": 717.54,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 97.0,
+        "composite": 96.4,
         "grade": "A",
-        "srp": 93.8,
-        "size": 99.6,
-        "complexity": 99.9,
-        "clean": 93.0,
+        "srp": 92.7,
+        "size": 99.9,
+        "complexity": 93.1,
+        "clean": 100.0,
         "security": 100.0,
-        "loc": 705,
-        "classes_count": 23,
-        "functions_count": 77,
-        "max_cc": 6,
-        "max_cogc": 8,
-        "max_nesting": 2,
-        "findings_count": 31
+        "loc": 643,
+        "classes_count": 22,
+        "functions_count": 71,
+        "max_cc": 9,
+        "max_cogc": 12,
+        "max_nesting": 3,
+        "findings_count": 28
       }
     },
     {
@@ -1162,110 +1162,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 1992.63,
-      "stress_time_ms": 402.8,
+      "total_time_ms": 2011.95,
+      "stress_time_ms": 418.03,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 155.39,
+          "elapsed_ms": 149.3,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 134.52,
+          "elapsed_ms": 138.26,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 138.84,
+          "elapsed_ms": 135.62,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 135.28,
+          "elapsed_ms": 142.04,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 135.16,
+          "elapsed_ms": 143.33,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 139.81,
+          "elapsed_ms": 139.59,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 149.36,
+          "elapsed_ms": 146.09,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 139.51,
+          "elapsed_ms": 185.53,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 150.16,
+          "elapsed_ms": 140.48,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 170.14,
+          "elapsed_ms": 136.8,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 141.66,
+          "elapsed_ms": 136.88,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 402.8,
+          "elapsed_ms": 418.03,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 24.1,
         "grade": "F",
-        "srp": 0.0,
-        "size": 0.0,
-        "complexity": 0.0,
-        "clean": 49.3,
+        "srp": 20.0,
+        "size": 19.1,
+        "complexity": 21.1,
+        "clean": 47.8,
         "security": 100.0,
         "loc": 579,
-        "classes_count": 1,
-        "functions_count": 22,
-        "max_cc": 16,
-        "max_cogc": 32,
+        "classes_count": 5,
+        "functions_count": 30,
+        "max_cc": 25,
+        "max_cogc": 43,
         "max_nesting": 4,
-        "findings_count": 45
+        "findings_count": 63
       }
     },
     {
@@ -1277,110 +1277,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 3447.79,
-      "stress_time_ms": 837.1,
+      "total_time_ms": 3650.3,
+      "stress_time_ms": 646.9,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 322.45,
+          "elapsed_ms": 290.31,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 246.35,
+          "elapsed_ms": 282.13,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 223.1,
+          "elapsed_ms": 260.68,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 241.17,
+          "elapsed_ms": 265.31,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 216.36,
+          "elapsed_ms": 276.92,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 222.84,
+          "elapsed_ms": 249.45,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 216.34,
+          "elapsed_ms": 240.13,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 253.08,
+          "elapsed_ms": 237.31,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 216.15,
+          "elapsed_ms": 325.05,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 221.63,
+          "elapsed_ms": 291.53,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 231.22,
+          "elapsed_ms": 284.58,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 837.1,
+          "elapsed_ms": 646.9,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 98.0,
+        "composite": 98.4,
         "grade": "A",
-        "srp": 93.5,
-        "size": 100.0,
-        "complexity": 99.8,
+        "srp": 96.5,
+        "size": 99.6,
+        "complexity": 97.6,
         "clean": 100.0,
         "security": 100.0,
-        "loc": 642,
-        "classes_count": 18,
-        "functions_count": 66,
-        "max_cc": 6,
-        "max_cogc": 10,
+        "loc": 625,
+        "classes_count": 21,
+        "functions_count": 77,
+        "max_cc": 7,
+        "max_cogc": 9,
         "max_nesting": 3,
-        "findings_count": 23
+        "findings_count": 31
       }
     },
     {
@@ -1392,110 +1392,110 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 2177.24,
-      "stress_time_ms": 462.95,
+      "total_time_ms": 2246.68,
+      "stress_time_ms": 467.49,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 158.79,
+          "elapsed_ms": 187.04,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 155.37,
+          "elapsed_ms": 150.19,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 155.82,
+          "elapsed_ms": 151.61,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 150.09,
+          "elapsed_ms": 154.46,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 189.4,
+          "elapsed_ms": 150.52,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 156.13,
+          "elapsed_ms": 156.96,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 150.15,
+          "elapsed_ms": 195.9,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 148.87,
+          "elapsed_ms": 158.17,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 149.44,
+          "elapsed_ms": 158.98,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 147.78,
+          "elapsed_ms": 155.18,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 152.45,
+          "elapsed_ms": 160.18,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 462.95,
+          "elapsed_ms": 467.49,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 5.0,
+        "composite": 33.2,
         "grade": "F",
-        "srp": 73.0,
-        "size": 0.0,
-        "complexity": 100.0,
-        "clean": 45.0,
+        "srp": 66.1,
+        "size": 28.2,
+        "complexity": 32.0,
+        "clean": 50.5,
         "security": 100.0,
         "loc": 649,
-        "classes_count": 1,
-        "functions_count": 1,
-        "max_cc": 5,
-        "max_cogc": 7,
-        "max_nesting": 2,
-        "findings_count": 13
+        "classes_count": 12,
+        "functions_count": 34,
+        "max_cc": 17,
+        "max_cogc": 41,
+        "max_nesting": 5,
+        "findings_count": 77
       }
     },
     {
@@ -1507,211 +1507,211 @@
       "extra_files": [],
       "tests_passed": 12,
       "tests_total": 12,
-      "total_time_ms": 3273.87,
-      "stress_time_ms": 757.85,
+      "total_time_ms": 3017.1,
+      "stress_time_ms": 597.82,
       "compile_error": null,
       "test_outcomes": [
         {
           "name": "01_sample",
           "passed": true,
-          "elapsed_ms": 231.54,
+          "elapsed_ms": 211.76,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "02_price_time_partial",
           "passed": true,
-          "elapsed_ms": 219.87,
+          "elapsed_ms": 219.54,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "03_market_and_ioc",
           "passed": true,
-          "elapsed_ms": 229.97,
+          "elapsed_ms": 236.5,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "04_fok_atomic",
           "passed": true,
-          "elapsed_ms": 228.49,
+          "elapsed_ms": 216.4,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "05_iceberg_replenish",
           "passed": true,
-          "elapsed_ms": 230.16,
+          "elapsed_ms": 212.38,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "06_stp_modes",
           "passed": true,
-          "elapsed_ms": 226.3,
+          "elapsed_ms": 215.46,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "07_stop_limit_cascade",
           "passed": true,
-          "elapsed_ms": 226.7,
+          "elapsed_ms": 233.62,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "08_modify_priority",
           "passed": true,
-          "elapsed_ms": 245.24,
+          "elapsed_ms": 209.44,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "09_risk_limits",
           "passed": true,
-          "elapsed_ms": 212.03,
+          "elapsed_ms": 208.56,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "10_edge_cases",
           "passed": true,
-          "elapsed_ms": 236.34,
+          "elapsed_ms": 216.57,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "11_integrated_scenario",
           "passed": true,
-          "elapsed_ms": 229.38,
+          "elapsed_ms": 239.05,
           "exit_code": 0,
           "failure_detail": null
         },
         {
           "name": "12_stress_perf",
           "passed": true,
-          "elapsed_ms": 757.85,
+          "elapsed_ms": 597.82,
           "exit_code": 0,
           "failure_detail": null
         }
       ],
       "health": {
-        "composite": 97.0,
+        "composite": 98.7,
         "grade": "A",
-        "srp": 95.3,
-        "size": 99.8,
-        "complexity": 99.7,
-        "clean": 90.0,
+        "srp": 96.7,
+        "size": 99.9,
+        "complexity": 98.6,
+        "clean": 100.0,
         "security": 100.0,
-        "loc": 632,
-        "classes_count": 18,
-        "functions_count": 65,
-        "max_cc": 5,
-        "max_cogc": 7,
-        "max_nesting": 2,
-        "findings_count": 24
+        "loc": 716,
+        "classes_count": 24,
+        "functions_count": 83,
+        "max_cc": 7,
+        "max_cogc": 9,
+        "max_nesting": 3,
+        "findings_count": 21
       }
     }
   ],
   "paired_deltas": {
     "gemini-carbon-low": {
       "tests_passed_delta": 0,
-      "composite_delta": 91.1,
-      "srp_delta": 32.3,
-      "size_delta": 90.7,
-      "complexity_delta": 95.8,
-      "clean_delta": 36.4,
+      "composite_delta": 64.5,
+      "srp_delta": 28.1,
+      "size_delta": 67.9,
+      "complexity_delta": 69.3,
+      "clean_delta": 42.0,
       "security_delta": 0.0,
-      "loc_delta": 182,
-      "max_cc_delta": -7,
-      "max_cogc_delta": -19,
-      "findings_delta": 57,
-      "total_time_ms_delta": 1101.6
+      "loc_delta": 141,
+      "max_cc_delta": -8,
+      "max_cogc_delta": -22,
+      "findings_delta": -53,
+      "total_time_ms_delta": 365.14
     },
     "gemini-helium-low": {
       "tests_passed_delta": 0,
-      "composite_delta": 91.2,
-      "srp_delta": 47.3,
-      "size_delta": 99.3,
-      "complexity_delta": 93.4,
-      "clean_delta": 36.7,
+      "composite_delta": 71.2,
+      "srp_delta": 39.4,
+      "size_delta": 80.1,
+      "complexity_delta": 72.2,
+      "clean_delta": 40.7,
       "security_delta": 0.0,
-      "loc_delta": 80,
-      "max_cc_delta": -14,
-      "max_cogc_delta": -44,
-      "findings_delta": 0,
-      "total_time_ms_delta": 1515.29
+      "loc_delta": 93,
+      "max_cc_delta": -21,
+      "max_cogc_delta": -48,
+      "findings_delta": -15,
+      "total_time_ms_delta": 103.73
     },
     "gemini-helium-medium": {
       "tests_passed_delta": 0,
-      "composite_delta": 92.0,
-      "srp_delta": 29.2,
-      "size_delta": 100.0,
-      "complexity_delta": 84.3,
-      "clean_delta": 38.3,
+      "composite_delta": 63.7,
+      "srp_delta": 27.8,
+      "size_delta": 64.9,
+      "complexity_delta": 69.5,
+      "clean_delta": 40.0,
       "security_delta": 0.0,
-      "loc_delta": 175,
-      "max_cc_delta": -14,
-      "max_cogc_delta": -34,
-      "findings_delta": -13,
-      "total_time_ms_delta": 1107.28
+      "loc_delta": 169,
+      "max_cc_delta": -22,
+      "max_cogc_delta": -51,
+      "findings_delta": -43,
+      "total_time_ms_delta": 927.95
     },
     "gemini-hydrogen-low": {
       "tests_passed_delta": 1,
-      "composite_delta": 92.5,
-      "srp_delta": 73.4,
-      "size_delta": 99.6,
-      "complexity_delta": 91.9,
-      "clean_delta": 36.3,
+      "composite_delta": 79.7,
+      "srp_delta": 60.2,
+      "size_delta": 90.3,
+      "complexity_delta": 80.3,
+      "clean_delta": 35.8,
       "security_delta": 0.0,
-      "loc_delta": 42,
-      "max_cc_delta": -16,
-      "max_cogc_delta": -38,
-      "findings_delta": -12,
-      "total_time_ms_delta": 1256.3
+      "loc_delta": 63,
+      "max_cc_delta": -25,
+      "max_cogc_delta": -58,
+      "findings_delta": -14,
+      "total_time_ms_delta": 1036.57
     },
     "gemini-hydrogen-medium": {
       "tests_passed_delta": 0,
-      "composite_delta": 92.0,
-      "srp_delta": 26.8,
-      "size_delta": 99.6,
-      "complexity_delta": -0.1,
-      "clean_delta": 53.0,
+      "composite_delta": 51.1,
+      "srp_delta": 18.2,
+      "size_delta": 58.3,
+      "complexity_delta": 52.8,
+      "clean_delta": 57.8,
       "security_delta": 0.0,
-      "loc_delta": 71,
-      "max_cc_delta": 1,
-      "max_cogc_delta": 1,
-      "findings_delta": 16,
-      "total_time_ms_delta": 497.61
+      "loc_delta": 9,
+      "max_cc_delta": -15,
+      "max_cogc_delta": -37,
+      "findings_delta": -64,
+      "total_time_ms_delta": 1559.02
     },
     "gemini-neon-low": {
       "tests_passed_delta": 0,
-      "composite_delta": 93.0,
-      "srp_delta": 93.5,
-      "size_delta": 100.0,
-      "complexity_delta": 99.8,
-      "clean_delta": 50.7,
+      "composite_delta": 74.3,
+      "srp_delta": 76.5,
+      "size_delta": 80.5,
+      "complexity_delta": 76.5,
+      "clean_delta": 52.2,
       "security_delta": 0.0,
-      "loc_delta": 63,
-      "max_cc_delta": -10,
-      "max_cogc_delta": -22,
-      "findings_delta": -22,
-      "total_time_ms_delta": 1455.16
+      "loc_delta": 46,
+      "max_cc_delta": -18,
+      "max_cogc_delta": -34,
+      "findings_delta": -32,
+      "total_time_ms_delta": 1638.35
     },
     "gemini-neon-medium": {
       "tests_passed_delta": 0,
-      "composite_delta": 92.0,
-      "srp_delta": 22.3,
-      "size_delta": 99.8,
-      "complexity_delta": -0.3,
-      "clean_delta": 45.0,
+      "composite_delta": 65.5,
+      "srp_delta": 30.6,
+      "size_delta": 71.7,
+      "complexity_delta": 66.6,
+      "clean_delta": 49.5,
       "security_delta": 0.0,
-      "loc_delta": -17,
-      "max_cc_delta": 0,
-      "max_cogc_delta": 0,
-      "findings_delta": 11,
-      "total_time_ms_delta": 1096.63
+      "loc_delta": 67,
+      "max_cc_delta": -10,
+      "max_cogc_delta": -32,
+      "findings_delta": -56,
+      "total_time_ms_delta": 770.42
     }
   }
 }

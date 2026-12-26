@@ -29,7 +29,7 @@ from _code_health.ir_models import (
     LanguageProfile,
     RulePenalty,
 )
-from _code_health.profiles_java import JAVA_PROFILE, SPRING_BOOT_FRAMEWORK
+from _code_health.profiles_java import JAVA_PROFILE, SPRING_BOOT_FRAMEWORK, JavaLanguageProfile
 from _code_health.profiles_js import JAVASCRIPT_PROFILE, JavaScriptLanguageProfile
 from _code_health.profiles_ts import TYPESCRIPT_PROFILE, TypeScriptLanguageProfile
 from _code_health.profiles_ui import ANGULAR_FRAMEWORK, NEXTJS_FRAMEWORK, REACT_FRAMEWORK
@@ -205,11 +205,11 @@ def _is_next_route_path(repo_root: Path, file_path: Path) -> bool:
 
 def _resolve_java_profile(repo_root: Path, file_path: Path, framework_override: str | None) -> LanguageProfile:
     if framework_override == "none":
-        return LanguageProfile(name="java", file_extensions=(".java",), frameworks=[])
+        return JavaLanguageProfile(frameworks=[])
     if framework_override == "spring-boot":
         return JAVA_PROFILE
     is_spring = _is_spring_source(file_path) or _has_spring_build_descriptor(repo_root)
-    return LanguageProfile(name="java", file_extensions=(".java",), frameworks=[SPRING_BOOT_FRAMEWORK] if is_spring else [])
+    return JavaLanguageProfile(frameworks=[SPRING_BOOT_FRAMEWORK] if is_spring else [])
 
 
 def _resolve_ecmascript_frameworks(sig: _FileSignals) -> list[FrameworkProfile]:

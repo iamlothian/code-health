@@ -1,16 +1,16 @@
 # Deterministic Code Health Scorecard
 
-- **Overall Score:** `5.0 / 100` (**Grade F**)
-- **Source (`src`) Score:** `5.0 / 100` (**Grade F**)
+- **Overall Score:** `14.1 / 100` (**Grade F**)
+- **Source (`src`) Score:** `14.1 / 100` (**Grade F**)
 - **Tests (`tests`) Score:** `100.0 / 100` (**Grade A**)
-- **Scope:** 1 files (1 source, 0 test), 1 classes, 19 functions/methods
+- **Scope:** 1 files (1 source, 0 test), 5 classes, 21 functions/methods
 - **DRY / Duplication:** `6.4%` (32/503 LOC, DRY Score `74.0/100`, 6 group(s))
 
 ## File Scorecard
 
 | File | Kind | LOC | Commits | SRP | Size | Complexity | Clean | Security | Score | Grade |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| `showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java` | src | 503 | - | 22.4 | 0.0 | 6.0 | 58.7 | 100.0 | **5.0** | **F** |
+| `showdown/problems/01-aegis-order-book/runs/java/gemini-hydrogen-low/baseline/Solution.java` | src | 503 | - | 28.8 | 9.1 | 10.7 | 58.2 | 100.0 | **14.1** | **F** |
 
 ## Duplicate Code & DRY Findings
 

@@ -22,6 +22,7 @@ from _code_health.ir_models import (
 )
 
 EXEMPT_JAVA_ANNOTATIONS = {"Entity", "Table", "Data", "Value", "Configuration", "ConfigurationProperties", "SpringBootApplication"}
+_JAVA_CLASS_TYPES = frozenset({"class_declaration", "record_declaration", "interface_declaration", "enum_declaration"})
 
 
 def check_java_dependencies() -> tuple[Any, Any]:
@@ -85,13 +86,17 @@ def _has_doc_comment(node: Any, lines: list[str]) -> bool:
     return False
 
 
-def _count_effective_java_loc(node: Any, lines: list[str]) -> int:
+def _count_effective_java_loc(
+    node: Any, lines: list[str], excluded_ranges: list[tuple[int, int]] | None = None
+) -> int:
     start = node.start_point[0]
     end = min(node.end_point[0] + 1, len(lines))
     count = 0
     in_block = False
-    for line in lines[start:end]:
-        stripped = line.strip()
+    for idx in range(start, end):
+        if excluded_ranges and any(lo <= idx <= hi for lo, hi in excluded_ranges):
+            continue
+        stripped = lines[idx].strip()
         if not stripped:
             continue
         if "/*" in stripped:
@@ -147,6 +152,14 @@ class _MethodCSTVisitor:
             self._visit_switch(node, depth)
         elif t == "if_statement":
             self._visit_if(node, depth)
+        elif t == "binary_expression":
+            ops = sum(c.type in {"&&", "||"} for c in node.children)
+            self.stats[0] += ops
+            self.stats[1] += ops
+        elif t == "ternary_expression":
+            self.stats[0] += 1
+            self.stats[1] += 1 + depth
+            self.stats[2] = max(self.stats[2], depth + 1)
         elif t == "try_statement":
             self._visit_try(node, depth)
         elif t == "variable_declarator":
@@ -176,8 +189,13 @@ class _MethodCSTVisitor:
         self.stats[2] = max(self.stats[2], depth + 1)
 
     def _visit_switch(self, node: Any, depth: int) -> None:
-        cases = _find_children(node, "switch_block_statement_group") + _find_children(node, "switch_rule")
-        self.stats[0] += max(1, len(cases))
+        block = _find_first_child(node, "switch_block") or node
+        entries = _find_children(block, "switch_block_statement_group") + _find_children(block, "switch_rule")
+        non_default = [
+            e for e in entries
+            if not any(_get_node_text(lbl, self.bytes).strip() == "default" for lbl in _find_children(e, "switch_label"))
+        ]
+        self.stats[0] += max(1, len(non_default))
         self.stats[1] += 1 + depth
         self.stats[2] = max(self.stats[2], depth + 1)
 
@@ -210,11 +228,18 @@ class _MethodCSTVisitor:
         self.calls.append(IRCall(full_call, full_call, node.start_point[0] + 1, has_concat))
 
     def _record_field_access(self, node: Any) -> None:
-        field = node.child_by_field_name("field") if node.type == "field_access" else node
-        if field:
-            token = _get_node_text(field, self.bytes)
-            if token in self.class_fields or node.type == "field_access":
-                self.accessed_fields.add(token)
+        if node.type == "field_access":
+            obj = node.child_by_field_name("object")
+            field = node.child_by_field_name("field")
+            if obj is not None and obj.type == "this" and field is not None:
+                self.accessed_fields.add(_get_node_text(field, self.bytes))
+            return
+        parent = node.parent
+        if parent is not None and parent.type == "field_access" and node == parent.child_by_field_name("field"):
+            return
+        token = _get_node_text(node, self.bytes)
+        if token in self.class_fields:
+            self.accessed_fields.add(token)
 
 
 def _compute_java_lcom4(m_tokens: dict[str, set[str]]) -> int:
@@ -244,11 +269,14 @@ def _extract_java_params(m_node: Any, source_bytes: bytes) -> list[IRParam]:
 class JavaClassExtractor:
     """Extracts methods, fields, and LCOM4 for a Java class or record."""
 
-    def __init__(self, class_node: Any, source_bytes: bytes, lines: list[str]) -> None:
+    def __init__(
+        self, class_node: Any, source_bytes: bytes, lines: list[str], qualname_prefix: str = ""
+    ) -> None:
         self.node = class_node
         self.bytes = source_bytes
         self.lines = lines
         self.name = self._resolve_name()
+        self.qualname = f"{qualname_prefix}.{self.name}" if qualname_prefix else self.name
         self.fields = self._collect_fields()
         self.field_names = {f.name for f in self.fields}
 
@@ -257,8 +285,15 @@ class JavaClassExtractor:
         return _get_node_text(name_node, self.bytes) if name_node else "Anonymous"
 
     def _collect_fields(self) -> list[IRField]:
-        body = _find_first_child(self.node, "class_body") or self.node
         fields: list[IRField] = []
+        if self.node.type == "record_declaration":
+            p_list = _find_first_child(self.node, "formal_parameters")
+            if p_list:
+                for p in _find_children(p_list, "formal_parameter"):
+                    id_node = _find_first_child(p, "identifier")
+                    if id_node:
+                        fields.append(IRField(_get_node_text(id_node, self.bytes), "", _parse_annotations(p, self.bytes), p.start_point[0] + 1))
+        body = _find_first_child(self.node, "class_body") or self.node
         for decl in _find_children(body, "field_declaration"):
             decs = _parse_annotations(decl, self.bytes)
             for var in _find_children(decl, "variable_declarator"):
@@ -270,7 +305,11 @@ class JavaClassExtractor:
     def extract_methods(self, is_test: bool) -> tuple[list[IRFunction], int]:
         """Extract method reports and calculate LCOM4 connected components."""
         body = _find_first_child(self.node, "class_body") or self.node
-        m_nodes = _find_children(body, "method_declaration") + _find_children(body, "constructor_declaration")
+        m_nodes = (
+            _find_children(body, "method_declaration")
+            + _find_children(body, "constructor_declaration")
+            + _find_children(body, "compact_constructor_declaration")
+        )
         methods = [self._build_function(m, is_test) for m in m_nodes]
         all_names = {m.name for m in methods}
         m_tokens: dict[str, set[str]] = {}
@@ -281,8 +320,20 @@ class JavaClassExtractor:
                 tokens = {f"a:{a}" for a in fn.accessed_fields} | {f"m:{c}" for c in called} | {f"m:{fn.name}"}
                 m_tokens[fn.name] = tokens
 
-        is_exempt = self.node.type in {"record_declaration", "enum_declaration"} or bool(
-            {a.name for a in _parse_annotations(self.node, self.bytes)} & EXEMPT_JAVA_ANNOTATIONS
+        has_instance_fields = any(
+            "static" not in _parse_modifiers(decl, self.bytes) for decl in _find_children(body, "field_declaration")
+        )
+        non_ctor = [fn for fn in methods if fn.name != self.name and not fn.name.startswith("<")]
+        is_small_static_util = (
+            bool(non_ctor)
+            and not has_instance_fields
+            and len(non_ctor) <= 8
+            and all("static" in fn.modifiers for fn in non_ctor)
+        )
+        is_exempt = (
+            self.node.type in {"record_declaration", "enum_declaration"}
+            or is_small_static_util
+            or bool({a.name for a in _parse_annotations(self.node, self.bytes)} & EXEMPT_JAVA_ANNOTATIONS)
         )
         lcom4 = 1 if is_exempt or is_test or len(m_tokens) <= 2 else _compute_java_lcom4(m_tokens)
         return methods, lcom4
@@ -296,7 +347,7 @@ class JavaClassExtractor:
         loc = _count_effective_java_loc(m_node, self.lines)
         return IRFunction(
             name=m_name,
-            qualname=f"{self.name}.{m_name}",
+            qualname=f"{self.qualname}.{m_name}",
             lineno=m_node.start_point[0] + 1,
             end_lineno=m_node.end_point[0] + 1,
             loc=loc,
@@ -316,29 +367,53 @@ class JavaClassExtractor:
         )
 
 
+def _find_nested_type_nodes(type_node: Any) -> list[Any]:
+    body = _find_first_child(type_node, "class_body") or _find_first_child(type_node, "interface_body")
+    if body is None and type_node.type == "enum_declaration":
+        enum_body = _find_first_child(type_node, "enum_body")
+        body = _find_first_child(enum_body, "enum_body_declarations") if enum_body else None
+    if body is None:
+        return []
+    return [c for c in body.children if c.type in _JAVA_CLASS_TYPES]
+
+
+def _extract_java_class_tree(
+    type_nodes: list[Any],
+    source_bytes: bytes,
+    lines: list[str],
+    is_test: bool,
+    qualname_prefix: str,
+    out: list[IRClass],
+) -> None:
+    for child in type_nodes:
+        nested_nodes = _find_nested_type_nodes(child)
+        excluded = [(n.start_point[0], n.end_point[0]) for n in nested_nodes]
+        extractor = JavaClassExtractor(child, source_bytes, lines, qualname_prefix=qualname_prefix)
+        methods, lcom4 = extractor.extract_methods(is_test)
+        decs = _parse_annotations(child, source_bytes)
+        out.append(
+            IRClass(
+                name=extractor.name,
+                qualname=extractor.qualname,
+                lineno=child.start_point[0] + 1,
+                end_lineno=child.end_point[0] + 1,
+                loc=_count_effective_java_loc(child, lines, excluded),
+                annotations=decs,
+                base_types=["record"] if child.type == "record_declaration" else [],
+                fields=extractor.fields,
+                methods=methods,
+                lcom4=lcom4,
+                has_docstring=_has_doc_comment(child, lines),
+            )
+        )
+        if nested_nodes:
+            _extract_java_class_tree(nested_nodes, source_bytes, lines, is_test, extractor.qualname, out)
+
+
 def _extract_java_classes(root: Any, source_bytes: bytes, lines: list[str], is_test: bool) -> list[IRClass]:
     classes: list[IRClass] = []
-    class_types = {"class_declaration", "record_declaration", "interface_declaration", "enum_declaration"}
-    for child in root.children:
-        if child.type in class_types:
-            extractor = JavaClassExtractor(child, source_bytes, lines)
-            methods, lcom4 = extractor.extract_methods(is_test)
-            decs = _parse_annotations(child, source_bytes)
-            classes.append(
-                IRClass(
-                    name=extractor.name,
-                    qualname=extractor.name,
-                    lineno=child.start_point[0] + 1,
-                    end_lineno=child.end_point[0] + 1,
-                    loc=_count_effective_java_loc(child, lines),
-                    annotations=decs,
-                    base_types=[],
-                    fields=extractor.fields,
-                    methods=methods,
-                    lcom4=lcom4,
-                    has_docstring=_has_doc_comment(child, lines),
-                )
-            )
+    top_level = [c for c in root.children if c.type in _JAVA_CLASS_TYPES]
+    _extract_java_class_tree(top_level, source_bytes, lines, is_test, "", classes)
     return classes
 
 

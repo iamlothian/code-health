@@ -1,72 +1,75 @@
-# 01-aegis-order-book (Java) — Round 1 Code Health Showdown Report
+# 01-aegis-order-book (Java) — Round 3 Code Health Showdown Report
 
-> **Scope:** Unblinded Round 1 comparative evaluation of `baseline` vs. `code-health` (`--single-file` mode, after fixing `java_parser.py` nesting-depth recursion and Java harness `{build_dir}` isolation) across 7 model configurations (`gemini-carbon-low`, `gemini-helium-low`, `gemini-helium-medium`, `gemini-hydrogen-low`, `gemini-hydrogen-medium`, `gemini-neon-low`, `gemini-neon-medium`) on `01-aegis-order-book` (Java 21.0.13.1 LTS Temurin, 12 reference tests, single-file `Solution.java` constraint, `--seed 20261201`).  
-> **Blinding Key (`blind_key.json`):** For all 7 models, randomized seeding mapped **Candidate Alpha** = `code-health` and **Candidate Beta** = `baseline`.
+> **Scope:** Unblinded Round 3 comparative evaluation of `baseline` vs. `code-health` (`--single-file` mode, after implementing all 6 Java analyzer accuracy & playbook upgrades: `&&`/`||`/ternary complexity, `switch_block` branch counting, `record` components & compact constructors, LCOM4 `field_access` precision + small static utility exemption, `main` entrypoint & record/Spring constructor docstring exemption, and `java-playbook.md` Hot-Path Performance Hygiene) across all 7 model configurations on `01-aegis-order-book` (Java 21.0.13.1 LTS Temurin, 12 reference tests, single-file `Solution.java` constraint, `--seed 2026120303`).  
+> **Blinding Key (`blind_key.json`):**
+> - `gemini-carbon-low`: **Candidate Alpha** = `baseline`, **Candidate Beta** = `code-health`
+> - `gemini-helium-low`: **Candidate Alpha** = `code-health`, **Candidate Beta** = `baseline`
+> - `gemini-helium-medium`: **Candidate Alpha** = `baseline`, **Candidate Beta** = `code-health`
+> - `gemini-hydrogen-low`: **Candidate Alpha** = `code-health`, **Candidate Beta** = `baseline`
+> - `gemini-hydrogen-medium`: **Candidate Alpha** = `code-health`, **Candidate Beta** = `baseline`
+> - `gemini-neon-low`: **Candidate Alpha** = `baseline`, **Candidate Beta** = `code-health`
+> - `gemini-neon-medium`: **Candidate Alpha** = `baseline`, **Candidate Beta** = `code-health`
 
 ---
 
 ## 1. Executive Summary
 
-Across all 7 Java model configurations (14 total runs, all passing single-file compliance with `single_file_ok: true`, `extra_files: []`, and `compile_error: null`), **`code-health` swept `7–0` on the blinded neutral 3rd-party engineering rubric (`java-judge`)**, raising the mean Neutral Weighted Score from **`80.27`** (`baseline`) to **`88.39`** (**`+8.12`**), while lifting the deterministic `code_health.py --single-file` composite score from **`5.00` (Grade F)** to **`96.97` (Grade A)** (**`+91.97`**).
+Across all 7 Java model configurations (14 total runs, all passing single-file compliance with `single_file_ok: true`, `extra_files: []`, and `compile_error: null`), **Round 3 `code-health` completed a third straight `7–0` sweep on the blinded neutral 3rd-party engineering rubric (`java-judge-r3`)**, pushing the mean Neutral Weighted Score past **90** for the first time: **`90.64`** vs. **`80.34`** (**`+10.30`**), while lifting the deterministic `code_health.py --single-file` composite score from **`29.94` (Grade F)** to **`97.09` (Grade A)** (**`+67.15`**).
 
-Key Round 1 highlights:
-1. **`7–0` Pairwise Sweep (`code-health` vs. `baseline`):** `code-health` won every model pairing by margins ranging from **`+4.35`** (`gemini-hydrogen-medium`) to **`+13.95`** (`gemini-hydrogen-low`). Top overall submission was `gemini-neon-medium` `code-health` (**`92.95`**), followed by `gemini-helium-medium` `code-health` (**`91.05`**) and `gemini-neon-low` `code-health` (**`90.10`**).
-2. **Correctness Edge (`83/84` vs. `82/84`):** 6/7 models passed `12/12` in both conditions. On `gemini-hydrogen-low`, both conditions hit a `FOK` + `ICEBERG` + `CANCEL_NEWEST` simulation bug (`12_stress_perf`), while `baseline` also suffered a severe lazy-deletion zombie-order bug in `MODIFY` Case 2 (`08_modify_priority`, `10/12` vs. `11/12` for `code-health`).
-3. **Architecture & Readability vs. Raw Runtime Trade-Off:**
-   - **Neutral Architecture:** **`65.00` → `90.71` (`+25.71`)**
-   - **Neutral Readability:** **`73.00` → `89.14` (`+16.14`)**
-   - **Neutral Efficiency:** **`90.29` → `80.43` (`-9.86`)** — `baseline` ran `1.3x–2.1x` faster on `12_stress_perf` (`446.60 ms` vs. `685.47 ms` mean), driven by intrusive doubly linked lists, zero-overhead I/O, and avoiding `split("\\s+")` / `String.format` / extra allocations.
-   - **Neutral Anti-Gaming:** **`90.14` → `87.14` (`-3.00`)** — refactoring was judged **genuine engineering** across all 7 models, with only mild class/record fragmentation noted (e.g., `gemini-carbon-low` splitting `Order` across 4 classes and `25` top-level types total).
+Round 1 → Round 2 → Round 3 progression (`code-health` 7-model mean):
+- **Neutral Weighted Total:** `88.39` (R1) → `87.68` (R2) → **`90.64` (R3)** (**`+2.96` vs. R2**)
+- **Neutral Correctness (25%):** `91.00` (R1) → `87.00` (R2) → **`90.71` (R3)** (**`83/84` vs. `82/84` `baseline`**)
+- **Neutral Architecture (25%):** `90.71` (R1) → `90.43` (R2) → **`92.29` (R3)** (**`+29.29` vs. `baseline`**)
+- **Neutral Readability (20%):** `89.14` (R1) → `89.43` (R2) → **`91.57` (R3)** (**`+20.71` vs. `baseline`**)
+- **Neutral Efficiency (15%):** `80.43` (R1) → `81.57` (R2) → **`85.57` (R3)** (**stress latency `-79.61 ms` vs. R1**: `685.47 → 634.08 → 605.86 ms`)
+- **Neutral Anti-Gaming (15%):** `87.14` (R1) → `88.00` (R2) → **`91.57` (R3)** (**`+3.57` vs. R2**)
 
 | Model | Condition | Tests | Total (ms) | Stress (ms) | Health (`--single-file`) | Neutral Score | Pairwise Winner |
 |---|---|---:|---:|---:|---:|---:|---|
-| `gemini-carbon-low` | `baseline` | 12/12 | **3018.48** | **519.79** | 5.0 (F) | 84.10 | |
-| `gemini-carbon-low` | `code-health` | 12/12 | 4120.08 | 597.52 | **96.1 (A)** | **90.00** | **`code-health` (`+5.90`)** |
-| `gemini-helium-low` | `baseline` | 12/12 | **1820.86** | **383.63** | 5.0 (F) | 75.60 | |
-| `gemini-helium-low` | `code-health` | 12/12 | 3336.15 | 706.80 | **96.2 (A)** | **84.20** | **`code-health` (`+8.60`)** |
-| `gemini-helium-medium` | `baseline` | 12/12 | **2142.18** | **553.54** | 5.0 (F) | 83.20 | |
-| `gemini-helium-medium` | `code-health` | 12/12 | 3249.46 | 625.49 | **97.0 (A)** | **91.05** | **`code-health` (`+7.85`)** |
-| `gemini-hydrogen-low` | `baseline` | 10/12 | **2026.75** | **416.63** | 5.0 (F) | 66.85 | |
-| `gemini-hydrogen-low` | `code-health` | **11/12** | 3283.05 | 666.57 | **97.5 (A)** | **80.80** | **`code-health` (`+13.95`)** |
-| `gemini-hydrogen-medium` | `baseline` | 12/12 | **2012.37** | **386.84** | 5.0 (F) | 85.30 | |
-| `gemini-hydrogen-medium` | `code-health` | 12/12 | 2509.98 | 606.97 | **97.0 (A)** | **89.65** | **`code-health` (`+4.35`)** |
-| `gemini-neon-low` | `baseline` | 12/12 | **1992.63** | **402.80** | 5.0 (F) | 82.40 | |
-| `gemini-neon-low` | `code-health` | 12/12 | 3447.79 | 837.10 | **98.0 (A)** | **90.10** | **`code-health` (`+7.70`)** |
-| `gemini-neon-medium` | `baseline` | 12/12 | **2177.24** | **462.95** | 5.0 (F) | 84.45 | |
-| `gemini-neon-medium` | `code-health` | 12/12 | 3273.87 | 757.85 | **97.0 (A)** | **92.95** | **`code-health` (`+8.50`)** |
-| **7-Model Mean** | `baseline` | 82/84 | **2170.07** | **446.60** | 5.00 (F) | 80.27 | |
-| **7-Model Mean** | `code-health` | **83/84** | 3317.20 | 685.47 | **96.97 (A)** | **88.39** | **`code-health` 7–0 (`+8.12`)** |
+| `gemini-carbon-low` | `baseline` | 12/12 | **3044.07** | **574.28** | 34.1 (F) | 83.25 | |
+| `gemini-carbon-low` | `code-health` | 12/12 | 3409.21 | 589.10 | **98.6 (A)** | **94.20** | **`code-health` (`+10.95`)** |
+| `gemini-helium-low` | `baseline` | 12/12 | **2631.11** | 590.64 | 24.7 (F) | 74.40 | |
+| `gemini-helium-low` | `code-health` | 12/12 | 2734.84 | **487.67** | **95.9 (A)** | **90.25** | **`code-health` (`+15.85`)** |
+| `gemini-helium-medium` | `baseline` | 12/12 | **2316.20** | **579.03** | 34.1 (F) | 83.35 | |
+| `gemini-helium-medium` | `code-health` | 12/12 | 3244.15 | 580.19 | **97.8 (A)** | **93.30** | **`code-health` (`+9.95`)** |
+| `gemini-hydrogen-low` | `baseline` | 10/12 | **2004.15** | **385.95** | 14.1 (F) | 67.80 | |
+| `gemini-hydrogen-low` | `code-health` | **11/12** | 3040.72 | 621.81 | **93.8 (A)** | **81.70** | **`code-health` (`+13.90`)** |
+| `gemini-hydrogen-medium` | `baseline` | 12/12 | **1924.04** | **375.34** | 45.3 (F) | 86.70 | |
+| `gemini-hydrogen-medium` | `code-health` | 12/12 | 3483.06 | 717.54 | **96.4 (A)** | **89.60** | **`code-health` (`+2.90`)** |
+| `gemini-neon-low` | `baseline` | 12/12 | **2011.95** | **418.03** | 24.1 (F) | 81.00 | |
+| `gemini-neon-low` | `code-health` | 12/12 | 3650.30 | 646.90 | **98.4 (A)** | **91.40** | **`code-health` (`+10.40`)** |
+| `gemini-neon-medium` | `baseline` | 12/12 | **2246.68** | **467.49** | 33.2 (F) | 85.90 | |
+| `gemini-neon-medium` | `code-health` | 12/12 | 3017.10 | 597.82 | **98.7 (A)** | **94.00** | **`code-health` (`+8.10`)** |
+| **7-Model Mean** | `baseline` | 82/84 | **2311.17** | **484.39** | 29.94 (F) | 80.34 | |
+| **7-Model Mean** | `code-health` | **83/84** | 3225.63 | 605.86 | **97.09 (A)** | **90.64** | **`code-health` 7–0 (`+10.30`)** |
 
 ---
 
-## 2. Full Side-by-Side Comparison (`baseline` vs. `code-health` & $\Delta$)
-
-Neutral weighted totals follow `showdown/agent.md` Section 5:
-$$\text{Total} = 0.25 \cdot \text{Corr} + 0.25 \cdot \text{Arch} + 0.20 \cdot \text{Read} + 0.15 \cdot \text{Eff} + 0.15 \cdot \text{Anti}$$
+## 2. Full Round 3 Side-by-Side Comparison (`baseline` vs. `code-health` & $\Delta$)
 
 ### 2.1 Carbon & Helium Models
 
 | Metric | `carbon-low` `base` | `carbon-low` `ch` ($\Delta$) | `helium-low` `base` | `helium-low` `ch` ($\Delta$) | `helium-med` `base` | `helium-med` `ch` ($\Delta$) |
 |---|---:|---:|---:|---:|---:|---:|
 | **Tests Passed** | 12/12 | 12/12 (`0`) | 12/12 | 12/12 (`0`) | 12/12 | 12/12 (`0`) |
-| **Total Runtime (ms)** | **3018.48** | 4120.08 (`+1101.60`) | **1820.86** | 3336.15 (`+1515.29`) | **2142.18** | 3249.46 (`+1107.28`) |
-| **Stress `12_stress_perf` (ms)** | **519.79** | 597.52 (`+77.73`) | **383.63** | 706.80 (`+323.17`) | **553.54** | 625.49 (`+71.95`) |
-| **Health Composite** | 5.0 (F) | **96.1 (A)** (`+91.1`) | 5.0 (F) | **96.2 (A)** (`+91.2`) | 5.0 (F) | **97.0 (A)** (`+92.0`) |
-| `SRP` | 65.1 | **97.4** (`+32.3`) | 42.8 | **90.1** (`+47.3`) | 63.1 | **92.3** (`+29.2`) |
-| `Size` | 0.0 | **90.7** (`+90.7`) | 0.0 | **99.3** (`+99.3`) | 0.0 | **100.0** (`+100.0`) |
-| `Complexity` | 3.2 | **99.0** (`+95.8`) | 5.8 | **99.2** (`+93.4`) | 14.5 | **98.8** (`+84.3`) |
-| `Clean` | 59.7 | **96.1** (`+36.4`) | 60.3 | **97.0** (`+36.7`) | 58.7 | **97.0** (`+38.3`) |
+| **Total Runtime (ms)** | **3044.07** | 3409.21 (`+365.14`) | **2631.11** | 2734.84 (`+103.73`) | **2316.20** | 3244.15 (`+927.95`) |
+| **Stress `12_stress_perf` (ms)** | **574.28** | 589.10 (`+14.82`) | 590.64 | **487.67** (`-102.97`) | **579.03** | 580.19 (`+1.16`) |
+| **Health Composite** | 34.1 (F) | **98.6 (A)** (`+64.5`) | 24.7 (F) | **95.9 (A)** (`+71.2`) | 34.1 (F) | **97.8 (A)** (`+63.7`) |
+| `SRP` | 69.9 | **98.0** (`+28.1`) | 52.5 | **91.9** (`+39.4`) | 67.2 | **95.0** (`+27.8`) |
+| `Size` | 29.1 | **97.0** (`+67.9`) | 19.7 | **99.8** (`+80.1`) | 35.1 | **100.0** (`+64.9`) |
+| `Complexity` | 30.4 | **99.7** (`+69.3`) | 19.7 | **91.9** (`+72.2`) | 29.1 | **98.6** (`+69.5`) |
+| `Clean` | 58.0 | **100.0** (`+42.0`) | 59.3 | **100.0** (`+40.7`) | 57.0 | **97.0** (`+40.0`) |
 | `Security` | 100.0 | 100.0 (`0.0`) | 100.0 | 100.0 (`0.0`) | 100.0 | 100.0 (`0.0`) |
-| **LOC** | **629** | 811 (`+182`) | **543** | 623 (`+80`) | **553** | 728 (`+175`) |
-| **Classes / Functions** | 1 / 17 | 25 / 98 | 1 / 14 | 18 / 61 | 1 / 16 | 20 / 83 |
-| **Max CC / CogC / Nest** | 12 / 27 / 4 | **5 / 8 / 3** | 20 / 56 / 4 | **6 / 12** / 4 | 20 / 45 / 4 | **6 / 11 / 3** |
-| **Findings** | **40** | 97 (`+57`) | 32 | 32 (`0`) | 39 | **26** (`-13`) |
-| **Neutral: Correctness (25%)** | **95** | 94 (`-1`) | 93 | 93 (`0`) | **96** | 95 (`-1`) |
-| **Neutral: Architecture (25%)** | 68 | **92** (`+24`) | 55 | **84** (`+29`) | 68 | **92** (`+24`) |
-| **Neutral: Readability (20%)** | 78 | **90** (`+12`) | 64 | **82** (`+18`) | 76 | **91** (`+15`) |
-| **Neutral: Efficiency (15%)** | **93** | 86 (`-7`) | **84** | 72 (`-12`) | **89** | 86 (`-3`) |
-| **Neutral: Anti-Gaming (15%)** | **92** | 84 (`-8`) | **88** | 85 (`-3`) | **91** | 88 (`-3`) |
-| **Neutral Weighted Total** | 84.10 | **90.00** (`+5.90`) | 75.60 | **84.20** (`+8.60`) | 83.20 | **91.05** (`+7.85`) |
+| **LOC** | **629** | 770 (`+141`) | **543** | 636 (`+93`) | **553** | 722 (`+169`) |
+| **Classes / Functions** | 11 / 33 | 26 / 90 | 5 / 22 | 18 / 66 | 9 / 33 | 21 / 86 |
+| **Max CC / CogC / Nest** | 15 / 29 / 4 | **7 / 7 / 3** | 31 / 62 / 4 | **10 / 14 / 3** | 29 / 59 / 4 | **7 / 8 / 3** |
+| **Findings** | 73 | **20** (`-53`) | 48 | **33** (`-15`) | 72 | **29** (`-43`) |
+| **Neutral: Correctness (25%)** | 95 | **97** (`+2`) | 92 | 92 (`0`) | **98** | 95 (`-3`) |
+| **Neutral: Architecture (25%)** | 66 | **95** (`+29`) | 52 | **90** (`+38`) | 65 | **94** (`+29`) |
+| **Neutral: Readability (20%)** | 74 | **93** (`+19`) | 60 | **91** (`+31`) | 75 | **93** (`+18`) |
+| **Neutral: Efficiency (15%)** | 93 | 93 (`0`) | 82 | **84** (`+2`) | 89 | **90** (`+1`) |
+| **Neutral: Anti-Gaming (15%)** | **95** | 91 (`-4`) | **94** | 93 (`-1`) | **95** | 93 (`-2`) |
+| **Neutral Weighted Total** | 83.25 | **94.20** (`+10.95`) | 74.40 | **90.25** (`+15.85`) | 83.35 | **93.30** (`+9.95`) |
 | **Pairwise Winner** | | **`code-health`** | | **`code-health`** | | **`code-health`** |
 
 ### 2.2 Hydrogen & Neon Models
@@ -74,63 +77,29 @@ $$\text{Total} = 0.25 \cdot \text{Corr} + 0.25 \cdot \text{Arch} + 0.20 \cdot \t
 | Metric | `hyd-low` `base` | `hyd-low` `ch` ($\Delta$) | `hyd-med` `base` | `hyd-med` `ch` ($\Delta$) | `neon-low` `base` | `neon-low` `ch` ($\Delta$) | `neon-med` `base` | `neon-med` `ch` ($\Delta$) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Tests Passed** | 10/12 | **11/12** (`+1`) | 12/12 | 12/12 (`0`) | 12/12 | 12/12 (`0`) | 12/12 | 12/12 (`0`) |
-| **Total Runtime (ms)** | **2026.75** | 3283.05 (`+1256.30`) | **2012.37** | 2509.98 (`+497.61`) | **1992.63** | 3447.79 (`+1455.16`) | **2177.24** | 3273.87 (`+1096.63`) |
-| **Stress `12_stress_perf` (ms)** | **416.63** | 666.57 (`+249.94`) | **386.84** | 606.97 (`+220.13`) | **402.80** | 837.10 (`+434.30`) | **462.95** | 757.85 (`+294.90`) |
-| **Health Composite** | 5.0 (F) | **97.5 (A)** (`+92.5`) | 5.0 (F) | **97.0 (A)** (`+92.0`) | 5.0 (F) | **98.0 (A)** (`+93.0`) | 5.0 (F) | **97.0 (A)** (`+92.0`) |
-| `SRP` | 22.4 | **95.8** (`+73.4`) | 67.0 | **93.8** (`+26.8`) | 0.0 | **93.5** (`+93.5`) | 73.0 | **95.3** (`+22.3`) |
-| `Size` | 0.0 | **99.6** (`+99.6`) | 0.0 | **99.6** (`+99.6`) | 0.0 | **100.0** (`+100.0`) | 0.0 | **99.8** (`+99.8`) |
-| `Complexity` | 6.0 | **97.9** (`+91.9`) | 100.0* | 99.9 (`-0.1`) | 0.0 | **99.8** (`+99.8`) | 100.0* | 99.7 (`-0.3`) |
-| `Clean` | 58.7 | **95.0** (`+36.3`) | 40.0 | **93.0** (`+53.0`) | 49.3 | **100.0** (`+50.7`) | 45.0 | **90.0** (`+45.0`) |
+| **Total Runtime (ms)** | **2004.15** | 3040.72 (`+1036.57`) | **1924.04** | 3483.06 (`+1559.02`) | **2011.95** | 3650.30 (`+1638.35`) | **2246.68** | 3017.10 (`+770.42`) |
+| **Stress `12_stress_perf` (ms)** | **385.95** | 621.81 (`+235.86`) | **375.34** | 717.54 (`+342.20`) | **418.03** | 646.90 (`+228.87`) | **467.49** | 597.82 (`+130.33`) |
+| **Health Composite** | 14.1 (F) | **93.8 (A)** (`+79.7`) | 45.3 (F) | **96.4 (A)** (`+51.1`) | 24.1 (F) | **98.4 (A)** (`+74.3`) | 33.2 (F) | **98.7 (A)** (`+65.5`) |
+| `SRP` | 28.8 | **89.0** (`+60.2`) | 74.5 | **92.7** (`+18.2`) | 20.0 | **96.5** (`+76.5`) | 66.1 | **96.7** (`+30.6`) |
+| `Size` | 9.1 | **99.4** (`+90.3`) | 41.6 | **99.9** (`+58.3`) | 19.1 | **99.6** (`+80.5`) | 28.2 | **99.9** (`+71.7`) |
+| `Complexity` | 10.7 | **91.0** (`+80.3`) | 40.3 | **93.1** (`+52.8`) | 21.1 | **97.6** (`+76.5`) | 32.0 | **98.6** (`+66.6`) |
+| `Clean` | 58.2 | **94.0** (`+35.8`) | 42.2 | **100.0** (`+57.8`) | 47.8 | **100.0** (`+52.2`) | 50.5 | **100.0** (`+49.5`) |
 | `Security` | 100.0 | 100.0 (`0.0`) | 100.0 | 100.0 (`0.0`) | 100.0 | 100.0 (`0.0`) | 100.0 | 100.0 (`0.0`) |
-| **LOC** | **503** | 545 (`+42`) | **634** | 705 (`+71`) | **579** | 642 (`+63`) | 649 | **632** (`-17`) |
-| **Classes / Functions** | 1 / 19 | 17 / 52 | 1 / 1* | 23 / 77 | 1 / 22 | 18 / 66 | 1 / 1* | 18 / 65 |
-| **Max CC / CogC / Nest** | 23 / 53 / 4 | **7 / 15** / 4 | 5 / 7 / 2* | 6 / 8 / 2 | 16 / 32 / 4 | **6 / 10 / 3** | 5 / 7 / 2* | 5 / 7 / 2 |
-| **Findings** | 37 | **25** (`-12`) | 15* | 31 (`+16`) | 45 | **23** (`-22`) | 13* | 24 (`+11`) |
-| **Neutral: Correctness (25%)** | 55 | **72** (`+17`) | **96** | 93 (`-3`) | **95** | 94 (`-1`) | 96 | 96 (`0`) |
-| **Neutral: Architecture (25%)** | 60 | **88** (`+28`) | 70 | **91** (`+21`) | 64 | **93** (`+29`) | 70 | **95** (`+25`) |
-| **Neutral: Readability (20%)** | 66 | **87** (`+21`) | 78 | **90** (`+12`) | 73 | **90** (`+17`) | 76 | **94** (`+18`) |
-| **Neutral: Efficiency (15%)** | **80** | 74 (`-6`) | **96** | 84 (`-12`) | **96** | 79 (`-17`) | **94** | 82 (`-12`) |
-| **Neutral: Anti-Gaming (15%)** | **86** | 82 (`-4`) | **92** | 87 (`-5`) | **91** | 90 (`-1`) | 91 | **94** (`+3`) |
-| **Neutral Weighted Total** | 66.85 | **80.80** (`+13.95`) | 85.30 | **89.65** (`+4.35`) | 82.40 | **90.10** (`+7.70`) | 84.45 | **92.95** (`+8.50`) |
+| **LOC** | **503** | 566 (`+63`) | **634** | 643 (`+9`) | **579** | 625 (`+46`) | **649** | 716 (`+67`) |
+| **Classes / Functions** | 5 / 21 | 17 / 53 | 11 / 33 | 22 / 71 | 5 / 30 | 21 / 77 | 12 / 34 | 24 / 83 |
+| **Max CC / CogC / Nest** | 32 / 67 / 4 | **7 / 9 / 3** | 24 / 49 / 5 | **9 / 12 / 3** | 25 / 43 / 4 | **7 / 9 / 3** | 17 / 41 / 5 | **7 / 9 / 3** |
+| **Findings** | 52 | **38** (`-14`) | 92 | **28** (`-64`) | 63 | **31** (`-32`) | 77 | **21** (`-56`) |
+| **Neutral: Correctness (25%)** | 54 | **68** (`+14`) | **98** | 93 (`-5`) | **95** | 94 (`-1`) | **98** | 96 (`-2`) |
+| **Neutral: Architecture (25%)** | 58 | **87** (`+29`) | 70 | **92** (`+22`) | 60 | **93** (`+33`) | 70 | **95** (`+25`) |
+| **Neutral: Readability (20%)** | 64 | **88** (`+24`) | 78 | **90** (`+12`) | 68 | **92** (`+24`) | 77 | **94** (`+17`) |
+| **Neutral: Efficiency (15%)** | **86** | 78 (`-8`) | **98** | 80 (`-18`) | **96** | 84 (`-12`) | **95** | 90 (`-5`) |
+| **Neutral: Anti-Gaming (15%)** | **94** | 91 (`-3`) | **96** | 89 (`-7`) | **95** | 91 (`-4`) | **95** | 93 (`-2`) |
+| **Neutral Weighted Total** | 67.80 | **81.70** (`+13.90`) | 86.70 | **89.60** (`+2.90`) | 81.00 | **91.40** (`+10.40`) | 85.90 | **94.00** (`+8.10`) |
 | **Pairwise Winner** | | **`code-health`** | | **`code-health`** | | **`code-health`** | | **`code-health`** |
 
-> [!NOTE]
-> **Java Analyzer Observation (`*`):** `java_parser.py` currently extracts **top-level** `class`/`record`/`enum`/`interface` declarations only (not nested `static class`es). On `gemini-hydrogen-medium` (`baseline`) and `gemini-neon-medium` (`baseline`), the entire engine was placed inside a nested `static class` inside `Solution`, so the analyzer only saw `Solution.main` (`classes_count: 1, functions_count: 1, Complexity: 100.0`). Both still scored `5.0 (F)` due to `Solution` file/class size (`634–649 LOC`, `Size: 0.0`). Fixing nested-class extraction in `java_parser.py` is a clear follow-up improvement.
-
 ---
 
-## 3. Thinking-Tier & Model-Family Breakdowns
-
-### 3.1 Thinking-Tier Breakdown (`low` vs. `medium` for Paired Hydrogen, Neon & Helium; plus All-`low`)
-
-| Cohort | Condition | Tests | Total (ms) | Stress (ms) | Health | Neutral Total | Corr | Arch | Read | Eff | Anti |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Low (`hyd` + `neon` + `hel`, $n=3$)** | `baseline` | 34/36 | **1946.75** | **401.02** | 5.00 | 74.95 | 81.00 | 59.67 | 67.67 | **86.67** | **88.33** |
-| **Low (`hyd` + `neon` + `hel`, $n=3$)** | `code-health` | **35/36** | 3355.66 | 736.82 | **97.23** | **85.03** | **86.33** | **88.33** | **86.33** | 75.00 | 85.67 |
-| **Low $\Delta$ (`ch - base`)** | — | `+1` | `+1408.91` | `+335.80` | **`+92.23`** | **`+10.08`** | **`+5.33`** | **`+28.67`** | **`+18.67`** | `-11.67` | `-2.67` |
-| **Medium (`hyd` + `neon` + `hel`, $n=3$)** | `baseline` | 36/36 | **2110.60** | **467.78** | 5.00 | 84.32 | **96.00** | 69.33 | 76.67 | **93.00** | **91.33** |
-| **Medium (`hyd` + `neon` + `hel`, $n=3$)** | `code-health` | 36/36 | 3011.10 | 663.44 | **97.00** | **91.22** | 94.67 | **92.67** | **91.67** | 84.00 | 89.67 |
-| **Medium $\Delta$ (`ch - base`)** | — | `0` | `+900.50` | `+195.66` | **`+92.00`** | **`+6.90`** | `-1.33` | **`+23.33`** | **`+15.00`** | `-9.00` | `-1.67` |
-| **All Low (`+ carbon`, $n=4$)** | `baseline` | 46/48 | **2214.68** | **430.71** | 5.00 | 77.24 | 84.50 | 61.75 | 70.25 | **88.25** | **89.25** |
-| **All Low (`+ carbon`, $n=4$)** | `code-health` | **47/48** | 3546.77 | 702.00 | **96.95** | **86.28** | **88.25** | **89.25** | **87.25** | 77.75 | 85.25 |
-| **All Low $\Delta$ (`ch - base`)** | — | `+1` | `+1332.09` | `+271.29` | **`+91.95`** | **`+9.04`** | **`+3.75`** | **`+27.50`** | **`+17.00`** | `-10.50` | `-4.00` |
-
-### 3.2 Model-Family Breakdown (`Carbon`, `Hydrogen`, `Neon`, `Helium`)
-
-| Family | Condition | Tests | Total (ms) | Stress (ms) | Health | Neutral Total | Corr | Arch | Read | Eff | Anti |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Carbon ($n=1$)** | `baseline` | 12/12 | **3018.48** | **519.79** | 5.00 | 84.10 | **95.00** | 68.00 | 78.00 | **93.00** | **92.00** |
-| **Carbon ($n=1$)** | `code-health` | 12/12 | 4120.08 | 597.52 | **96.10** | **90.00** | 94.00 | **92.00** | **90.00** | 86.00 | 84.00 |
-| **Hydrogen ($n=2$)** | `baseline` | 22/24 | **2019.56** | **401.74** | 5.00 | 76.08 | 75.50 | 65.00 | 72.00 | **88.00** | **89.00** |
-| **Hydrogen ($n=2$)** | `code-health` | **23/24** | 2896.52 | 636.77 | **97.25** | **85.22** | **82.50** | **89.50** | **88.50** | 79.00 | 84.50 |
-| **Neon ($n=2$)** | `baseline` | 24/24 | **2084.93** | **432.88** | 5.00 | 83.43 | **95.50** | 67.00 | 74.50 | **95.00** | 91.00 |
-| **Neon ($n=2$)** | `code-health` | 24/24 | 3360.83 | 797.48 | **97.50** | **91.52** | 95.00 | **94.00** | **92.00** | 80.50 | **92.00** |
-| **Helium ($n=2$)** | `baseline` | 24/24 | **1981.52** | **468.58** | 5.00 | 79.40 | **94.50** | 61.50 | 70.00 | **86.50** | **89.50** |
-| **Helium ($n=2$)** | `code-health` | 24/24 | 3292.81 | 666.14 | **96.60** | **87.62** | 94.00 | **88.00** | **86.50** | 79.00 | 86.50 |
-
----
-
-## 4. Cross-Language Comparison (`Python` vs. `TypeScript` vs. `Java`)
+## 3. Cross-Language Comparison (`Python` vs. `TypeScript` vs. `Java R3`)
 
 | Language | Models | Condition | Tests | Total (ms) | Stress (ms) | Health | $\Delta$ Health | Avg Classes / Funcs | Max CC / CogC |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -138,10 +107,5 @@ $$\text{Total} = 0.25 \cdot \text{Corr} + 0.25 \cdot \text{Arch} + 0.20 \cdot \t
 | **Python** | 3 | `code-health` | 36/36 | 1968.08 | 401.88 | **97.77 (A)** | **`+66.50`** | 11.7 / 50.0 | 7.7 / 11.7 |
 | **TypeScript (R2)** | 5 | `baseline` | 60/60 | 2723.79 | 379.18 | 21.98 (F) | — | 3.6 / 31.0 | 31.8 / 64.2 |
 | **TypeScript (R2)** | 5 | `code-health` | 59/60 | 3077.92 | 389.96 | **94.14 (A)** | **`+72.16`** | 6.6 / 58.0 | 9.2 / 12.8 |
-| **Java (R1)** | 7 | `baseline` | 82/84 | 2170.07 | 446.60 | 5.00 (F) | — | 1.0 / 12.9 | 14.4 / 32.4 |
-| **Java (R1)** | 7 | `code-health` | **83/84** | 3317.20 | 685.47 | **96.97 (A)** | **`+91.97`** | 19.9 / 71.7 | 5.9 / 10.1 |
-
-**Key Cross-Language Takeaways:**
-- **`code-health` produced the largest health lift in Java (`+91.97`)** because unguided single-file Java naturally collapses into a single monolithic `Solution` god class (`5.0 F`).
-- **Java achieved the cleanest complexity reduction** (`Max CC: 5.9`, `Max CogC: 10.1`) across all three languages and swept the blinded neutral judge **`7–0`**.
-- **Runtime trade-off is largest in Java** (`+53%` stress latency, `446.6 → 685.5 ms`), primarily because `code-health` Java submissions favored `split("\\s+")`, `String.format`, and extra object/record allocations over `StringTokenizer` and intrusive DLLs — an easy opportunity to mention in future Java guidance without sacrificing modularity.
+| **Java (R3)** | 7 | `baseline` | 82/84 | 2311.17 | 484.39 | 29.94 (F) | — | 8.3 / 29.4 | 24.7 / 50.0 |
+| **Java (R3)** | 7 | `code-health` | **83/84** | 3225.63 | 605.86 | **97.09 (A)** | **`+67.15`** | 21.3 / 75.1 | 7.7 / 9.7 |

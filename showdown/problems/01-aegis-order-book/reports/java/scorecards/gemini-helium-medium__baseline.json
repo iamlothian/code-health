@@ -5,24 +5,24 @@
   "files_count": 1,
   "src_files_count": 1,
   "test_files_count": 0,
-  "classes_count": 1,
-  "functions_count": 16,
+  "classes_count": 9,
+  "functions_count": 33,
   "scores": {
-    "srp": 63.1,
-    "size": 0.0,
-    "complexity": 14.5,
-    "clean": 58.7,
+    "srp": 67.2,
+    "size": 35.1,
+    "complexity": 29.1,
+    "clean": 57.0,
     "security": 100.0,
-    "composite": 5.0,
+    "composite": 34.1,
     "grade": "F"
   },
   "src_scores": {
-    "srp": 63.1,
-    "size": 0.0,
-    "complexity": 14.5,
-    "clean": 58.7,
+    "srp": 67.2,
+    "size": 35.1,
+    "complexity": 29.1,
+    "clean": 57.0,
     "security": 100.0,
-    "composite": 5.0,
+    "composite": 34.1,
     "grade": "F"
   },
   "test_scores": {
@@ -51,12 +51,12 @@
       "mid_file_imports": 0,
       "git": null,
       "scores": {
-        "srp": 63.1,
-        "size": 0.0,
-        "complexity": 14.5,
-        "clean": 58.7,
+        "srp": 67.2,
+        "size": 35.1,
+        "complexity": 29.1,
+        "clean": 57.0,
         "security": 100.0,
-        "composite": 5.0,
+        "composite": 34.1,
         "grade": "F"
       },
       "findings": [
@@ -74,15 +74,15 @@
           "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
           "lineno": 15,
           "end_lineno": 651,
-          "loc": 553,
+          "loc": 392,
           "methods_count": 16,
           "attrs_count": 6,
           "lcom4": 1,
-          "total_cc": 75,
+          "total_cc": 106,
           "scores": {
             "srp": 63.1,
-            "size": 0.0,
-            "complexity": 14.5,
+            "size": 10.0,
+            "complexity": 0.0,
             "clean": 84.7,
             "security": 100.0,
             "composite": 5.0,
@@ -90,8 +90,8 @@
           },
           "findings": [
             "SRP: methods=16 (>10) (-24.0 pts)",
-            "Size: class LOC=553 (>200) (-100.0 pts)",
-            "Complexity: total class CC=75 (>25) (-75.0 pts)",
+            "Size: class LOC=392 (>200) (-76.8 pts)",
+            "Complexity: total class CC=106 (>25) (-100.0 pts)",
             "Clean: missing class docstring (-15.0 pts)"
           ],
           "methods": [
@@ -208,8 +208,8 @@
               "loc": 40,
               "params_count": 1,
               "max_nesting": 2,
-              "cyclomatic_complexity": 7,
-              "cognitive_complexity": 8,
+              "cyclomatic_complexity": 9,
+              "cognitive_complexity": 10,
               "returns_count": 3,
               "concerns": [],
               "external_calls_count": 15,
@@ -217,7 +217,7 @@
               "scores": {
                 "srp": 73.0,
                 "size": 77.5,
-                "complexity": 92.0,
+                "complexity": 79.0,
                 "clean": 100.0,
                 "security": 100.0,
                 "composite": 78.0,
@@ -226,7 +226,8 @@
               "findings": [
                 "SRP: high external call fan-out=15 (>6) (-27.0 pts)",
                 "Size: LOC=40 (>25) (-22.5 pts)",
-                "Complexity: CC=7 (>5) (-8.0 pts)"
+                "Complexity: CC=9 (>5) (-16.0 pts)",
+                "Complexity: cognitive=10 (>8) (-5.0 pts)"
               ]
             },
             {
@@ -238,8 +239,8 @@
               "loc": 37,
               "params_count": 6,
               "max_nesting": 4,
-              "cyclomatic_complexity": 9,
-              "cognitive_complexity": 20,
+              "cyclomatic_complexity": 14,
+              "cognitive_complexity": 27,
               "returns_count": 3,
               "concerns": [],
               "external_calls_count": 10,
@@ -247,10 +248,10 @@
               "scores": {
                 "srp": 88.0,
                 "size": 60.0,
-                "complexity": 54.0,
+                "complexity": 4.5,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 59.0,
+                "composite": 9.5,
                 "grade": "F"
               },
               "findings": [
@@ -258,8 +259,8 @@
                 "Size: LOC=37 (>25) (-18.0 pts)",
                 "Size: params=6 (>4) (-12.0 pts)",
                 "Size: nesting depth=4 (>3) (-10.0 pts)",
-                "Complexity: CC=9 (>5) (-16.0 pts)",
-                "Complexity: cognitive=20 (>8) (-30.0 pts)"
+                "Complexity: CC=14 (>5) (-48.0 pts)",
+                "Complexity: cognitive=27 (>8) (-47.5 pts)"
               ]
             },
             {
@@ -271,8 +272,8 @@
               "loc": 106,
               "params_count": 3,
               "max_nesting": 4,
-              "cyclomatic_complexity": 20,
-              "cognitive_complexity": 45,
+              "cyclomatic_complexity": 29,
+              "cognitive_complexity": 59,
               "returns_count": 1,
               "concerns": [],
               "external_calls_count": 33,
@@ -290,8 +291,8 @@
                 "SRP: high external call fan-out=33 (>6) (-36.0 pts)",
                 "Size: LOC=106 (>25) (-100.0 pts)",
                 "Size: nesting depth=4 (>3) (-10.0 pts)",
-                "Complexity: CC=20 (>5) (-90.0 pts)",
-                "Complexity: cognitive=45 (>8) (-92.5 pts)"
+                "Complexity: CC=29 (>5) (-100.0 pts)",
+                "Complexity: cognitive=59 (>8) (-100.0 pts)"
               ]
             },
             {
@@ -390,8 +391,8 @@
               "loc": 42,
               "params_count": 1,
               "max_nesting": 2,
-              "cyclomatic_complexity": 6,
-              "cognitive_complexity": 7,
+              "cyclomatic_complexity": 10,
+              "cognitive_complexity": 11,
               "returns_count": 2,
               "concerns": [],
               "external_calls_count": 18,
@@ -399,7 +400,7 @@
               "scores": {
                 "srp": 64.0,
                 "size": 74.5,
-                "complexity": 96.0,
+                "complexity": 72.5,
                 "clean": 100.0,
                 "security": 100.0,
                 "composite": 69.0,
@@ -408,7 +409,8 @@
               "findings": [
                 "SRP: high external call fan-out=18 (>6) (-36.0 pts)",
                 "Size: LOC=42 (>25) (-25.5 pts)",
-                "Complexity: CC=6 (>5) (-4.0 pts)"
+                "Complexity: CC=10 (>5) (-20.0 pts)",
+                "Complexity: cognitive=11 (>8) (-7.5 pts)"
               ]
             },
             {
@@ -419,9 +421,9 @@
               "end_lineno": 578,
               "loc": 9,
               "params_count": 1,
-              "max_nesting": 0,
-              "cyclomatic_complexity": 1,
-              "cognitive_complexity": 0,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
               "returns_count": 0,
               "concerns": [],
               "external_calls_count": 6,
@@ -446,8 +448,8 @@
               "loc": 13,
               "params_count": 2,
               "max_nesting": 2,
-              "cyclomatic_complexity": 5,
-              "cognitive_complexity": 6,
+              "cyclomatic_complexity": 7,
+              "cognitive_complexity": 8,
               "returns_count": 1,
               "concerns": [],
               "external_calls_count": 7,
@@ -455,14 +457,15 @@
               "scores": {
                 "srp": 97.0,
                 "size": 100.0,
-                "complexity": 100.0,
+                "complexity": 92.0,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 99.1,
+                "composite": 97.5,
                 "grade": "A"
               },
               "findings": [
-                "SRP: high external call fan-out=7 (>6) (-3.0 pts)"
+                "SRP: high external call fan-out=7 (>6) (-3.0 pts)",
+                "Complexity: CC=7 (>5) (-8.0 pts)"
               ]
             },
             {
@@ -474,8 +477,8 @@
               "loc": 15,
               "params_count": 1,
               "max_nesting": 1,
-              "cyclomatic_complexity": 2,
-              "cognitive_complexity": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
               "returns_count": 1,
               "concerns": [],
               "external_calls_count": 16,
@@ -502,7 +505,7 @@
               "loc": 37,
               "params_count": 0,
               "max_nesting": 2,
-              "cyclomatic_complexity": 5,
+              "cyclomatic_complexity": 11,
               "cognitive_complexity": 7,
               "returns_count": 1,
               "concerns": [],
@@ -511,15 +514,16 @@
               "scores": {
                 "srp": 76.0,
                 "size": 82.0,
-                "complexity": 100.0,
+                "complexity": 73.0,
                 "clean": 100.0,
                 "security": 100.0,
-                "composite": 88.3,
-                "grade": "B"
+                "composite": 78.0,
+                "grade": "C"
               },
               "findings": [
                 "SRP: high external call fan-out=14 (>6) (-24.0 pts)",
-                "Size: LOC=37 (>25) (-18.0 pts)"
+                "Size: LOC=37 (>25) (-18.0 pts)",
+                "Complexity: CC=11 (>5) (-27.0 pts)"
               ]
             },
             {
@@ -536,6 +540,683 @@
               "returns_count": 0,
               "concerns": [],
               "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Side",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 16,
+          "end_lineno": 16,
+          "loc": 1,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "OrderType",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 17,
+          "end_lineno": 17,
+          "loc": 1,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Stp",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 18,
+          "end_lineno": 18,
+          "loc": 1,
+          "methods_count": 0,
+          "attrs_count": 0,
+          "lcom4": 1,
+          "total_cc": 0,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 85.0,
+            "security": 100.0,
+            "composite": 97.8,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": []
+        },
+        {
+          "name": "Account",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 20,
+          "end_lineno": 40,
+          "loc": 18,
+          "methods_count": 3,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 7,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "wouldExceedRisk",
+              "qualname": "Solution.Account.wouldExceedRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 30,
+              "end_lineno": 33,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "wouldExceedModifyRisk",
+              "qualname": "Solution.Account.wouldExceedModifyRisk",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 35,
+              "end_lineno": 39,
+              "loc": 5,
+              "params_count": 2,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 3,
+              "cognitive_complexity": 2,
+              "returns_count": 2,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "Account",
+              "qualname": "Solution.Account.Account",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 26,
+              "end_lineno": 28,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Order",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 42,
+          "end_lineno": 86,
+          "loc": 42,
+          "methods_count": 2,
+          "attrs_count": 15,
+          "lcom4": 1,
+          "total_cc": 2,
+          "scores": {
+            "srp": 68.0,
+            "size": 85.0,
+            "complexity": 100.0,
+            "clean": 77.5,
+            "security": 100.0,
+            "composite": 73.0,
+            "grade": "C"
+          },
+          "findings": [
+            "SRP: self attributes=15 (>7) (-32.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "totalQty",
+              "qualname": "Solution.Order.totalQty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 83,
+              "end_lineno": 85,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "Order",
+              "qualname": "Solution.Order.Order",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 60,
+              "end_lineno": 81,
+              "loc": 22,
+              "params_count": 9,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 70.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 75.0,
+                "grade": "C"
+              },
+              "findings": [
+                "Size: params=9 (>4) (-30.0 pts)",
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PriceLevel",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 88,
+          "end_lineno": 110,
+          "loc": 19,
+          "methods_count": 4,
+          "attrs_count": 3,
+          "lcom4": 1,
+          "total_cc": 4,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "add",
+              "qualname": "Solution.PriceLevel.add",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 97,
+              "end_lineno": 100,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "remove",
+              "qualname": "Solution.PriceLevel.remove",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 102,
+              "end_lineno": 105,
+              "loc": 4,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "isEmpty",
+              "qualname": "Solution.PriceLevel.isEmpty",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 107,
+              "end_lineno": 109,
+              "loc": 3,
+              "params_count": 0,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 1,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "PriceLevel",
+              "qualname": "Solution.PriceLevel.PriceLevel",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 93,
+              "end_lineno": 95,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SimEntry",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 112,
+          "end_lineno": 124,
+          "loc": 12,
+          "methods_count": 1,
+          "attrs_count": 4,
+          "lcom4": 1,
+          "total_cc": 1,
+          "scores": {
+            "srp": 100.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 80.0,
+            "security": 100.0,
+            "composite": 97.0,
+            "grade": "A"
+          },
+          "findings": [
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "SimEntry",
+              "qualname": "Solution.SimEntry.SimEntry",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 118,
+              "end_lineno": 123,
+              "loc": 6,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SymbolBook",
+          "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+          "lineno": 126,
+          "end_lineno": 200,
+          "loc": 67,
+          "methods_count": 7,
+          "attrs_count": 12,
+          "lcom4": 2,
+          "total_cc": 13,
+          "scores": {
+            "srp": 65.0,
+            "size": 100.0,
+            "complexity": 100.0,
+            "clean": 78.6,
+            "security": 100.0,
+            "composite": 70.0,
+            "grade": "C"
+          },
+          "findings": [
+            "SRP: LCOM4=2 disconnected method groups (-15.0 pts)",
+            "SRP: self attributes=12 (>7) (-20.0 pts)",
+            "Clean: missing class docstring (-15.0 pts)"
+          ],
+          "methods": [
+            {
+              "name": "sideMap",
+              "qualname": "Solution.SymbolBook.sideMap",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 145,
+              "end_lineno": 147,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "stopMap",
+              "qualname": "Solution.SymbolBook.stopMap",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 149,
+              "end_lineno": 151,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 1,
+              "concerns": [],
+              "external_calls_count": 0,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addResting",
+              "qualname": "Solution.SymbolBook.addResting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 153,
+              "end_lineno": 164,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeResting",
+              "qualname": "Solution.SymbolBook.removeResting",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 166,
+              "end_lineno": 175,
+              "loc": 10,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 5,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "addStop",
+              "qualname": "Solution.SymbolBook.addStop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 177,
+              "end_lineno": 188,
+              "loc": 12,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 4,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 90.0,
+                "security": 100.0,
+                "composite": 98.5,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-10.0 pts)"
+              ]
+            },
+            {
+              "name": "removeStop",
+              "qualname": "Solution.SymbolBook.removeStop",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 190,
+              "end_lineno": 199,
+              "loc": 10,
+              "params_count": 1,
+              "max_nesting": 1,
+              "cyclomatic_complexity": 2,
+              "cognitive_complexity": 1,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 5,
+              "is_test": false,
+              "scores": {
+                "srp": 100.0,
+                "size": 100.0,
+                "complexity": 100.0,
+                "clean": 95.0,
+                "security": 100.0,
+                "composite": 99.2,
+                "grade": "A"
+              },
+              "findings": [
+                "Clean: missing public docstring (-5.0 pts)"
+              ]
+            },
+            {
+              "name": "SymbolBook",
+              "qualname": "Solution.SymbolBook.SymbolBook",
+              "file_path": "showdown/problems/01-aegis-order-book/runs/java/gemini-helium-medium/baseline/Solution.java",
+              "lineno": 141,
+              "end_lineno": 143,
+              "loc": 3,
+              "params_count": 1,
+              "max_nesting": 0,
+              "cyclomatic_complexity": 1,
+              "cognitive_complexity": 0,
+              "returns_count": 0,
+              "concerns": [],
+              "external_calls_count": 0,
               "is_test": false,
               "scores": {
                 "srp": 100.0,

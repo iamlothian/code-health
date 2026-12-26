@@ -82,5 +82,30 @@ class SpringBootFrameworkProfile(FrameworkProfile):
         return short in {"assertEquals", "assertTrue", "assertFalse", "assertNotNull", "assertNull", "assertThrows", "assertAll", "assertThat", "verify", "andExpect"}
 
 
+_SPRING_DI_STEREOTYPES = frozenset({"Service", "RestController", "Controller", "Component", "Repository"})
+
+
+class JavaLanguageProfile(LanguageProfile):
+    """Java language profile with main entrypoint and constructor docstring rules."""
+
+    def __init__(self, frameworks: list[FrameworkProfile] | None = None) -> None:
+        super().__init__(name="java", file_extensions=(".java",), frameworks=list(frameworks or []))
+
+    def is_entrypoint_func(self, func: IRFunction) -> bool:
+        """Treat Java public/package static main() and framework entrypoints as entrypoints."""
+        if super().is_entrypoint_func(func):
+            return True
+        return func.name == "main" and "static" in func.modifiers
+
+    def requires_constructor_docstring(self, cls: IRClass | None) -> bool:
+        """Exempt constructors on Java records and Spring DI stereotypes from docstring penalties."""
+        if cls is not None:
+            if "record" in cls.base_types:
+                return False
+            if {a.name.split(".")[-1] for a in cls.annotations} & _SPRING_DI_STEREOTYPES:
+                return False
+        return super().requires_constructor_docstring(cls)
+
+
 SPRING_BOOT_FRAMEWORK = SpringBootFrameworkProfile()
-JAVA_PROFILE = LanguageProfile(name="java", file_extensions=(".java",), frameworks=[SPRING_BOOT_FRAMEWORK])
+JAVA_PROFILE = JavaLanguageProfile(frameworks=[SPRING_BOOT_FRAMEWORK])
